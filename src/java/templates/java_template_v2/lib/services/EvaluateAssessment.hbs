@@ -1,0 +1,81 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+{{#each model.dependencies}} 
+{{#if (AttributeIsObject this.input)}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this.input.name}};
+{{else}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this.input}};
+{{/if}}
+{{#if model.output}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this.output}};
+{{/if}}
+{{#if model.outputList}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this.outputList}};
+{{/if}}
+{{/each}}
+{{#each model.imports.services}}
+import {{../config.package}}.{{../config.serviceInterface.path}}.{{domainServiceInterfaceName this}};
+{{/each}}
+{{#each model.imports.adaptors}}
+import {{../config.package}}.{{../config.adaptorInterface.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.commands}}
+import {{../config.package}}.{{../config.serviceInterface.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.repos}}
+import {{../config.package}}.{{../config.repository.path}}.{{javaName this}};
+{{/each}}
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName model.name}};
+import {{config.package}}.{{config.schema.path}}.{{enumName 'ControlRecordStatus'}};
+{{#if model.byQualifier}}
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+{{/if}}
+ 
+public class {{domainServiceName model.name}} implements {{domainServiceInterfaceName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);
+
+	{{#each model.imports.injects}} 	
+	{{#if (isServiceDomain this)}}
+	private final {{domainServiceInterfaceName this}} {{camelCase  this}};
+	{{else}}
+	private final {{javaName this}} {{camelCase this}};
+	{{/if}}
+	{{/each}}
+
+	{{! --  Constructor }}
+	public {{domainServiceName model.name}}({{#each model.imports.injects}}{{#if (isServiceDomain this)}} {{domainServiceInterfaceName this}} {{else}}{{javaName this}} {{/if}}{{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+		{{#each model.imports.injects}} 
+		this.{{camelCase this}} =  {{camelCase this}};
+		{{/each}}
+	}
+
+	@Override
+	public ControlRecord execute(AssetType assetType) {
+		logger.debug("EvaluateAssessmentManagerImpl.execute()");
+
+		ContextData getContextDataOutput = this.getContextData.execute(assetType);
+
+		ControlRecord newControlRecord =  this.createAssessmentStructure.execute(assetType);
+		newControlRecord.setAssetType(assetType);
+		newControlRecord.setContextData(getContextDataOutput);
+		newControlRecord.setControlRecordStatus(ControlRecordStatusENUM.REQUESTED);
+
+		newControlRecord = this.assessmentCommand.createControlRecord(newControlRecord);
+
+		this.executeAssessmentFlow.execute(newControlRecord);
+
+		return newControlRecord;
+	}
+	/* ------- Documentation Provided ---------
+	{{#with model}}
+    {{documentation}}
+	{{/with}}
+	*/
+}

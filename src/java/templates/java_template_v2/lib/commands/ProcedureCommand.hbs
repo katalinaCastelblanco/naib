@@ -1,0 +1,192 @@
+// this is class generated from a class specific template. Only this class is affected if the template is changed. the name of the template is the same of the name of the class
+
+package {{config.package}}.{{config.command.path}};
+
+{{> ImportsDomainServices}}
+
+import {{config.package}}.{{config.entity.path}}.{{entityName 'ControlRecord'}};
+import {{config.package}}.{{config.entity.path}}.{{entityName 'FlowCondition'}};
+import {{config.package}}.{{config.entity.path}}.{{entityName 'Workstep'}};
+import {{config.package}}.{{config.schema.path}}.{{enumName 'ControlRecordStatus'}};
+import {{config.package}}.{{config.schema.path}}.{{enumName 'WorkstepStatus'}};
+import {{config.package}}.{{config.repositoryMapper.path}}.{{repositoryMapperName model.entity}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{javaName model.name}};
+{{#each model.dependencies}}
+import {{../config.package}}.{{../config.adaptorInterface.path}}.{{javaName this}};
+{{/each}}
+
+public class {{commandName model.name}} implements {{commandInterfaceName model.name}} {
+
+    Logger logger = LoggerFactory.getLogger({{commandName model.name}}.class);
+
+    private final {{repositoryMapperName model.entity}} {{camelCase (repositoryMapperName model.entity)}};
+    {{#each model.dependencies}}
+    private final {{javaName this}} {{camelCase this}};
+    {{/each}}
+
+    public {{commandName model.name}}({{repositoryMapperName model.entity}} {{camelCase (repositoryMapperName model.entity)}}, {{#each model.dependencies}}{{javaName this}} {{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+        this.{{camelCase (repositoryMapperName model.entity)}} = {{camelCase (repositoryMapperName model.entity)}};
+        {{#each model.dependencies}}
+        this.{{camelCase this}} = {{camelCase this}};
+        {{/each}}
+    }
+
+    public {{javaName model.output}} create{{javaName model.input}}(final {{javaName model.input}} input) {
+        logger.debug("create{{javaName model.input}}() for id: {}", input.getId());
+             
+        return {{camelCase (repositoryAdaptorInterfaceName model.entity)}}.create(input, {{camelCase (repositoryMapperName model.entity)}});
+    }
+
+    public Optional<{{javaName model.output}}> find{{javaName model.input}}ById(final String id) {
+        logger.debug("find{{javaName model.input}}ById() for id: {}", id);        
+
+        return {{camelCase (repositoryAdaptorInterfaceName model.entity)}}.getById(id, {{camelCase (repositoryMapperName model.entity)}});
+    }
+
+    public {{javaName model.output}} update{{javaName model.input}}(final {{javaName model.input}} input) {    
+        logger.debug("update{{javaName model.input}}() for id: {}", input.getId());
+
+        return {{camelCase (repositoryAdaptorInterfaceName model.entity)}}.update(input.getId(), input, {{camelCase (repositoryMapperName model.entity)}});
+    }
+
+    public void delete{{javaName model.input}}ById(final String id) {
+        logger.debug("delete{{javaName model.input}}ById() for id: {}", id);  
+
+        {{camelCase (repositoryAdaptorInterfaceName model.entity)}}.deleteById(id);   
+    }    
+
+    // RecalculateWorkflow command
+    public {{entityName 'ControlRecord'}} recalculateWorkflow({{entityName 'ControlRecord'}} controlRecord) {
+        logger.debug("ProcedureCommand.updateProcedureState()");
+
+        ControlRecordStatusENUM initialStatus = controlRecord.getControlRecordStatus();
+
+        switch (initialStatus) {
+            case IN_PROGRESS:
+                handleInProgress(controlRecord);
+                break;
+            case IN_RECOVERY:
+                handleInRecovery(controlRecord);
+                break;
+            case REQUIRES_RECOVERY:
+                handleRequiresRecovery(controlRecord);
+                break;
+            default:
+                break;
+        }
+
+        // If there's a change in the process status, we publish the state change event
+        if (initialStatus != controlRecord.getControlRecordStatus()) {
+            handleControlRecordStatusChange(controlRecord);
+        }
+
+        // Save changes
+        this.update{{entityName 'ControlRecord'}}(controlRecord);
+
+        return controlRecord;
+    }
+
+    private void handleInProgress({{entityName 'ControlRecord'}} controlRecord) {
+        if (getWorkstepIndexByStatus(controlRecord, WorkstepStatusENUM.REQUIRES_RECOVERY) > -1) {
+            handleRequiresRecoveryWorksteps(controlRecord);
+        } else if (allWorkstepsCompleted(controlRecord)) {
+            controlRecord.setControlRecordStatus(ControlRecordStatusENUM.COMPLETED);
+        } else {
+            updateWorkstepStatuses(controlRecord);
+        }
+    }
+
+    private void handleInRecovery({{entityName 'ControlRecord'}} controlRecord) {
+        if (getWorkstepIndexByStatus(controlRecord, WorkstepStatusENUM.IN_RECOVERY) < 0) {
+            controlRecord.setControlRecordStatus(ControlRecordStatusENUM.CANCELLED);
+        }
+    }
+
+    private void handleRequiresRecovery({{entityName 'ControlRecord'}} controlRecord) {
+        if (getWorkstepIndexByStatus(controlRecord, WorkstepStatusENUM.REQUIRES_RECOVERY) > -1) {
+            controlRecord.setControlRecordStatus(ControlRecordStatusENUM.IN_RECOVERY);
+        } else {
+            controlRecord.setControlRecordStatus(ControlRecordStatusENUM.CANCELLED);
+        }
+    }
+
+    private void handleRequiresRecoveryWorksteps({{entityName 'ControlRecord'}} controlRecord) {
+        for ({{entityName 'Workstep'}} item : controlRecord.getWorksteps()) {
+            switch (item.getWorkstepStatus()) {
+                case AVAILABLE, PLANNED:
+                    item.setWorkstepStatus(WorkstepStatusENUM.CANCELLED);
+                    break;
+                case IN_PROGRESS:
+                    item.setWorkstepStatus(WorkstepStatusENUM.REQUIRES_RECOVERY);
+                    break;
+                default:
+                    break;
+            }
+        }
+        controlRecord.setControlRecordStatus(ControlRecordStatusENUM.REQUIRES_RECOVERY);
+    }
+
+    private boolean allWorkstepsCompleted({{entityName 'ControlRecord'}} controlRecord) {
+        return getWorkstepIndexByStatus(controlRecord, WorkstepStatusENUM.AVAILABLE) < 0 &&
+                getWorkstepIndexByStatus(controlRecord, WorkstepStatusENUM.PLANNED) < 0 &&
+                getWorkstepIndexByStatus(controlRecord, WorkstepStatusENUM.IN_PROGRESS) < 0;
+    }
+
+    private void updateWorkstepStatuses({{entityName 'ControlRecord'}} controlRecord) {
+
+        for ({{entityName 'Workstep'}} workstep : controlRecord.getWorksteps()) {
+            if (workstep.getWorkstepStatus() == WorkstepStatusENUM.PLANNED && prerequisitesMet(controlRecord.getFlowConditions(), workstep)) {
+                workstep.setWorkstepStatus(WorkstepStatusENUM.AVAILABLE);
+            }
+        }
+    }
+
+    public int getWorkstepIndexByStatus({{entityName 'ControlRecord'}} controlRecord, WorkstepStatusENUM status) {
+        int index = -1;
+
+        for ({{entityName 'Workstep'}} item : controlRecord.getWorksteps()) {
+            if (item.getWorkstepStatus() == status) {
+                index = controlRecord.getWorksteps().indexOf(item);
+                break;
+            }
+        }
+        return index;
+    }
+
+    private void handleControlRecordStatusChange({{entityName 'ControlRecord'}} controlRecord) {
+        switch (controlRecord.getControlRecordStatus()) {
+            case CANCELLED:
+                // Event to handle process cancellation
+                logger.info("Process CANCELLED");
+                break;
+            case COMPLETED:
+                // Event to handle process completion
+                logger.info("Process COMPLETED");
+                break;
+            case IN_PROGRESS:
+                // Event to handle process in progress
+                logger.info("Process in progress");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private boolean prerequisitesMet(List<{{entityName 'FlowCondition'}}> flowConditions, {{entityName 'Workstep'}} workstep) {
+        boolean prerequisitesMet = true;
+        for ({{entityName 'FlowCondition'}} precondition : workstep.getPreconditions()) {
+            boolean conditionMet = false;
+            for ({{entityName 'FlowCondition'}} flowCondition : flowConditions) {
+                if (flowCondition.getLabel().equals(precondition.getLabel())) {
+                    conditionMet = true;
+                    break;
+                }
+            }
+            if (!conditionMet) {
+                prerequisitesMet = false;
+                break;
+            }
+        }
+        return prerequisitesMet;
+    }
+}

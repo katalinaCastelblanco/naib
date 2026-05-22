@@ -1,0 +1,137 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "{{apiName}} Core Api",
+    "version": "1.0.5",
+    "description": "{{apiDescription}}"
+  },
+  "basePath": "{{model.basePath}}/v1",
+  "schemes": [
+    "https"
+  ],
+  "x-annotation-annotations": {
+    "app-bankinter": "sts",
+    "apidef-aqj-commons": "1.4.4"
+  },
+  "securityDefinitions": {
+    "security.oauth_2_0": {
+      "type": "oauth2",
+      "description": "OAuth security scheme para APIs BK",
+      "authorizationUrl": "https://api.bankinter.com/auth/oauth/v2/authorize",
+      "tokenUrl": "https://api.bankinter.com/auth/oauth/v2/token",
+      "flow": "accessCode",
+      "scopes": {
+        "internal": "",
+        "basic": ""
+      }
+    }
+  },
+  "schemas": {
+    "genericError": {
+      "type": "object",
+      "description": "Mensaje de error",
+      "properties": {
+        "code": {
+          "description": "Código de error multi-idioma",
+          "type": "string"
+        },
+        "message": {
+          "description": "Mensaje para mostrar al cliente",
+          "type": "string"
+        },
+        "description": {
+          "description": "Description of the Error",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    {{#each model.schemas}}
+    "{{name}}": {
+      {{#if documentation}}
+      "description": "{{prepareText documentation}}",
+      {{/if}}
+      "properties": {
+      {{#each properties}}
+        "{{name}}": {
+          {{#if documentation}}
+          "description": "{{prepareText documentation}}",
+          {{/if}}
+          {{#if enumValues}}
+          "type": "string",
+          "enum": [
+          {{#each (getEnumValues enumValues)}}
+            "{{this}}"{{#unless @last}},{{/unless}}
+          {{/each}}
+          ]
+          {{else}}
+          {{#if (isObject type)}}
+          "$ref": "#/definitions/{{object}}"
+          {{else}}
+          {{#if (isObjectArray type)}}
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/{{object}}"
+          }
+          {{else}}
+          "type": "{{type}}"
+          {{/if}}
+          {{/if}} 
+          {{/if}}
+        }{{#unless @last}},{{/unless}}
+      {{/each}}
+      }
+    }{{#unless @last}},{{/unless}}
+    {{/each}}
+  },
+  "paths": {
+   {{#with model.actionTerms.Retrieve}}
+    "/{{path}}": {
+      "get": {
+        "description": "retrieve and instance or collection of {{asset}}.",
+        "tags": [
+          "/{{asset}}"
+        ],
+        "operationId": "{{service}}",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "$ref": "#/schemas/{{outSchema}}"
+            }
+          },
+          {{> http400}},
+          {{> http404}}, 
+          {{> http500}}
+        },
+        "parameters": [
+          {
+            "description": "Aplicacion bankinter a la que pertenecen los codigos i18n",
+            "type": "string",
+            "maxLength": 3,
+            "minLength": 3,
+            "name": "application",
+            "in": "query",
+            "required": true
+          },
+{{> apiParams}}
+        ],
+        "security": [
+          {
+            "security.oauth_2_0": [
+              "basic",
+              "internal"
+            ]
+          }
+        ]
+      }
+      {{/with}}
+    }
+  }
+}

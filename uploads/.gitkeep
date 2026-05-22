@@ -1,0 +1,2 @@
+# This file ensures the /uploads folder is tracked in Git
+# All other files and folders in /uploads will be ignored per .gitignore

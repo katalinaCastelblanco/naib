@@ -1,0 +1,104 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// import entities
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+{{#each model.dependencies}} 
+{{#if (AttributeIsObject this.input)}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this.input.name}};
+{{else}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this.input}};
+{{/if}}
+{{#if model.output}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this.output}};
+{{/if}}
+{{#if model.outputList}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this.outputList}};
+{{/if}}
+{{/each}}
+
+// import services and commands
+{{#each model.imports.services}}
+import {{../config.package}}.{{../config.serviceInterface.path}}.{{domainServiceInterfaceName this}};
+{{/each}}
+{{#each model.imports.adaptors}}
+import {{../config.package}}.{{../config.adaptorInterface.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.commands}}
+import {{../config.package}}.{{../config.serviceInterface.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.repos}}
+import {{../config.package}}.{{../config.repository.path}}.{{javaName this}};
+{{/each}}
+// import interface 
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName model.name}};
+
+{{#if model.byQualifier}}
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+{{/if}}
+ 
+public class {{domainServiceName model.name}} implements {{domainServiceInterfaceName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);
+
+	{{#each model.imports.injects}} 	
+	{{#if (isServiceDomain this)}}
+	private final {{domainServiceInterfaceName this}} {{camelCase  this}};
+	{{else}}
+	private final {{javaName this}} {{camelCase this}};
+	{{/if}}
+	{{/each}}
+
+	{{! --  Constructor }}
+	public {{domainServiceName model.name}}({{#each model.imports.injects}}final {{#if (isServiceDomain this)}} {{domainServiceInterfaceName this}} {{else}}{{javaName this}} {{/if}}{{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+		{{#each model.imports.injects}} 
+		this.{{camelCase this}} =  {{camelCase this}};
+		{{/each}}
+	}
+
+    @Override
+	public {{#if model.outputList}}List<{{javaName model.outputList}}>{{else if model.output}}{{javaName model.output}}{{else}}void{{/if}} execute(final {{#if model.input}}{{javaName model.input}} inputClass{{/if}}{{#if model.crId}}{{#if model.input}}, {{/if}}String {{camelCase model.crId}}{{/if}}{{#if model.bqId}}, String {{camelCase model.bqId}}{{/if}}{{#if model.byQualifier}}, final {{entityName "ContextData"}} contextData, final {{entityName "AssetType"}} assetType{{/if}}) {
+		logger.debug("{{domainServiceName model.name}}.execute()");
+
+		{{#each model.dependencies}} 
+		{{#unless (isCommand this.name)}}
+		// Dependency
+		{{#if (AttributeIsObject this.input)}}
+		{{javaName this.input.name}} {{camelCase this.name}}Input = {{#if (isQueryEntity model.output.name)}} new {{javaName this.input.name}}();{{else}}new {{javaName this.input.name}}();{{/if}}		
+		{{else}}
+		{{javaName this.input}} {{camelCase this.name}}Input = {{#if (isQueryEntity model.output)}} new {{javaName this.input}}();{{else}}new {{javaName this.input}}();{{/if}}		
+		{{/if}}
+		{{#if (AttributeIsObject this.output)}}
+		{{javaName this.output.name}} {{camelCase this.name}}Output = this.{{camelCase this.name}}.execute({{camelCase this.name}}Input);	
+		{{else}}
+		{{javaName this.output}} {{camelCase this.name}}Output = this.{{camelCase this.name}}.execute({{camelCase this.name}}Input);	
+		{{/if}}
+
+		{{/unless}}
+		{{/each}}	
+		// Implement logic here
+		{{#if model.output}}	
+		{{#if (AttributeIsObject model.output)}}	
+		{{javaName model.output.name}} {{camelCase model.output.name}} = {{#if (isQueryEntity model.output.name)}} new {{javaName model.output.name}}();{{else}}new {{javaName model.output.name}}();{{/if}}		
+		{{else}}
+		{{javaName model.output}} {{camelCase model.output}} = {{#if (isQueryEntity model.output)}} new {{javaName model.output}}();{{else}}new {{javaName model.output}}();{{/if}}		
+		{{/if}}
+		return {{camelCase model.output}};
+		{{/if}}	
+		{{#if model.outputList}}
+		List<{{javaName model.outputList}}> {{camelCase model.outputList}}List = new ArrayList<>();
+
+		return {{camelCase model.outputList}}List;
+		{{/if}}			
+	}
+	
+	/* ------- Documentation Provided ---------
+	{{#with model}}
+    {{documentation}}
+	{{/with}}
+	*/
+}

@@ -1,0 +1,97 @@
+package {{config.package}}.{{config.entity.path}};
+
+{{> ImportsEntities}}
+
+{{#each model.imports.entities}}
+{{#if (endsWith this "ENUM")}} 
+import {{../config.package}}.{{../config.schema.path}}.{{javaName this}};
+{{else}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/if}}
+{{/each}}
+
+public abstract class {{javaName model.name}} {
+
+    {{#each model.properties}}
+    private {{> attributeTypeDef}};
+    {{/each}}
+
+    protected {{javaName model.name}}(Builder<?> builder) {
+        {{#each model.properties}}
+        {{#if (isEqual this.required true)}} 
+        this.{{camelCase this.name}} = Objects.requireNonNull(builder.{{camelCase this.name}}, "{{javaName this.name}} cannot be null");
+        {{else}}
+        this.{{camelCase this.name}} = builder.{{camelCase this.name}}; // Accept nulls
+        {{/if}}
+        {{/each}}
+    }
+
+    public {{javaName model.name}}(){}
+
+    // Getters
+    {{!-- Getters --}}
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    public List<{{javaName this.object}}> get{{javaName this.name}}() {
+        return {{camelCase this.name}};
+    }
+    {{else}}
+    public {{translatePropertyType this}} get{{javaName this.name}}() {
+        return {{camelCase this.name}};
+    }
+    {{/if}}
+    {{/each}}
+
+    {{!-- Setters --}}
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    public void set{{javaName this.name}}(List<{{javaName this.object}}> {{camelCase this.name}}) {
+        this.{{camelCase this.name}} = {{camelCase this.name}};
+    }
+    public void add{{javaName this.name}}({{javaName this.object}} {{camelCase this.name}}) {
+        this.{{camelCase this.name}}.add({{camelCase this.name}});
+    }
+    {{else}}
+    public void set{{javaName this.name}}({{translatePropertyType this}} {{camelCase this.name}}){
+        this.{{camelCase this.name}} = {{camelCase this.name}};
+    }
+    {{/if}}
+    {{/each}}   
+
+    public abstract static class Builder<T extends Builder<T>> {
+        {{#each model.properties}}
+        private {{> attributeTypeDef}};
+        {{/each}}
+
+        {{#each model.properties}}
+        public T {{camelCase this.name}}({{#if (isObjectArray this.type)}}List<{{javaName this.object}}>{{else}}{{translatePropertyType this}}{{/if}} {{camelCase this.name}}) {
+            {{#if (isEqual this.required true)}} 
+            this.{{camelCase this.name}} = Objects.requireNonNull({{camelCase this.name}}, "{{javaName this.name}} cannot be null");
+            {{else}}
+            this.{{camelCase this.name}} = {{camelCase this.name}}; // Accept nulls
+            {{/if}}
+            return self();
+        }
+        {{/each}}
+            
+        private void validate() {
+            {{#each model.properties}}
+            {{#if (isEqual this.required true)}} 
+            Objects.requireNonNull({{camelCase this.name}}, "{{javaName this.name}} must be set");
+            {{/if}}
+            {{/each}}
+        }
+        protected abstract T self();
+
+        public abstract {{javaName model.name}} build();
+    }
+    @Override
+    public String toString() {
+        return "{{javaName model.name}}{" +
+            {{#each model.properties}}
+            "{{camelCase this.name}} = " + {{camelCase this.name}} +
+            {{/each}}
+            '}';
+    }
+}
+

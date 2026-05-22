@@ -1,0 +1,66 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// entities
+import {{config.package}}.{{config.entity.path}}.{{entityName "ControlRecord"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+
+// services
+import {{config.package}}.{{config.service.path}}.EvaluateStateService;
+
+// repositories
+import {{config.package}}.{{config.repository.path}}.ControlRecordRepository;
+
+// import services and commands
+ 
+public class {{domainServiceName model.name}} implements {{domainServiceInterfaceName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);
+
+	private final ControlRecordRepository controlRecordRepository;
+	private final EvaluateStateService evaluateStateService;
+
+	// Constructor
+	public {{domainServiceName model.name}}(ControlRecordRepository controlRecordRepository, EvaluateStateService evaluateStateService) {
+		this.controlRecordRepository = controlRecordRepository;
+		this.evaluateStateService = evaluateStateService;
+	}
+
+	public {{entityName "ControlRecord"}} execute(.{{entityName "AssetType"}} assetType) {
+
+	final boolean PROXY_MODE = true; 
+
+		// this services retrieves a State instance from the control record repository
+		// if the record exists, it is returned
+		// if the record does not exists:
+		//    if the service is in proxy mode, this means it has to retrieve the data from the master systems
+		//         - call EvaluateStateService to retrieve the information from Masters and create the control record
+		//    if the service is not proxy mode, return null
+		//
+
+		// start update for this service query requirements
+		String controlRecordId = assetType.getCustomerNumber();
+		Optional<{{entityName "ControlRecord"}}> controlRecord = controlRecordRepository.findById(controlRecordId);
+
+
+		if (controlRecord.isEmpty()) {
+			if (!PROXY_MODE) {
+				return null;
+			}
+		} else {
+			return controlRecord.get();
+		};
+
+
+		// logic that will happen if the Service is in Proxy Model. We call 
+
+		{{entityName "ControlRecord"}} newControlRecord = this.evaluateStateService.execute(assetType);
+
+		return newControlRecord;
+
+
+}
+
+
+}

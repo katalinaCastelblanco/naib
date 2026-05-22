@@ -1,0 +1,24 @@
+package {{config.package}}.{{config.proxyServicePath}};
+
+import com.bankinter.base.amc.amcor.pt.internal.cics.transaction.TrxProxyService;
+import {{config.package}}.{{config.requestDtoPath}}.{{getRequestDTO model.name}};
+import {{config.package}}.{{config.transactionPath}}.{{getTransaction model.name}};
+import {{config.package}}.{{config.mapperPath}}.{{getMapper model.name}};
+
+import com.bankinter.services.cmd.payment.amcor.pt.utils.HeaderSettingsValidator;
+
+public class {{getService model.name}} implements TrxProxyService {
+
+    private final {{getTransaction model.name}}Mapper mapper;
+
+    public {{getService model.name}}({{getMapper model.name}} mapper) {
+        this.mapper = mapper;
+    }
+
+    @Override
+    public <T, P, Q> T exec(P payload, Q queryParams) {
+        {{getTransaction model.name}} trx = mapper.toDomain(({{getRequestDTO model.name}}) payload);
+        trx.execute(new HeaderSettingsValidator().validateAndBuild());
+        return (T) mapper.toDto(trx);
+    }
+}

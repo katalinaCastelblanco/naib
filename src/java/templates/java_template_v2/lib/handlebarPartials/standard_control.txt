@@ -1,0 +1,15 @@
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------
+@Operation(summary = "{{service.label}}", description = "{{service.documentation}}")
+@PostMapping("/{{path}}")
+public ResponseEntity<?> {{camelCase service.name}}(
+    @Valid @RequestBody final {{javaName inSchema}} {{camelCase inSchema}}{{#if path.crPathParam}},
+    @PathVariable("{{path.crPathParam}}") @NotBlank(message = "{{path.crPathParam}} must not be blank") @NotNull(message = "{{path.crPathParam}} cannot be null") final String {{path.crPathParam}}{{/if}}
+    {{#if path.bqPathParam}},
+    @PathVariable("{{path.bqPathParam}}") @NotBlank(message = "{{path.bqPathParam}} must not be blank") @NotNull(message = "{{path.bqPathParam}} cannot be null") final String {{path.bqPathParam}}{{#if filter}},{{/if}}{{/if}}){
+    logger.debug("{{javaName service.name}}()");
+    {{javaName service.input}} {{camelCase service.input}} = this.controlRequestMapper.toDomain({{camelCase inSchema}});
+    ControlRecordDTO controlRecordDTO = this.controlRecordMapper.toDto(this.{{service.name}}.execute({{camelCase service.input}})); 
+
+    return ResponseEntity.ok(controlRecordDTO);
+}

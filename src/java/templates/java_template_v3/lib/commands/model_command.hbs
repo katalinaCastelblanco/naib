@@ -1,0 +1,48 @@
+// This is class generated from a generic model_command template. If the template is changes, many classes will be impacted
+
+package {{config.package}}.{{config.command.path}};
+
+import java.math.BigDecimal;
+import java.util.*;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory; 
+//import {{config.package}}.{{config.entity.path}}.{{javaName model.output}};
+import {{config.package}}.{{config.entity.path}}.{{javaName model.input}};
+import {{config.package}}.infrastructure.repository.ControlRecordRepository;
+
+{{#each model.imports.adaptors}}
+import {{../config.package}}.{{../config.adaptor.path}}.{{javaName this}};
+{{/each}}
+ 
+public class {{javaName model.name}}Impl implements {{javaName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{javaName model.name}}.class);
+	
+	private final ControlRecordRepository controlRecordRepository;	
+
+	public {{javaName model.name}}(ControlRecordRepository controlRecordRepository) {
+		this.controlRecordRepository = controlRecordRepository;
+	}
+
+	// Command to create an account
+	public void {{model.output}} execute({{javaName model.input}} input) {
+
+		// implement the logic of the method
+
+
+
+		// if events must be published
+		{{#each model.events}}
+		/* 
+		{{> evenPublish this}} 
+		*/
+		{{/each}}
+	}
+	
+	/* ------- Documentation Provided -------------
+	
+	{{model.documentation}}
+
+	*/
+}

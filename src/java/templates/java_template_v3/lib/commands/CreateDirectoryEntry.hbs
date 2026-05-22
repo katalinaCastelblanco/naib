@@ -1,0 +1,36 @@
+// this is class generated from a class specific template. Only this class is affected if the template is changed. the name of the template is the same of the name of the class
+
+package {{config.package}}.{{config.command.path}};
+
+{{> ImportsDomainServices}}
+import {{config.package}}.{{config.entity.path}}.ControlRecord;
+import {{config.package}}.{{config.repository.path}}.ControlRecordRepository;
+import {{config.package}}.{{config.adaptor.path}}.ControlRecordStateChangeEventEmiter;
+ 
+public class CreateDirectoryEntry {
+
+	Logger logger = LoggerFactory.getLogger(CreateDirectoryEntry.class);
+	
+	private final ControlRecordRepository controlRecordRepository;	
+	private final ControlRecordStateChangeEventEmiter controlRecordStateChangeEventEmiter;
+
+	public CreateDirectoryEntry(ControlRecordRepository controlRecordRepository, ControlRecordStateChangeEventEmiter controlRecordStateChangeEventEmiter) {
+		this.controlRecordRepository = controlRecordRepository;
+		this.controlRecordStateChangeEventEmiter = controlRecordStateChangeEventEmiter;
+	}
+
+	// Command to create an account
+	public ControlRecord execute(ControlRecord controlRecord) {
+
+		// this service validates and persists a new directory entry
+
+		// ADD VALIDATIONS AND CALCULATIONS HERE
+		
+		controlRecordRepository.save(controlRecord);
+		// implement the logic of the method
+
+
+		return controlRecord;
+	}
+	
+}

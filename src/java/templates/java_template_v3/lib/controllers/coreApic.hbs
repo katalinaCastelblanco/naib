@@ -1,0 +1,135 @@
+package {{config.package}}.{{config.api_controllers_path}};
+
+import {{config.base_package_path}}.exception.BusinessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.util.CollectionUtils;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RestController;
+import io.swagger.v3.oas.annotations.Operation;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import java.util.*;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+{{!-- import {{config.package}}.domain.commands.ControlRecordCommand; --}}
+import {{config.package}}.domain.entities.AssetType;
+import {{config.package}}.domain.entities.ControlRecord;
+{{#each model.imports.schemas}}
+import {{../config.package}}.{{../config.schema.path}}.{{javaName this}};
+{{/each}}
+
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+
+// import domain services
+{{#each model.imports.injects}}
+import  {{../config.package}}.{{../config.serviceInterface.path}}.{{javaName this}};
+{{/each}}
+
+// import mappers
+import {{config.package}}.{{config.mappers_path}}.AssetTypeMapper;
+import {{config.package}}.{{config.mappers_path}}.ControlRecordMapper;
+import {{config.package}}.{{config.mappers_path}}.ExecuteRequestMapper;
+import {{config.package}}.{{config.mappers_path}}.ControlRequestMapper;
+
+
+
+
+// ADD the imports for Entities and Services
+/**
+ * Rest controller to expose CORE API functionalities
+ * */
+
+@RestController
+@RequestMapping("/")
+public class CoreApi {
+    private static final Logger logger = LoggerFactory.getLogger(CoreApi.class);    
+    {{!-- private final ControlRecordRepository controlRecordRepository;
+    private final CoreApiMapper coreApiMapper;
+    {{#each model.imports.injects}}
+    private final {{javaName this}} {{this}};
+    {{/each}}
+
+    public coreApi(CoreApiMapper coreApiMapper, {{#each model.imports.injects}}{{javaName this}} {{this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+        this.coreApiMapper = coreApiMapper;
+        {{#each model.imports.injects}}
+        this.{{this}} =  {{this}};
+        {{/each}}
+    } --}}
+
+    {{#each model.imports.injects}}
+    private final {{javaName this}} {{camelCase this}};
+    {{/each}}
+    private final AssetTypeMapper assetTypeMapper;
+    private final ControlRecordMapper controlRecordMapper;
+    private final ExecuteRequestMapper executeRequestMapper;
+    private final ControlRequestMapper controlRequestMapper;
+
+    protected CoreApi(
+        AssetTypeMapper assetTypeMapper, 
+        ControlRecordMapper controlRecordMapper,
+        ExecuteRequestMapper executeRequestMapper,
+        ControlRequestMapper controlRequestMapper,
+        {{#each model.imports.injects}}
+        {{javaName this}} {{camelCase this}}{{#unless @last}},{{/unless}}
+        {{/each}}
+        
+    ) {
+        this.assetTypeMapper = assetTypeMapper;
+        this.controlRecordMapper = controlRecordMapper;
+        this.executeRequestMapper = executeRequestMapper;
+        this.controlRequestMapper = controlRequestMapper;
+        {{#each model.imports.injects}}
+        this.{{camelCase this}} = {{camelCase this}};        
+        {{/each}}
+    }
+
+    // -------------------------- Begin command services -----------------------------
+    
+    {{#each (getObjects model.actionTerms)}}
+    {{#if (isEqual term 'Execute')}}
+    {{> standardExecute}}
+
+    {{/if}}
+    {{#if (isEqual term 'Register')}}
+    {{> standardPost}}
+
+    {{/if}}
+    {{#if (isEqual term 'Initiate')}}
+    {{> standardInitiate}}
+
+    {{/if}}
+    {{#if (isEqual term 'Register')}}
+    {{> standardPost}}
+
+    {{/if}}
+    {{#if (isEqual term 'Evaluate')}}
+    {{> standardPost}}
+
+        {{/if}}
+    {{#if (isEqual term 'Control')}}
+    {{> standardControl}}
+
+    {{/if}}
+    {{#if (isEqual term 'Retrieve')}}
+    {{> standardRetrieve}}
+
+    {{/if}}
+    {{/each}}
+}

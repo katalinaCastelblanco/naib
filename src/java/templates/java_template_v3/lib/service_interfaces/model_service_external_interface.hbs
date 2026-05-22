@@ -1,0 +1,19 @@
+package {{config.package}}.{{config.serviceExternalInterface.path}};
+
+{{#if model.outputList}}
+import java.util.List;  
+{{/if}}
+{{#each model.imports.entities}}
+{{#unless (or (isEqual this "contextData") (endsWith this "Ent"))}}
+import {{../config.package}}.{{../config.schema.path}}.{{dtoName this}};
+{{/unless}}
+{{/each}}
+ 
+public interface {{externalServiceInterfaceName model.name}} {
+    {{#if model.output}}
+    {{javaName model.output}} execute({{javaName model.input}} {{camelCase model.input}});  
+    {{/if}}
+    {{#if model.outputList}}
+    List<{{javaName model.outputList}}> execute({{javaName model.input}} {{camelCase model.input}});  
+    {{/if}}
+}

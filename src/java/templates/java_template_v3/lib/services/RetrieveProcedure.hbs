@@ -1,0 +1,46 @@
+// this is class generated from a class specific template. Only this class is affected if the template is changed. the name of the template is the same of the name of the class
+
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// entities
+import {{config.package}}.{{config.serviceExternalInterface.path}}.RetrieveProcedure;
+
+import {{config.package}}.{{config.entity.path}}.{{entityName "ControlRecord"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "RetrieveQuery"}};
+import {{config.package}}.{{config.schema.path}}.{{dtoName "ControlRecord"}};
+import {{config.package}}.{{config.schema.path}}.{{dtoName "RetrieveQuery"}};
+import {{config.package}}.{{config.serviceExternalInterface.path}}.RetrieveAllProcedures;
+import {{config.package}}.{{config.mapper.path}}.{{mapperName "RetrieveQuery"}};
+import {{config.package}}.{{config.mapper.path}}.{{mapperName "ControlRecord"}};
+
+// repositories
+import {{config.package}}.{{config.command.path}}.procedureCommand;
+ 
+public class RetrieveProcedureImpl implements RetrieveProcedure {
+
+	private static final Logger logger = LoggerFactory.getLogger(RetrieveProcedureImpl.class);
+	
+	private final ControlRecordMapper controlRecordMapper;
+	private final {{mapperName "RetrieveQuery"}} retrieveQueryMapper;
+	private final {{mapperName "ControlRecord"}} procedureCommand;
+
+	// Constructor
+	public RetrieveProcedureImpl({{mapperName "RetrieveQuery"}} retrieveQueryMapper, {{mapperName "ControlRecord"}} controlRecordMapper, procedureCommand procedureCommand) {
+		this.retrieveQueryMapper = retrieveQueryMapper;
+		this.controlRecordMapper = controlRecordMapper;
+		this.procedureCommand = procedureCommand;
+	}
+
+	public {{dtoName "ControlRecord"}}ControlRecordDTO execute({{dtoName "ControlRecord"}}RetrieveQueryDTO retrieveQueryDTO){
+		logger.debug("RetrieveProcedure.execute()");
+		Optional<{{entityName "ControlRecord"}}> controlRecord = this.procedureCommand.findProcedureById({{dtoName "RetrieveQuery"}}.getControlRecordId());
+		if(controlRecord.isPresent()){
+			return this.{{mapperName "ControlRecord"}}.toDto(controlRecord.get());
+		}else{
+			throw new BusinessException("404", "ControlRecord with ID " + retrieveQueryDTO.getControlRecordId() + " not found.");
+		}
+	}
+
+}

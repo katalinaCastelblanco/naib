@@ -1,0 +1,92 @@
+package {{config.package}}.{{config.serviceExternal.path}};
+
+{{> ImportsDomainServices}}
+{{#if model.outputList}}
+import java.util.stream.Collectors;
+{{/if}}
+// import entities
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+
+// import DTOs
+{{#each model.imports.entities}}
+{{#if (schemaExists this)}}
+{{#unless (startsWith this "contextData")}}
+import {{../config.package}}.{{../config.schema.path}}.{{entityName2dtoName this}};
+{{/unless}}
+{{/if}}
+{{/each}}
+
+// import Mappers
+{{#each model.imports.entities}}
+{{#if (schemaExists this)}}
+{{#unless (startsWith this "contextData")}}
+import {{../config.package}}.{{../config.mapper.path}}.{{mapperName this}};
+{{/unless}}
+{{/if}}
+{{/each}}
+
+// import interface 
+import {{config.package}}.{{config.serviceExternalInterface.path}}.{{javaName model.name}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName model.name}};
+
+public class {{externalServiceName model.name}} implements {{javaName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{externalServiceName model.name}}.class);
+
+	private final {{domainServiceInterfaceName model.name}} {{camelCase (domainServiceInterfaceName model.name)}};
+	{{#if model.input}}
+	private final {{mapperName model.input}} {{camelCase (mapperName model.input)}};
+	{{/if}}
+	{{#if model.output}}
+	{{#unless (isEqual model.output model.input)}}
+	private final {{mapperName model.output}} {{camelCase (mapperName model.output)}};
+	{{/unless}}	
+	{{/if}}
+	{{#if model.outputList}}
+	{{#unless (isEqual model.outputList model.input)}}
+	private final {{mapperName model.outputList}} {{camelCase (mapperName model.outputList)}};
+	{{/unless}}	
+	{{/if}}
+
+	public {{externalServiceName model.name}}(final {{domainServiceInterfaceName model.name}} {{camelCase (domainServiceInterfaceName model.name)}}{{#if model.input}}, final {{mapperName model.input}} {{camelCase (mapperName model.input)}}{{/if}}{{#if model.output}}{{#unless (isEqual model.output model.input)}}, final {{mapperName model.output}} {{camelCase (mapperName model.output)}}{{/unless}}{{/if}}{{#if model.outputList}}{{#unless (isEqual model.outputList model.input)}},final {{mapperName model.outputList}} {{camelCase (mapperName model.outputList)}}{{/unless}}{{/if}}) {
+		this.{{camelCase (domainServiceInterfaceName model.name)}} = {{camelCase (domainServiceInterfaceName model.name)}};
+		{{#if model.input}}
+		this.{{camelCase (mapperName model.input)}} = {{camelCase (mapperName model.input)}};
+		{{/if}}	
+		{{#if model.output}}
+		{{#unless (isEqual model.output model.input)}}
+		this.{{camelCase (mapperName model.output)}} = {{camelCase (mapperName model.output)}};
+		{{/unless}}		
+		{{/if}}		
+		{{#if model.outputList}}
+		{{#unless (isEqual model.outputList model.input)}}
+		this.{{camelCase (mapperName model.outputList)}} = {{camelCase (mapperName model.outputList)}};
+		{{/unless}}		
+		{{/if}}
+	}
+
+    @Override
+	public {{#if model.outputList}}List<{{entityName2dtoName model.outputList}}>{{else if model.output}}{{entityName2dtoName model.output}}{{else}}void{{/if}} execute(final {{#if model.input}}{{entityName2dtoName model.input}} inputClass{{/if}}{{#if model.crId}}{{#if model.input}}, {{/if}}String {{camelCase model.crId}}{{/if}}{{#if model.bqId}}, String {{camelCase model.bqId}}{{/if}}) {
+		logger.debug("{{externalServiceName model.name}}.execute()");
+	
+	    // Map input DTO to entity and call the Manager Service
+		{{#if model.outputList}}
+		List<{{javaName model.outputList}}> {{camelCase model.outputList}}List = this.{{camelCase (domainServiceInterfaceName model.name)}}.execute({{#if model.input}}this.{{camelCase (mapperName model.input)}}.toDomain(inputClass){{/if}}{{#if model.crId}}{{#if model.input}}, {{/if}}{{camelCase model.crId}}{{/if}}{{#if model.bqId}}, {{camelCase model.bqId}}{{/if}});	
+		{{else if model.output}}
+		{{javaName model.output}} {{camelCase model.output}} = this.{{camelCase (domainServiceInterfaceName model.name)}}.execute({{#if model.input}}this.{{camelCase (mapperName model.input)}}.toDomain(inputClass){{/if}}{{#if model.crId}}{{#if model.input}}, {{/if}}{{camelCase model.crId}}{{/if}}{{#if model.bqId}}, {{camelCase model.bqId}}{{/if}});		
+		{{else}}
+		this.{{camelCase (domainServiceInterfaceName model.name)}}.execute({{#if model.input}}this.{{camelCase (mapperName model.input)}}.toDomain(inputClass){{/if}}{{#if model.crId}}{{#if model.input}}, {{/if}}{{camelCase model.crId}}{{/if}}{{#if model.bqId}}, {{camelCase model.bqId}}{{/if}});		
+		{{/if}}		
+		{{#if model.outputList}}
+		// Map output entity to DTO
+		return {{camelCase model.outputList}}List.stream().map(this.{{camelCase (mapperName model.outputList)}}::toDto).toList();
+		{{/if}}
+		{{#if model.output}}
+		// Map output entity to DTO
+		return this.{{camelCase (mapperName model.output)}}.toDto({{camelCase model.output}});
+		{{/if}}
+		
+	}
+}

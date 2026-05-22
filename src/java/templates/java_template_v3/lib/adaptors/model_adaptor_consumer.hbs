@@ -1,0 +1,14 @@
+package {{config.package}}.{{config.adaptorConsumer.path}};
+
+import com.bankinter.base.amc.amcor.api.restclient.RestClient;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.http.MediaType;
+
+@RestClient(name = "{{camelCase model.name}}")
+public interface {{javaName model.name}}Consumer {
+
+    @PostMapping(path = "/{{camelCase model.name}}", produces = { "application/json" })
+    void {{camelCase model.name}}();
+
+}

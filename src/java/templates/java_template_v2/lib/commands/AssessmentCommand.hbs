@@ -1,0 +1,152 @@
+// this is class generated from a class specific template. Only this class is affected if the template is changed. the name of the template is the same of the name of the class
+
+package {{config.package}}.{{config.command.path}};
+
+{{> ImportsDomainServices}}
+
+import {{config.package}}.{{config.entity.path}}.{{entityName 'ControlRecord'}};
+import {{config.package}}.{{config.entity.path}}.{{entityName 'Test'}};
+import {{config.package}}.{{config.schema.path}}.{{enumName 'ControlRecordStatus'}};
+import {{config.package}}.{{config.schema.path}}.{{enumName 'TestStatus'}};
+import {{config.package}}.{{config.repositoryMapper.path}}.{{repositoryMapperName model.entity}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{javaName model.name}};
+{{#each model.dependencies}}
+import {{../config.package}}.{{../config.adaptorInterface.path}}.{{javaName this}};
+{{/each}}
+
+public class {{commandName model.name}} implements {{commandInterfaceName model.name}} {
+
+    Logger logger = LoggerFactory.getLogger({{commandName model.name}}.class);
+
+    private final {{repositoryMapperName model.entity}} {{camelCase (repositoryMapperName model.entity)}};
+    {{#each model.dependencies}}
+    private final {{javaName this}} {{camelCase this}};
+    {{/each}}
+
+    public {{commandName model.name}}({{repositoryMapperName model.entity}} {{camelCase (repositoryMapperName model.entity)}}, {{#each model.dependencies}}{{javaName this}} {{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+        this.{{camelCase (repositoryMapperName model.entity)}} = {{camelCase (repositoryMapperName model.entity)}};
+        {{#each model.dependencies}}
+        this.{{camelCase this}} = {{camelCase this}};
+        {{/each}}
+    }
+
+    @Override
+    public {{javaName model.output}} create{{javaName model.input}}(final {{javaName model.input}} input) {
+        logger.debug("create{{javaName model.input}}() for id: {}", input.getId());
+             
+        return {{camelCase (repositoryAdaptorInterfaceName model.entity)}}.create(input, {{camelCase (repositoryMapperName model.entity)}});
+    }
+
+    @Override
+    public Optional<{{javaName model.output}}> find{{javaName model.input}}ById(final String id) {
+        logger.debug("find{{javaName model.input}}ById() for id: {}", id);        
+
+        return {{camelCase (repositoryAdaptorInterfaceName model.entity)}}.getById(id, {{camelCase (repositoryMapperName model.entity)}});
+    }
+
+    @Override
+    public {{javaName model.output}} update{{javaName model.input}}(final {{javaName model.input}} input) {    
+        logger.debug("update{{javaName model.input}}() for id: {}", input.getId());
+
+        return {{camelCase (repositoryAdaptorInterfaceName model.entity)}}.update(input.getId(), input, {{camelCase (repositoryMapperName model.entity)}});
+    }
+
+    @Override
+    public void delete{{javaName model.input}}ById(final String id) {
+        logger.debug("delete{{javaName model.input}}ById() for id: {}", id);  
+
+        {{camelCase (repositoryAdaptorInterfaceName model.entity)}}.deleteById(id);   
+    }    
+
+    @Override
+    public {{entityName 'ControlRecord'}} recalculateAssessmentFlow({{entityName 'ControlRecord'}} controlRecord) {
+        logger.debug("ProcedureCommand.updateProcedureState()");
+
+        ControlRecordStatusENUM initialStatus = controlRecord.getControlRecordStatus();
+
+        switch (initialStatus) {
+            case IN_PROGRESS:
+                handleInProgress(controlRecord);
+                break;
+            default:
+                break;
+        }
+
+        // If there's a change in the process status, we publish the state change event
+        if (initialStatus != controlRecord.getControlRecordStatus()) {
+            handleControlRecordStatusChange(controlRecord);
+        }
+
+        // Save changes
+        this.update{{entityName 'ControlRecord'}}(controlRecord);
+
+        return controlRecord;
+    }
+
+    @Override
+    public int getTestIndexByStatus({{entityName 'ControlRecord'}} controlRecord, TestStatusENUM status) {
+        int index = -1;
+
+        for ({{entityName 'Test'}} item : controlRecord.getTests()) {
+            if (item.getTestStatus() == status) {
+                index = controlRecord.getTests().indexOf(item);
+                break;
+            }
+        }
+        return index;
+    }
+
+    private void handleInProgress({{entityName 'ControlRecord'}} controlRecord) {
+        if (allTestsCompleted(controlRecord)) {
+            controlRecord.setControlRecordStatus(ControlRecordStatusENUM.COMPLETED);
+        } else {
+            updateTestStatuses(controlRecord);
+        }
+    }
+
+    private boolean allTestsCompleted({{entityName 'ControlRecord'}} controlRecord) {
+        return getTestIndexByStatus(controlRecord, TestStatusENUM.REQUESTED) < 0 &&
+                getTestIndexByStatus(controlRecord, TestStatusENUM.PLANNED) < 0 &&
+                getTestIndexByStatus(controlRecord, TestStatusENUM.ASSESSING) < 0;
+    }
+
+    private void updateTestStatuses({{entityName 'ControlRecord'}} controlRecord) {
+
+        for ({{entityName 'Test'}} test : controlRecord.getTests()) {
+            if (test.getTestStatus() == TestStatusENUM.PLANNED && prerequisitesMet(controlRecord.getTests(), test)) {
+                test.setTestStatus(TestStatusENUM.REQUESTED);
+            }
+        }
+    }
+
+    private void handleControlRecordStatusChange({{entityName 'ControlRecord'}} controlRecord) {
+        switch (controlRecord.getControlRecordStatus()) {
+            case CANCELLED:
+                // Event to handle process cancellation
+                logger.info("Process cancelled");
+                break;
+            case COMPLETED:
+                // Event to handle process completion
+                logger.info("Process completed");
+                break;
+            case IN_PROGRESS:
+                // Event to handle process in progress
+                logger.info("Process in progress");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private boolean prerequisitesMet(List<{{entityName 'Test'}}> tests, {{entityName 'Test'}} currenttest) {
+        boolean prerequisitesMet = true;
+        for ({{entityName 'Test'}} previousTest : tests) {
+            if(previousTest.getOrder() < currenttest.getOrder() &&
+               previousTest.getTestStatus() != TestStatusENUM.ASSESSED) {
+                prerequisitesMet = false;
+                break;
+            }
+        }
+        return prerequisitesMet;
+    }
+}

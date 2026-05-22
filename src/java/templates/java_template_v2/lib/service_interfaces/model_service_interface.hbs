@@ -1,0 +1,40 @@
+package {{config.package}}.{{config.serviceInterface.path}};
+
+{{> ImportsDomainServices}}
+
+// import entities
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+
+// import services and commands
+{{#each model.imports.services}}
+import {{../config.package}}.{{../config.serviceInterface.path}}.{{domainServiceInterfaceName this}};
+{{/each}}
+{{#if model.byQualifier}}
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+{{!-- import {{config.package}}.{{config.schema.path}}.WorkstepStatusENUM; --}}
+{{/if}}
+{{#if (isEqual model.name "executeWorkFlow")}}
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+{{/if}}
+{{#each model.imports.adaptors}}
+import {{../config.package}}.{{../config.adaptor.path}}.{{javaName this}}Impl;
+{{/each}}
+{{#each model.imports.commands}}
+import {{../config.package}}.{{../config.serviceInterface.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.repos}}
+import {{../config.package}}.{{../config.repository.path}}.{{javaName this}};
+{{/each}}
+ 
+public interface {{domainServiceInterfaceName model.name}} {
+    {{#if model.outputList}}
+    List<{{javaName model.outputList}}> execute({{#if model.input}}final {{javaName model.input}} {{camelCase model.input}}{{/if}}{{#if model.crId}}{{#if model.input}}, {{/if}}final String {{camelCase model.crId}}{{/if}}{{#if model.bqId}}, final String {{camelCase model.bqId}}{{/if}}{{#if model.byQualifier}}, final {{entityName "ContextData"}} contextData, final {{entityName "AssetType"}} assetType{{/if}}); 
+    {{else if model.output}}
+    {{javaName model.output}} execute(final {{#if model.input}}{{javaName model.input}} {{camelCase model.input}}{{/if}}{{#if model.crId}}{{#if model.input}}, {{/if}}String {{camelCase model.crId}}{{/if}}{{#if model.bqId}}, String {{camelCase model.bqId}}{{/if}}{{#if model.byQualifier}}, final {{entityName "ContextData"}} contextData, final {{entityName "AssetType"}} assetType {{/if}});  
+    {{else}}
+    void execute({{#if model.input}}final {{javaName model.input}} {{camelCase model.input}}{{/if}}{{#if model.crId}}{{#if model.input}}, {{/if}}final String {{camelCase model.crId}}{{/if}}{{#if model.bqId}}, final String {{camelCase model.bqId}}{{/if}}{{#if model.byQualifier}}, final {{entityName "ContextData"}} contextData, final {{entityName "AssetType"}} assetType {{/if}});  
+    {{/if}}
+}

@@ -1,0 +1,46 @@
+package {{config.package}}.{{config.mapper.path}};
+
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
+import {{config.package}}.{{config.schema.path}}.{{dtoName "Workstep"}};
+import {{config.package}}.{{config.entity.path}}.{{dtoName "Workstep"}};
+
+{{#each model.subTypes}}
+import {{../config.package}}.{{../config.schema.path}}.{{javaName schema}};
+import {{../config.package}}.{{../config.entity.path}}.{{javaName entity}};
+{{/each}}
+
+
+@Mapper(componentModel = "spring")
+public interface WorkstepMapper {
+    WorkstepMapper INSTANCE = Mappers.getMapper(WorkstepMapper.class);
+
+    default Workstep toEntity(WorkstepDTO dto) {
+        return switch (dto) {
+            {{#each model.subTypes}}
+            case {{javaName schema}} {{camelCase schema}} -> to{{javaName entity}}({{camelCase schema}});
+            {{/each}}
+        
+            default -> throw new IllegalArgumentException("Unknown WorkstepDTO type: " + dto.getClass().getName());
+        };
+    }
+
+    {{#each model.subTypes}}
+    {{javaName entity}} to{{javaName entity}}({{javaName schema}} dto);
+    {{/each}}
+
+
+    default WorkstepDTO toDto(Workstep entity) {
+        return switch (entity) {
+            {{#each model.subTypes}}
+            case {{javaName entity}} {{camelCase entity}} -> to{{javaName schema}}({{camelCase entity}});
+            {{/each}}
+            
+            default -> throw new IllegalArgumentException("Unknown Workstep type: " + entity.getClass().getName());
+        };
+    }
+    
+    {{#each model.subTypes}}
+    {{javaName schema}} to{{javaName schema}}({{javaName entity}} entity);
+    {{/each}}
+}

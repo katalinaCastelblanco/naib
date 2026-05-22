@@ -1,0 +1,65 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+{{#each model.imports.services}}
+import {{../config.package}}.{{../config.serviceInterface.path}}.{{domainServiceInterfaceName this}};
+{{/each}}
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName 'EvaluateTest'}};
+{{#each model.imports.adaptors}}
+import {{../config.package}}.{{../config.adaptor.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.commands}}
+import {{../config.package}}.{{../config.command.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.repos}}
+import {{../config.package}}.{{../config.repository.path}}.{{javaName this}};
+{{/each}}
+{{#each model.dependencies}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName input}};
+{{/each}}
+ 
+public class {{domainServiceName model.name}} implements {{domainServiceInterfaceName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);
+
+	{{#each model.dependencies}}
+	private final {{domainServiceInterfaceName name}} {{camelCase name}};
+	{{/each}}
+	
+	// Constructor
+	public {{domainServiceName model.name}}(
+		{{#each model.dependencies}}
+		{{domainServiceInterfaceName name}} {{camelCase name}}{{#unless @last}},{{else}}) { {{/unless}}
+		{{/each}} 		
+				
+		{{#each model.dependencies}}
+			this.{{camelCase name}} = {{camelCase name}};
+		{{/each}}
+		}
+
+	public {{entityName "Test"}} execute({{entityName "EvaluateTestInput"}} evaluateTestInput) {
+
+		// depending of the type of Test and specific resolution service is called
+		{{#each model.dependencies}}
+		if (evaluateTestInput.getTest() instanceof {{javaName input}}) {
+			return this.{{camelCase name}}.execute(({{javaName input}}) evaluateTestInput.getTest(), evaluateTestInput.getContextData(), evaluateTestInput.getAssetType());
+		}
+		{{/each}}	
+
+		throw new BusinessException("400", "Test type not supported: " + evaluateTestInput.getTest().getClass().getName());
+	}
+	
+	/* ------- Documentation Provided -------------
+    
+	Documentation: 
+
+
+	*/
+
+}

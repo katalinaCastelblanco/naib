@@ -1,0 +1,194 @@
+package {{config.package}}.{{config.controller.path}};
+
+import {{config.base_package_path}}.common.data.pagination.response.DataPaginatedResponse;
+import {{config.package}}.{{config.controller.path}}.{{javaName model.name}};
+import {{config.package}}.{{config.schema.path}}.{{javaName model.inSchema}};
+{{#if model.outSchema}}import {{config.package}}.{{config.schema.path}}.{{javaName model.outSchema}};{{/if}}
+{{#if model.outListSchema}}import {{config.package}}.{{config.schema.path}}.{{javaName model.outListSchema}};{{/if}}
+{{#if model.serviceInput}}import {{config.package}}.{{config.schema.path}}.{{javaName model.serviceInput}};{{/if}}
+import {{config.package}}.{{config.serviceExternalInterface.path}}.{{javaName model.service.name}};
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+@DisplayName("Unit tests for {{javaName model.name}}")
+class {{javaName model.name}}Test {
+
+  private static final String MOCK_ID = "1234567890";
+
+  @Mock
+  private {{javaName model.service.name}} {{camelCase model.service.name}};
+
+  @InjectMocks
+  private {{javaName model.name}} controller;
+
+  private {{javaName model.inSchema}} sampleDto;
+  {{#if model.outSchema}}private {{javaName model.outSchema}} mockedResponse;{{/if}}
+
+  @BeforeEach
+  void setUp() {
+    MockitoAnnotations.openMocks(this);
+    
+    // Initialize sample input DTO and expected response
+    // sampleDto = new {{javaName model.inSchema}}();
+    // {{#if model.outSchema}}mockedResponse = new {{javaName model.outSchema}}();{{/if}}
+    
+    // Add additional setup if needed
+  }
+
+  {{#with model}}
+  {{#if (isEqual term 'Register')}}
+  @Test
+  @DisplayName("Should return 201 code when creating a new entity")
+  void givenValidEntity_whenCreate_thenReturnCreated() {
+    // Arrange
+    when({{camelCase service.name}}.execute(sampleDto)).thenReturn(mockedResponse);
+
+    // Act
+    ResponseEntity<{{javaName outSchema}}> response = controller.{{operationId}}(sampleDto);
+
+    // Assert
+    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CREATED);
+    assertThat(response.getBody()).isEqualTo(mockedResponse);
+    verify({{camelCase service.name}}, times(1)).execute(sampleDto);
+  }
+  {{/if}}
+  {{#if (isEqual term 'Control')}}
+  @Test
+  @DisplayName("Should return 200 code when controlling a Control Record")
+  void givenValidEntity_when{{javaName term}}_thenReturnOk() {
+    // Arrange
+    when({{camelCase service.name}}.execute(sampleDto)).thenReturn(mockedResponse);
+
+    // Act
+    ResponseEntity<{{javaName outSchema}}> response = controller.{{operationId}}(sampleDto);
+
+    // Assert
+    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+    assertThat(response.getBody()).isEqualTo(mockedResponse);
+    verify({{camelCase service.name}}, times(1)).execute(sampleDto);
+  }
+  {{/if}}
+  {{#if (isEqual term 'Initiate')}}
+  @Test
+  @DisplayName("Should return 200 code when controlling a Control Record")
+  void givenValidEntity_when{{javaName term}}_thenReturnOk() {
+    // Arrange
+    when({{camelCase service.name}}.execute(sampleDto)).thenReturn(mockedResponse);
+
+    // Act
+    ResponseEntity<{{javaName outSchema}}> response = controller.{{operationId}}(sampleDto);
+
+    // Assert
+    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+    assertThat(response.getBody()).isEqualTo(mockedResponse);
+    verify({{camelCase service.name}}, times(1)).execute(sampleDto);
+  }
+  {{/if}}
+  {{#if (isEqual term 'Retrieve')}}
+  @Test
+  @DisplayName("Should return entity by ID")
+  void givenExistingId_whenGetById_thenReturnEntity() {
+    // Arrange
+    when({{camelCase service.name}}.execute(sampleDto)).thenReturn(mockedResponse);
+
+    // Act
+    ResponseEntity<{{javaName outSchema}}> response = controller.{{operationId}}(MOCK_ID);
+
+    // Assert
+    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+    assertThat(response.getBody()).isEqualTo(mockedResponse);
+    verify({{camelCase service.name}}, times(1)).execute(sampleDto);
+  }
+  {{/if}}
+  {{#if (isEqual term 'Update')}}
+  @Test
+  @DisplayName("Should return no content when updating entity")
+  void givenValidEntity_whenUpdate_thenReturnNoContent() {
+    // Arrange
+    // Act
+    ResponseEntity<Void> response = controller.{{operationId}}(sampleDto);
+
+    // Assert
+    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NO_CONTENT);
+    verify({{camelCase service.name}}, times(1)).execute(sampleDto);
+  }
+  {{/if}}
+  {{#if (isEqual term 'Delete')}}
+  @Test
+  @DisplayName("Should return no content when deleting entity by ID")
+  void givenExistingId_whenDeleteById_thenReturnNoContent() {
+    // Arrange
+    // Act
+    ResponseEntity<Void> response = controller.{{operationId}}(MOCK_ID);
+
+    // Assert
+    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NO_CONTENT);
+    verify({{camelCase service.name}}, times(1)).execute(MOCK_ID);
+  }
+  {{/if}}
+  {{#if (isEqual term 'RetrieveAll')}}
+  @Test
+  @DisplayName("Should return paginated and filtered data")
+  void givenFiltersAndPagination_whenGetFilteredAndPaginated_thenReturnPaginatedData() {
+    // Arrange
+    List<String> filters = List.of("filter1");
+    List<String> paginations = List.of("pagination1");
+    int page = 0;
+    int size = 10;
+
+    {{#if outListSchema}}
+    List<{{javaName outListSchema}}> content = List.of(new {{javaName outListSchema}}());
+    {{else}}
+    List<{{javaName outSchema}}> content = List.of(new {{javaName outSchema}}());
+    {{/if}}
+    Page<{{javaName outSchema}}> pageResult = 
+        new PageImpl<>(content, PageRequest.of(page, size), content.size());
+
+    when({{camelCase service.name}}.execute(filters, page, size, paginations))
+        .thenReturn(pageResult);
+
+    // Act
+    ResponseEntity<DataPaginatedResponse<{{javaName outSchema}}>> response =
+        controller.{{operationId}}(filters, page, size, paginations);
+
+    // Assert
+    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+    assertThat(response.getBody().getContent()).containsExactlyElementsOf(content);
+    assertThat(response.getBody().getTotalElements()).isEqualTo(1L);
+    verify({{camelCase service.name}}, times(1)).execute(filters, page, size, paginations);
+  }
+  {{/if}}
+  {{#if (isEqual term 'Execute')}}
+  @Test
+  @DisplayName("Should return result from execution")
+  void givenInput_whenExecute_thenReturnResult() {
+    // Arrange
+    when({{camelCase service.name}}.execute(sampleDto)).thenReturn(mockedResponse);
+
+    // Act
+    ResponseEntity<{{javaName outSchema}}> response = controller.{{operationId}}(sampleDto);
+
+    // Assert
+    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+    assertThat(response.getBody()).isEqualTo(mockedResponse);
+    verify({{camelCase service.name}}, times(1)).execute(sampleDto);
+  }
+  {{/if}}
+  {{/with}}
+}

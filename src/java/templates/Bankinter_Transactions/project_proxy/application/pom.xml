@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <artifactId>amc-amcor-pt-microservice-parent</artifactId>
+        <groupId>com.bankinter.base.amc.amcor.pt</groupId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <groupId>com.bankinter.services.cmd</groupId>
+    <artifactId>ms-payment-proxy</artifactId>
+    <version>1.0.0</version>
+
+    <description>This project will contain all the business logic for cics transactions related to payment domain</description>
+
+    <dependencies>
+        <!-- AMCOR dependencies -->
+        <dependency>
+            <groupId>com.bankinter.base.amc.amcor</groupId>
+            <artifactId>amc-amcor-lib-web-imperative</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.bankinter.base.amc.amcor.pt</groupId>
+            <artifactId>amc-amcor-pt-starter-cics</artifactId>
+        </dependency>
+        <!-- AMCOR dependencies -->
+
+        <!-- Controller -->
+        <dependency>
+            <groupId>com.bankinter.services.cmd</groupId>
+            <artifactId>api-payment-controller</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- Controller -->
+
+        <!-- Bean transactions -->
+        <dependency>
+            <groupId>com.bankinter.services.cmd</groupId>
+            <artifactId>tx-payment-cics</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- Bean transactions -->
+
+        <!-- Legacy dependency for sequence number -->
+        <dependency>
+            <groupId>com.ibm.db2.jcc</groupId>
+            <artifactId>db2-spring-framework</artifactId>
+            <version>0.0.1</version>
+        </dependency>
+        <!-- Legacy dependency for sequence number -->
+
+        <!-- temporary dependencies for local stress tests -->
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-core</artifactId>
+        </dependency>
+        <!-- temporary dependencies for local stress tests -->
+
+    </dependencies>
+
+</project>

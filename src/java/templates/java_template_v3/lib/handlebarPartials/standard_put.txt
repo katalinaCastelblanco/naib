@@ -1,0 +1,10 @@
+@Operation(
+    description = "{{documentation}}",
+    tags = { {{#each tags}}"{{this}}"{{#unless @last}}, {{/unless}}{{/each}} }
+    )
+@PutMapping("/{{path.path}}")
+public ResponseEntity<{{javaName outSchema}}> {{camelCase service.name}}(@Valid @RequestBody final {{javaName inSchema}} {{camelCase inSchema}}) {
+    logger.debug("{{javaName service.name}}Controller");    
+
+    return ResponseEntity.ok(this.{{service.name}}.execute({{camelCase inSchema}}));
+}

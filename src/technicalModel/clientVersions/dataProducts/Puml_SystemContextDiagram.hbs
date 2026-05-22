@@ -1,0 +1,17 @@
+@startuml
+'https://plantuml.com/component-diagram
+
+hide empty members
+title {{label}}
+header System Context Diagram
+left to right direction
+
+skinparam actorStyle awesome
+
+actor "{{label}}" as (service)
+
+{{#each externalDependencies}}
+ "{{service}} Data Product" as ({{provider}})
+ (service) <-- ({{provider}}) : {{service}}
+{{/each}}
+@enduml

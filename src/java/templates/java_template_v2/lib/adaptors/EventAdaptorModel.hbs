@@ -1,0 +1,53 @@
+package {{config.package}}.{{config.adaptor.path}};
+
+{{> ImportsJavaUtils}}
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import {{config.base_package_path}}.common.exception.BusinessException; 
+import {{config.package}}.{{config.adaptorInterface.path}}.{{javaName model.name}}; 
+import {{config.package}}.{{config.adaptorConsumer.path}}.{{javaName model.name}}Consumer; 
+
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+
+// Structure pregenerated for on an Adaptor to subscribe to an event
+// pending add the dependencies with event subcribers service
+
+public class {{model.name}}Impl implements {{javaName model.name}}{
+
+	private static final Logger logger = LoggerFactory.getLogger({{model.name}}.class);
+	private final {{javaName model.name}}Consumer {{camelCase model.name}}Consumer;
+
+	public {{javaName model.name}}Impl(final {{javaName model.name}}Consumer {{camelCase model.name}}Consumer) {
+		this.{{camelCase model.name}}Consumer = {{camelCase model.name}}Consumer;
+	}
+
+	public {{model.output}} execute({{javaName model.input}} inputClass){
+
+		// implement the logic of the method
+	}
+	
+	/* ------- Documentation Provided -------------
+	
+	{{#with model}}
+
+	name: {{name}}
+	output class: {{output}}
+	Events to generate: 
+	{{#each events}}
+	- {{this}}
+	{{/each}}
+	Dependencies:
+	{{#each dependencies}}
+		- label: {{label}}
+		- uri: {{uri}}
+		- documentation: {{documentation}}
+	{{/each}}
+    
+	Documentation: {{documentation}}
+
+	{{/with}}
+	*/
+
+}

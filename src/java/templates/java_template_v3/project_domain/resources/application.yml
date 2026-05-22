@@ -1,0 +1,25 @@
+amcor:
+  application:
+    name: ms-payment-initiation
+    version: 1.0.0
+    framework-version: PROJECT_VERSION
+
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: payments
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    prometheus:
+      enabled: true
+  prometheus:
+    metrics:
+      export:
+        enabled: true

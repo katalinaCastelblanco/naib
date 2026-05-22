@@ -1,0 +1,48 @@
+logging:
+  level:
+    org:
+      springframework: INFO
+springdoc:
+  swagger-ui:
+    use-root-path: true
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,info,jolokia,beans,env,loggers
+      base-path: /manage
+  endpoint:
+    info:
+      enabled: true
+amcor:
+  application:
+    name: {{#each config.projects}}{{#if (isEqual this.name 'domain')}}{{this.projectName}}{{/if}}{{/each}}
+    version: 0.0.1-SNAPSHOT
+    framework-version: 0.0.5-SNAPSHOT
+  integration:
+    rest:
+      external-clients:
+        clients:
+          ext-example:
+            url: https://api.int.bankinter.bk/example/
+{{#if (isEqual model.technicalPattern 'MongoDB')}}
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: {{config.applicationName}}
+{{else if (isEqual model.technicalPattern 'SpringbootSQL')}}
+spring:
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=master;encrypt=false
+    username: sa
+    password: YourStrong@Passw0rd
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    database-platform: org.hibernate.dialect.SQLServerDialect
+    hibernate:
+      ddl-auto: update
+{{/if}}

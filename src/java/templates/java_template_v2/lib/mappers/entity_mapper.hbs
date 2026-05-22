@@ -1,0 +1,11 @@
+package {{config.package}}.{{config.mapper.path}};
+
+import {{config.package}}.{{config.entity.path}}.{{javaName model.modelEntity}};
+import {{config.package}}.{{config.entity.path}}.{{javaName model.queryEntity}};
+import org.mapstruct.Mapper;
+
+@Mapper(componentModel = "spring")
+public interface {{javaName model.name}} {
+    {{javaName model.modelEntity}} toDomain({{javaName model.queryEntity}} query);
+    {{javaName model.queryEntity}} toQueryEntity({{javaName model.modelEntity}} model);
+}

@@ -1,0 +1,114 @@
+package {{config.package}}.{{config.appConfig.path}};
+
+// External services
+{{#each model.imports.externalServices}}
+import {{../config.package}}.{{../config.serviceExternalInterface.path}}.{{externalServiceInterfaceName this}};
+import {{../config.package}}.{{../config.serviceExternal.path}}.{{externalServiceName this}};
+import {{../config.package}}.{{../config.serviceInterface.path}}.{{domainServiceInterfaceName this}};
+import {{../config.package}}.{{../config.service.path}}.{{domainServiceName this}};
+
+{{/each}}
+// Domain services
+{{#each model.imports.services}}
+import {{../config.package}}.{{../config.service.path}}.{{domainServiceName this}};
+import {{../config.package}}.{{../config.serviceInterface.path}}.{{domainServiceInterfaceName this}};
+{{/each}}
+// Adaptors
+{{#each model.imports.adaptors}}
+import {{../config.package}}.{{../config.adaptor.path}}.{{javaName this}}Impl;
+import {{../config.package}}.{{../config.adaptorConsumer.path}}.{{javaName this}}Consumer;
+import {{../config.package}}.{{../config.adaptorInterface.path}}.{{javaName this}};
+{{/each}}
+// Data Adaptors
+{{#each model.imports.dataAdaptors}}
+import {{../config.package}}.{{../config.repositoryAdaptorInterface.path}}.{{javaName this}};
+import {{../config.package}}.{{../config.repositoryAdaptor.path}}.{{javaName this}}Impl;
+{{/each}}
+// Commands
+{{#each model.imports.commands}}
+import {{../config.package}}.{{../config.command.path}}.{{commandName this}};
+import {{../config.package}}.{{../config.serviceInterface.path}}.{{commandInterfaceName this}};
+{{/each}}
+// Mappers
+{{#each model.imports.mappers}}
+import {{../config.package}}.{{../config.mapper.path}}.{{javaName this}};
+{{/each}}
+// Repositories
+{{#each model.imports.repos}}
+import {{../config.package}}.{{../config.repository.path}}.{{repositoryName this}};
+import {{../config.package}}.{{../config.repositoryMapper.path}}.{{repositoryMapperName this}};
+{{/each}}
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class AppConfig {
+
+    {{#each model.domainServices}}
+    {{#if this.external}}
+    @Bean
+    public {{externalServiceInterfaceName this.name}} {{camelCase this.name}}({{domainServiceInterfaceName this.name}} {{camelCase (domainServiceInterfaceName this.name)}}{{#if this.input}}, {{mapperName this.input}} {{camelCase (mapperName this.input)}}{{/if}}{{#if this.output}}{{#unless (isEqual this.output this.input)}},{{mapperName this.output}} {{camelCase (mapperName this.output)}}{{/unless}}{{/if}}{{#if this.outputList}}{{#unless (isEqual this.outputList this.input)}}, {{mapperName this.outputList}} {{camelCase (mapperName this.outputList)}}{{/unless}}{{/if}}) {
+      return new {{externalServiceName name}}({{camelCase (domainServiceInterfaceName this.name)}}{{#if this.input}}, {{camelCase (mapperName this.input)}}{{/if}}{{#if this.output}}{{#unless (isEqual this.output this.input)}}, {{camelCase (mapperName this.output)}}{{/unless}}{{/if}}{{#if this.outputList}}{{#unless (isEqual this.outputList this.input)}}, {{camelCase (mapperName this.outputList)}}{{/unless}}{{/if}});
+    }
+    @Bean
+    public {{domainServiceInterfaceName this.name}} {{camelCase (domainServiceInterfaceName this.name)}}({{#each this.dependencies}}{{#if (isServiceDomain this)}} {{domainServiceInterfaceName this}} {{else}}{{javaName this}} {{/if}} {{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+      return new {{domainServiceName name}}({{#each this.dependencies}}{{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}});
+    }
+    {{else}}
+    @Bean
+    public {{domainServiceInterfaceName this.name}} {{camelCase this.name}}({{#each this.dependencies}}{{#if (isServiceDomain this)}} {{domainServiceInterfaceName this}} {{else}}{{javaName this}} {{/if}} {{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+      return new {{domainServiceName name}}({{#each this.dependencies}}{{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}});
+    }
+    {{/if}}
+
+    {{/each}}
+    {{#each model.integrationAdapters}}
+    @Bean
+    public {{javaName this.name}} {{camelCase this.name}}({{javaName this.name}}Consumer {{camelCase this.name}}Consumer{{#each this.dependencies}},{{javaName this}} {{camelCase this}}{{/each}}) {
+      return new {{javaName name}}Impl({{camelCase this.name}}Consumer{{#each this.dependencies}}, {{camelCase this}}{{/each}});
+    }
+
+    {{/each}}
+    {{#each model.roots.controlRecord.commands}}
+    @Bean
+    public {{javaName this.name}} {{camelCase this.name}}({{repositoryMapperName this.entity}} {{camelCase (repositoryMapperName this.entity)}}{{#if this.dependencies}}, {{/if}}{{#each this.dependencies}}{{javaName this}} {{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+      return new {{javaName name}}Impl({{camelCase (repositoryMapperName this.entity)}}{{#if this.dependencies}}, {{/if}}{{#each this.dependencies}}{{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}});
+    }
+
+    {{/each}}
+    {{#each model.roots.configuration.commands}}
+    @Bean
+    public {{javaName this.name}} {{camelCase this.name}}({{repositoryMapperName this.entity}} {{camelCase (repositoryMapperName this.entity)}}{{#if this.dependencies}}, {{/if}}{{#each this.dependencies}}{{javaName this}} {{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+		  return new {{javaName name}}Impl({{camelCase (repositoryMapperName this.entity)}}{{#if this.dependencies}}, {{/if}}{{#each this.dependencies}}{{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}});
+	  }
+
+    {{/each}}
+    {{#each model.roots.referenceData.commands}}
+    @Bean
+    public {{javaName this.name}} {{camelCase this.name}}({{repositoryMapperName this.entity}} {{camelCase (repositoryMapperName this.entity)}}{{#if this.dependencies}}, {{/if}}{{#each this.dependencies}}{{javaName this}} {{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+		  return new {{javaName name}}Impl({{camelCase (repositoryMapperName this.entity)}}{{#if this.dependencies}}, {{/if}}{{#each this.dependencies}}{{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}});
+	  }
+
+    {{/each}}
+    {{#if model.roots.controlRecord}}
+    @Bean
+    public {{repositoryAdaptorInterfaceName 'ControlRecord'}} {{camelCase (repositoryAdaptorInterfaceName 'ControlRecord')}}({{repositoryName 'ControlRecord'}} {{camelCase (repositoryName 'ControlRecord')}}) {
+      return new {{repositoryAdaptorName 'ControlRecord'}}({{camelCase (repositoryName 'ControlRecord')}});
+    }
+
+    {{/if}}
+    {{#each model.roots.referenceData.entities}}
+    @Bean
+    public {{repositoryAdaptorInterfaceName this.name}} {{camelCase (repositoryAdaptorInterfaceName this.name)}}({{repositoryName this.name}} {{camelCase (repositoryName this.name)}}) {
+      return new {{repositoryAdaptorName this.name}}({{camelCase (repositoryName this.name)}});
+    }
+
+    {{/each}}
+    {{#each model.roots.configuration.entities}}
+    @Bean
+    public {{repositoryAdaptorInterfaceName this.name}} {{camelCase (repositoryAdaptorInterfaceName this.name)}}({{repositoryName this.name}} {{camelCase (repositoryName this.name)}}) {
+      return new {{repositoryAdaptorName this.name}}({{camelCase (repositoryName this.name)}});
+    }
+
+    {{/each}}
+}

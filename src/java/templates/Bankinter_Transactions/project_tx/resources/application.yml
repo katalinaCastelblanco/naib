@@ -1,0 +1,66 @@
+amcor:
+  localdev:
+    min-port-range: 8091
+    max-port-range: 8098
+  application:
+    name: ms-payment-proxy
+    version: 0.0.1-SNAPSHOT
+    framework-version: 0.0.1-SNAPSHOT
+
+spring:
+  datasource:
+    driver-class-name: com.ibm.db2.jcc.DB2Driver
+    url: jdbc:db2://10.135.200.14:50000/teste:currentSchema=DB2INST1;
+    username: net1user
+    password: Fl00rm0p
+    hikari:
+      maximumPoolSize: 100
+      minimumIdle: 5
+      idleTimeout: 600000
+      connectionTimeout: 30000
+      maxLifetime: 1800000
+  jpa:
+    database-platform: org.hibernate.dialect.DB2Dialect
+
+hostConnection:
+  name: production
+  procedureName: NEXTNRSEQ
+  connectTimeout: 3000
+  disconnectTimeout: 3000
+  messageTimeout: 30000
+  typeClassHost:
+    name: com.bankinter.base.amc.amcor.pt.internal.cics.hostconnection.host.ip.HostProtocolNBIP
+  poolSettings:
+    enabled: false
+    aquireOnPoolOverflow: false
+    maxPoolConnections: 25
+    minPoolConnections: 1
+  settings:
+    tcp:
+      host: 31.244.40.54
+      port: 53075
+      typeClassSocket:
+        name: com.bankinter.base.amc.amcor.pt.internal.cics.hostconnection.host.ip.HostSocket
+        parameterClass:
+          parameterName: timeout
+          parameterType: int
+          parameterValue: 0
+    tcpProperty:
+      methodName: ReceiveBufferSize
+      type: int
+      value: 20000
+
+# Temporary values for local stress tests
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  endpoint:
+    prometheus:
+      enabled: true
+# Temporary values for local stress tests

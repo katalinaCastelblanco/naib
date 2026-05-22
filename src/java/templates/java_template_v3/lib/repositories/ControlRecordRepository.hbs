@@ -1,0 +1,15 @@
+package {{config.package}}.{{config.repository.path}};
+
+import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.mongodb.repository.Query;
+import org.springframework.data.querydsl.QuerydslPredicateExecutor;
+import org.springframework.stereotype.Repository;
+import {{config.package}}.{{config.entity.path}}.ControlRecordEnt;
+import java.util.Optional;
+
+
+@Repository
+public interface ControlRecordRepository
+        extends MongoRepository<ControlRecordEnt, String>, QuerydslPredicateExecutor<ControlRecordEnt> {
+}
+

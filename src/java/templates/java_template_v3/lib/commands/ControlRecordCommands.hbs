@@ -1,0 +1,101 @@
+package {{config.package}}.{{config.command.path}};
+
+{{> ImportsDomainServices}}
+
+import {{config.package}}.{{config.serviceInterface.path}}.{{javaName model.name}};
+import {{config.package}}.{{config.entity.path}}.ControlRecordEnt;
+import {{config.package}}.{{config.repository.path}}.ControlRecordRepository;
+import {{config.package}}.{{config.schema.path}}.ControlRecordStatusENUM;
+import {{config.base_package_path}}.exception.model.AmcorErrorType;
+import {{config.base_package_path}}.exception.model.ErrorData;
+import {{config.package}}.{{config.adaptorInterface.path}}.ControlRecordStateChangeEventEmiter;
+{{#each model.dependencies}}
+import {{../config.package}}.{{../config.adaptorInterface.path}}.{{javaName this}};
+{{/each}}
+
+public class ControlRecordCommandsImpl implements ControlRecordCommands {
+
+    Logger logger = LoggerFactory.getLogger(ControlRecordCommandsImpl.class);
+
+    private final ControlRecordRepository controlRecordRepository;
+    private final ControlRecordStateChangeEventEmiter controlRecordStateChangeEventEmiter;
+    {{#each model.dependencies}}
+    private final {{javaName this}} {{camelCase this}};
+    {{/each}}
+
+    public ControlRecordCommandsImpl(ControlRecordRepository controlRecordRepository, ControlRecordStateChangeEventEmiter controlRecordStateChangeEventEmiter{{#each model.dependencies}}, {{javaName this}} {{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+        this.controlRecordRepository = controlRecordRepository;
+        this.controlRecordStateChangeEventEmiter = controlRecordStateChangeEventEmiter;
+        {{#each model.dependencies}}
+        this.{{camelCase this}} = {{camelCase this}};
+        {{/each}}
+    }
+
+    public ControlRecordEnt create{{javaName model.controlRecord}}(ControlRecordEnt controlRecord) {
+        logger.debug("create{{javaName model.controlRecord}}() for id: {}", controlRecord.getControlRecordId());
+           
+        // Save the new record
+        ControlRecordEnt savedRecord = controlRecordRepository.save(controlRecord);
+        logger.debug("Successfully created {{camelCase model.controlRecord}} with id: {}", savedRecord.getControlRecordId());
+        return savedRecord;
+    }
+
+    public Optional<ControlRecordEnt> find{{javaName model.controlRecord}}ById(String controlRecordId) {
+        logger.debug("find{{javaName model.controlRecord}}ById() for id: {}", controlRecordId);        
+
+        Optional<ControlRecordEnt> result = controlRecordRepository.findById(controlRecordId);
+        
+        if (result.isPresent()) {
+            logger.debug("Found Control Record with id: {}", controlRecordId);
+        } else {
+            logger.debug("No Control Record found with id: {}", controlRecordId);
+        }
+        
+        return result;
+    }
+
+    public ControlRecordEnt update{{javaName model.controlRecord}}(ControlRecordEnt controlRecord) {
+        logger.debug("update{{javaName model.controlRecord}}() for id: {}", controlRecord.getControlRecordId());
+
+        // Fetch the existing ControlRecord from the database
+        String controlRecordId = controlRecord.getControlRecordId();
+        Optional<ControlRecordEnt> existingControlRecordOptional = controlRecordRepository.findById(controlRecordId);
+
+        if (existingControlRecordOptional.isPresent()) {
+            ControlRecordEnt existingRecord = existingControlRecordOptional.get();
+            
+            // Update only the fields that should be updated
+            existingRecord.setControlRecordStatus(controlRecord.getControlRecordStatus());   
+            
+            // Save the updated entity
+            ControlRecordEnt savedRecord = controlRecordRepository.save(existingRecord);
+            logger.debug("Successfully updated {{camelCase model.controlRecord}} with id: {}", controlRecordId);
+            return savedRecord;
+        } else {
+            List<ErrorData> errors = new ArrayList<>();
+            errors.add(ErrorData.fromCodeAndMessage("COD-001", "{{camelCase model.controlRecord}} with id " + controlRecordId + " not found"));
+            logger.error("{{camelCase model.controlRecord}} with id {} not found", controlRecordId);
+            throw new BusinessException(AmcorErrorType.DATA, errors, "ControlRecord not found", null);
+        }
+    }
+
+    public ControlRecordEnt delete{{javaName model.controlRecord}}ById(String controlRecordId) {
+        logger.debug("delete{{javaName model.controlRecord}}()");
+
+        // Check if the record exists before attempting to delete
+        Optional<ControlRecordEnt> existingControlRecord = controlRecordRepository.findById(controlRecordId);
+        
+        if (existingControlRecord.isPresent()) {
+            // Delete the ControlRecord from the database
+            controlRecordRepository.deleteById(controlRecordId);
+            logger.debug("Successfully deleted {{camelCase model.controlRecord}} with id: {}", controlRecordId);
+            return existingControlRecord.get();
+        } else {
+            // If the record does not exist, throw an exception
+            List<ErrorData> errors = new ArrayList<>();
+            errors.add(ErrorData.fromCodeAndMessage("COD-001", "{{camelCase model.controlRecord}} with id " + controlRecordId + " not found for deletion"));
+            logger.error("{{camelCase model.controlRecord}} with id {} not found for deletion", controlRecordId);
+            throw new BusinessException(AmcorErrorType.DATA, errors, "ControlRecord not found", null);
+        }
+    }
+}

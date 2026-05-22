@@ -1,0 +1,139 @@
+package {{config.package}}.{{config.entity.path}};
+
+import java.util.*;
+{{#if model.imports.types.object}}
+import java.util.Objects;
+{{/if}}
+{{#if model.imports.types.optional}}
+import java.util.Optional;
+{{/if}}
+{{#if model.imports.types.list}}
+import java.util.List;
+{{/if}}
+{{#if model.imports.types.arrayList}}
+import java.util.ArrayList;
+{{/if}}
+{{#if model.imports.types.date}}
+import java.util.Date;
+{{/if}}
+{{#if model.queryEntity}}
+import com.querydsl.core.annotations.QueryEntity;
+import org.springframework.data.mongodb.core.mapping.Document;
+{{/if}}
+{{#each model.imports.entities}}
+{{#if (endsWith this "ENUM")}} 
+import {{../config.package}}.{{../config.schema.path}}.{{javaName this}};
+{{else}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/if}}
+{{/each}}
+
+{{#if model.queryEntity}}
+@QueryEntity
+@Document(collection = "{{config.domainName}}-control-records")
+{{/if}}
+public final class {{javaName model.name}}{{#if model.extends}} extends {{javaName model.extends}}{{/if}} {
+    {{#each model.properties}}    
+    private {{> attributeTypeDef}};
+    {{/each}}
+    public {{javaName model.name}}(){}
+
+    private {{javaName model.name}}({{javaName model.name}}Builder builder) {
+        {{#if model.extends}}
+        super(builder);
+        {{/if}}
+        {{#each model.properties}}
+        {{#if (isEqual this.required true)}} 
+        this.{{camelCase this.name}} = Objects.requireNonNull(builder.{{camelCase this.name}}, "{{javaName this.name}} cannot be null");
+        {{else}}
+        this.{{camelCase this.name}} = builder.{{camelCase this.name}}; // Accept nulls
+        {{/if}}
+        {{/each}}
+    }
+
+    {{!-- Getters --}}
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    public List<{{javaName this.object}}> get{{javaName this.name}}() {
+        return {{camelCase this.name}};
+    }
+    {{else}}
+    public {{translatePropertyType this}} get{{javaName this.name}}() {
+        return {{camelCase this.name}};
+    }
+    {{/if}}
+    {{/each}}
+ 
+
+    {{!-- Setters --}}
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    public void set{{javaName this.name}}(List<{{javaName this.object}}> {{camelCase this.name}}) {
+        this.{{camelCase this.name}} = {{camelCase this.name}};
+    }
+    public void add{{javaName this.name}}({{javaName this.object}} {{camelCase this.name}}) {
+        this.{{camelCase this.name}}.add({{camelCase this.name}});
+    }
+    {{else}}
+    public void set{{javaName this.name}}({{translatePropertyType this}} {{camelCase this.name}}){
+        this.{{camelCase this.name}} = {{camelCase this.name}};
+    }
+    {{/if}}
+    {{/each}}
+
+    public static class {{javaName model.name}}Builder {{#if model.extends}}extends Builder<{{javaName model.name}}Builder>{{/if}}{
+        {{#each model.properties}}
+        private {{> attributeTypeDef}};
+        {{/each}}
+
+        {{#each model.properties}}
+        public {{javaName ../model.name}}Builder {{camelCase this.name}}({{#if (isObjectArray this.type)}}List<{{javaName this.object}}>{{else}}{{translatePropertyType this}}{{/if}} {{camelCase this.name}}) {
+            {{#if (isEqual this.required true)}} 
+            this.{{camelCase this.name}} = Objects.requireNonNull({{camelCase this.name}}, "{{javaName this.name}} cannot be null");
+            {{else}}
+            this.{{camelCase this.name}} ={{camelCase this.name}}; // Accept nulls
+            {{/if}}
+            return this;
+        }
+        {{/each}}
+  
+        {{#if model.extends}}
+        @Override
+        {{/if}}
+        public {{javaName model.name}}Builder self() {
+            validate();
+            return this;
+        }
+
+        {{#if model.extends}}
+        @Override
+        {{/if}}
+        public {{javaName model.name}} build() {
+            return new {{javaName model.name}}(this);
+        }
+        
+        
+        private void validate() {
+            // Validate the required fields
+            {{#each model.properties}}
+            {{#if (isEqual this.required true)}} 
+            Objects.requireNonNull({{camelCase this.name}}, "{{javaName this.name}} must be set");
+            {{/if}}
+            {{/each}}
+        }
+    }
+
+    public static {{javaName model.name}}Builder builder() {
+        return new {{javaName model.name}}Builder();
+    }
+
+
+    @Override
+    public String toString() {
+        return "{{javaName model.name}}{" +
+            {{#each model.properties}}
+            "{{camelCase this.name}} = " + {{camelCase this.name}} +
+            {{/each}}
+            '}';
+    }
+}

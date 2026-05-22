@@ -1,0 +1,103 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// import entities
+import {{config.package}}.{{config.entity.path}}.{{entityName "Workstep"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "ControlRecord"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+import {{config.package}}.{{config.schema.path}}.ControlRecordStatusENUM;
+import {{config.package}}.{{config.schema.path}}.WorkstepStatusENUM;
+import {{config.package}}.{{config.entity.path}}.{{entityName "FlowCondition"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "ExecuteWorkstepInput"}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName 'ExecuteWorkstep'}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName 'ExecuteRecoveryFlow'}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName 'ExecuteWorkFlow'}};
+
+// import services and commands
+import {{config.package}}.{{config.commandInterface.path}}.ProcedureCommand;
+
+ 
+public class {{domainServiceName model.name}} implements {{domainServiceInterfaceName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);
+
+	private final {{domainServiceInterfaceName 'ExecuteWorkstep'}} executeWorkstep;
+	private final {{domainServiceInterfaceName 'ExecuteRecoveryFlow'}} executeRecoveryFlow;
+	private final ProcedureCommand procedureCommand;
+
+	public {{domainServiceName model.name}}({{domainServiceInterfaceName 'ExecuteWorkstep'}} executeWorkstep, ProcedureCommand procedureCommand, {{domainServiceInterfaceName 'ExecuteRecoveryFlow'}} executeRecoveryFlow) {
+		this.executeWorkstep = executeWorkstep;
+		this.procedureCommand = procedureCommand;
+		this.executeRecoveryFlow = executeRecoveryFlow;
+	}
+
+	public {{entityName "ControlRecord"}}  execute({{entityName "ControlRecord"}} controlRecord) {
+		logger.debug("ExecuteWorkFlow.execute()");
+
+		boolean availableWorksteps;
+
+		do {
+			if (controlRecord.getControlRecordStatus() == ControlRecordStatusENUM.IN_PROGRESS) {
+				controlRecord = processInProgress(controlRecord);
+			} else if (controlRecord.getControlRecordStatus() == ControlRecordStatusENUM.REQUIRES_RECOVERY ||
+					controlRecord.getControlRecordStatus() == ControlRecordStatusENUM.IN_RECOVERY) {
+				controlRecord = processRecovery(controlRecord);
+			}
+
+			availableWorksteps = hasAvailableWorksteps(controlRecord);
+		} while (availableWorksteps);
+
+		return controlRecord;
+	}
+
+	private {{entityName "ControlRecord"}} processInProgress({{entityName "ControlRecord"}} controlRecord) {
+		for ({{entityName "Workstep"}} workstep : controlRecord.getWorksteps()) {
+			if (workstep.getWorkstepStatus() == WorkstepStatusENUM.AVAILABLE) {
+				{{entityName "ExecuteWorkstepInput"}} executeWorkstepInput = new {{entityName "ExecuteWorkstepInput"}}();
+				executeWorkstepInput.setWorkstep(workstep);
+				executeWorkstepInput.setAssetType(controlRecord.getAssetType());
+				executeWorkstepInput.setContextData(controlRecord.getContextData());
+				
+				workstep = this.executeWorkstep.execute(executeWorkstepInput);
+
+				if (workstep.getWorkstepStatus() == WorkstepStatusENUM.REQUIRES_RECOVERY) {
+					controlRecord.setControlRecordStatus(ControlRecordStatusENUM.REQUIRES_RECOVERY);
+				}else{
+					for({{entityName "FlowCondition"}} flowCondition: workstep.getPostconditions()){
+						controlRecord.addFlowConditions(flowCondition);
+					}
+				}
+
+				this.procedureCommand.update{{entityName "ControlRecord"}}(controlRecord);
+			}
+		}
+
+		if (controlRecord.getControlRecordStatus() == ControlRecordStatusENUM.REQUIRES_RECOVERY) {
+			controlRecord = ({{entityName "ControlRecord"}}) this.executeRecoveryFlow.execute(controlRecord);
+		} else {
+			controlRecord = this.procedureCommand.recalculateWorkflow(controlRecord);
+		}
+
+		return controlRecord;
+	}
+
+	private {{entityName "ControlRecord"}} processRecovery({{entityName "ControlRecord"}} controlRecord) {
+		controlRecord = ({{entityName "ControlRecord"}}) this.executeRecoveryFlow.execute(controlRecord);
+		return controlRecord;
+	}
+
+	private boolean hasAvailableWorksteps({{entityName "ControlRecord"}} controlRecord) {
+		return this.procedureCommand.getWorkstepIndexByStatus(controlRecord, WorkstepStatusENUM.AVAILABLE) >= 0;
+	}
+	
+	/* ------- Documentation Provided -------------
+	{{#with model}}
+    
+	Documentation: {{documentation}}
+	{{/with}}
+
+	*/
+
+}

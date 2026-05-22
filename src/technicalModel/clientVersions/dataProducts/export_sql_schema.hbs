@@ -1,0 +1,23 @@
+{{#each entities}}
+CREATE TABLE {{name}} (
+    Id SERIAL PRIMARY KEY,
+    {{#each properties}}
+    {{#if (isEqual this.type 'object')}}
+    {{#if object}}
+    FOREIGN KEY {{this.name}} REFERENCES {{this.object}}(Id),
+    {{/if}}
+    {{/if}}
+    {{/each}}
+
+    {{#each properties}}
+    {{#unless (isEqual this.type 'array')}}
+    {{#if enumValues}}
+    {{javaName name}} ENUM ({{#each (string2Array enumValues ' ')}}"{{this}}"{{#unless @last}}, {{/unless}}{{/each}}){{#unless @last}},{{/unless}}
+    {{else}}
+    {{javaName name}} {{translatePropertyType this}}{{#unless @last}},{{/unless}}
+    {{/if}}
+    {{/unless}}
+    {{/each}}
+);
+
+{{/each}}       

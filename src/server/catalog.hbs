@@ -1,0 +1,34 @@
+<html lang='en'>
+    <head>
+        <meta charset='UTF-8' />
+        <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+        <title>BIAN Service Archimate Catalog</title>
+        <link rel='stylesheet' href='/milligram.css' />
+        <link rel='stylesheet' href='/style.css' />
+    </head>
+    <body>
+        <h1>BIAN Service Archimate Catalog</h1>
+        <table style='padding-right: 1em'>
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>Model Name</th>
+                    <th>Download</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each this}}
+                    <tr>
+                        <td>{{fileName}}</td>
+                        <td>{{modelName}}</td>
+                        <td>
+                            <a href='/catalog/{{fileName}}' download='{{fileName}}'>
+                                <button type='button'>Download</button>
+                            </a>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </body>
+</html>

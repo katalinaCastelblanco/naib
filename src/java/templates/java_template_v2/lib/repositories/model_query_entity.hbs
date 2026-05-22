@@ -1,0 +1,69 @@
+package {{config.package}}.{{config.queryEntity.path}};
+
+{{> ImportsEntities}}
+
+import com.querydsl.core.annotations.QueryEntity;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.MongoId;
+import org.springframework.data.mongodb.core.mapping.FieldType;
+import com.bankinter.base.amc.amcor.api.mongodb.model.AuditableDocumentEntity;
+import {{config.base_package_path}}.common.data.model.BaseData;
+
+{{#each model.imports.entities}}
+{{#if (endsWith this "ENUM")}} 
+import {{../config.package}}.{{../config.schema.path}}.{{javaName this}};
+{{else}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/if}}
+{{/each}}
+{{#each model.imports.queryEntity}}
+import {{../config.package}}.{{../config.queryEntity.path}}.{{javaName this}};
+{{/each}}
+
+@QueryEntity
+@Document(collection = "{{config.domainName}}-{{convertToDBName model.name}}")
+public class {{model.name}} implements BaseData<String>{ 
+
+    @Serial
+    private static final long serialVersionUID = {{generateSerial}};
+    
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    private List<{{this.object}}> {{camelCase this.name}} = new ArrayList<>();
+    {{else}}
+    {{#if (isEqual this.name "id")}}
+    @MongoId(targetType = FieldType.OBJECT_ID)
+    {{/if}}
+    private {{translatePropertyType this}} {{camelCase this.name}};
+    {{/if}}
+
+    {{/each}}
+    
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    public List<{{this.object}}> get{{javaName this.name}}() {
+        return this.{{camelCase this.name}};
+    }
+    {{else}}
+    public {{translatePropertyType this}} get{{javaName this.name}}() {
+        return this.{{camelCase this.name}};
+    }
+    {{/if}}
+
+    {{/each}}
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    public void set{{javaName this.name}}(List<{{this.object}}> properties) {
+        this.{{camelCase this.name}} = properties;
+    }
+    public void add{{javaName this.name}}({{this.object}} property) {
+        this.{{camelCase this.name}}.add(property);
+    }
+    {{else}}
+    public void set{{javaName this.name}}({{translatePropertyType this}} property){
+    this.{{camelCase this.name}} = property;
+    }
+    {{/if}}
+
+    {{/each}}
+}

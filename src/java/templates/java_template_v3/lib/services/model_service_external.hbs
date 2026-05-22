@@ -1,0 +1,99 @@
+package {{config.package}}.{{config.serviceExternal.path}};
+
+{{> ImportsDomainServices}}
+
+// import entities
+{{#each model.imports.entities}}
+{{#unless (endsWith this "Ent")}}
+import {{../config.package}}.{{../config.entity.path}}.{{entityName this}};
+{{/unless}}
+{{/each}}
+
+// import DTOs
+{{#each model.imports.entities}}
+{{#unless (or (isEqual this "contextData") (endsWith this "Ent"))}}
+import {{../config.package}}.{{../config.schema.path}}.{{dtoName this}};
+{{/unless}}
+{{/each}}
+
+// import Mappers
+{{#each model.imports.entities}}
+{{#unless (isEqual this "contextData")}}
+import {{../config.package}}.{{../config.mapper.path}}.{{mapperName this}};
+{{/unless}}
+{{/each}}
+
+// import services and commands
+{{#each model.imports.services}}
+import {{../config.package}}.{{../config.serviceInterface.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.adaptors}}
+import {{../config.package}}.{{../config.adaptorInterface.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.commands}}
+import {{../config.package}}.{{../config.command.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.repos}}
+import {{../config.package}}.{{../config.repository.path}}.{{javaName this}};
+{{/each}}
+// import interface 
+import {{config.package}}.{{config.serviceExternalInterface.path}}.{{javaName model.name}};
+
+{{#if model.byQualifier}}
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+{{/if}}
+ 
+public class {{externalServiceName model.name}} implements {{javaName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{externalServiceName model.name}}.class);
+
+	private final {{mapperName model.input}} {{camelCase (mapperName model.input)}};
+	{{#unless (isEqual model.output model.input)}}
+	private final {{mapperName model.output}} {{camelCase (mapperName model.output)}};
+	{{/unless}}	
+	{{#each model.imports.injects}} 
+	private final {{javaName this}} {{camelCase this}};
+	{{/each}}		
+
+	{{! --  Constructor }}
+	public {{externalServiceName model.name}}({{mapperName model.input}} {{camelCase (mapperName model.input)}}{{#unless (isEqual model.output model.input)}},{{mapperName model.output}} {{camelCase (mapperName model.output)}}{{/unless}}{{#each model.imports.injects}},{{javaName this}} {{this}}{{/each}}) {
+		this.{{camelCase (mapperName model.input)}} = {{camelCase (mapperName model.input)}};
+		{{#unless (isEqual model.output model.input)}}
+		this.{{camelCase (mapperName model.output)}} = {{camelCase (mapperName model.output)}};
+		{{/unless}}		
+		{{#each model.imports.injects}} 
+		this.{{camelCase this}} =  {{camelCase this}};
+		{{/each}}		
+	}
+
+	public {{#if model.outputList}}{{javaName model.outputList}}{{else}}{{dtoName model.output}}{{/if}} execute({{dtoName model.input}} inputClass{{#if model.byQualifier}}{{#unless model.external}}, ContextData contextData, AssetType assetType {{/unless}}{{/if}}) {
+		logger.debug("{{javaName model.name}}.execute()");
+		// Implement the logic of the method
+
+		{{#if (isEqualToAny model.output "controlRecord" "configuration")}} 
+		{{entityName model.output}} {{camelCase model.output}} = new {{entityName model.output}}();
+		{{#unless (isEqual model.output "configuration")}}
+		{{camelCase model.output}}.set{{javaName model.output}}Id(UUID.randomUUID().toString());
+		{{/unless}}
+		{{else}}
+		{{#if model.outputList}}
+		List<{{javaName model.outputList}}> {{camelCase model.outputList}} = {{javaName model.outputList}}.builder().build();
+		{{else}}
+		{{entityName model.output}} {{camelCase model.output}} = {{entityName model.output}}.builder().build();		
+		{{/if}}	
+		{{/if}}
+
+		return this.{{camelCase (mapperName model.output)}}.toDto({{model.output}});
+	}
+	
+	/* ------- Documentation Provided -------------
+	{{#with model}}
+    
+	Documentation: {{documentation}}
+
+	{{/with}}
+
+	*/
+
+}

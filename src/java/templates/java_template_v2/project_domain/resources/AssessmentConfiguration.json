@@ -1,0 +1,37 @@
+{
+  "paymentInitiation": {
+    "payment": [
+      {
+        "name": "BqUserAccessEntitlement",
+        "testStatus": "requested",
+        "order": 1,
+        "stopOnFailing": true,
+        "results": [
+          "failed",
+          "pass"
+        ]
+      },
+      {
+        "name": "BqSanctionListCompliance",
+        "testStatus": "requested",
+        "order": 1,
+        "stopOnFailing": true,
+        "results": [
+          "failed",
+          "pass"
+        ]
+      },
+      {
+        "name": "BqOperationalLimitsCompliance",
+        "testStatus": "planned",
+        "order": 2,
+        "stopOnFailing": true,
+        "results": [
+          "failed",
+          "pass",
+          "pendingAuthorization"
+        ]
+      }
+    ]
+  }
+}

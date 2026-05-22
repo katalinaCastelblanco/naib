@@ -1,0 +1,66 @@
+package {{config.package}}.{{config.command.path}};
+
+{{> ImportsDomainServices}}
+
+import {{config.package}}.{{config.serviceInterface.path}}.{{javaName model.name}};
+import {{config.package}}.{{config.entity.path}}.{{javaName model.input}};
+{{#unless (isEqual model.input model.output)}}
+import {{config.package}}.{{config.entity.path}}.{{javaName model.output}};
+{{/unless}}
+import {{config.package}}.{{config.repository.path}}.{{repositoryName model.entity}};
+import {{config.base_package_path}}.common.exception.model.AmcorErrorType;
+import {{config.base_package_path}}.common.exception.model.ErrorData;
+import {{config.package}}.{{config.repositoryMapper.path}}.{{repositoryMapperName model.entity}};
+{{#each model.dependencies}}
+{{#if (isIntegrationAdaptor this)}}
+import {{../config.package}}.{{../config.adaptorInterface.path}}.{{javaName this}};
+{{else}}
+import {{../config.package}}.{{../config.repositoryAdaptorInterface.path}}.{{javaName this}};
+{{/if}}
+{{/each}}
+
+
+public class {{commandName model.name}} implements {{commandInterfaceName model.name}} {
+
+    Logger logger = LoggerFactory.getLogger({{commandName model.name}}.class);
+
+    private final {{repositoryMapperName model.entity}} {{camelCase (repositoryMapperName model.entity)}};
+    {{#each model.dependencies}}
+    private final {{javaName this}} {{camelCase this}};
+    {{/each}}
+
+    public {{commandName model.name}}(final {{repositoryMapperName model.entity}} {{camelCase (repositoryMapperName model.entity)}}, {{#each model.dependencies}}final {{javaName this}} {{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+        this.{{camelCase (repositoryMapperName model.entity)}} = {{camelCase (repositoryMapperName model.entity)}};
+        {{#each model.dependencies}}
+        this.{{camelCase this}} = {{camelCase this}};
+        {{/each}}
+    }
+
+    @Override
+    public {{javaName model.output}} create{{javaName model.input}}(final {{javaName model.input}} input) {
+        logger.debug("create{{javaName model.input}}() for id: {}", input.getId());
+             
+        return {{camelCase (repositoryAdaptorInterfaceName model.entity)}}.create(input, {{camelCase (repositoryMapperName model.entity)}});
+    }
+
+    @Override
+    public Optional<{{javaName model.output}}> find{{javaName model.input}}ById(final String id) {
+        logger.debug("find{{javaName model.input}}ById() for id: {}", id);        
+
+        return {{camelCase (repositoryAdaptorInterfaceName model.entity)}}.getById(id, {{camelCase (repositoryMapperName model.entity)}});
+    }
+
+    @Override
+    public {{javaName model.output}} update{{javaName model.input}}(final {{javaName model.input}} input) {    
+        logger.debug("update{{javaName model.input}}() for id: {}", input.getId());
+
+        return {{camelCase (repositoryAdaptorInterfaceName model.entity)}}.update(input.getId(), input, {{camelCase (repositoryMapperName model.entity)}});
+    }
+
+    @Override
+    public void delete{{javaName model.input}}ById(final String id) {
+        logger.debug("delete{{javaName model.input}}ById() for id: {}", id);  
+
+        {{camelCase (repositoryAdaptorInterfaceName model.entity)}}.deleteById(id);   
+    }    
+}

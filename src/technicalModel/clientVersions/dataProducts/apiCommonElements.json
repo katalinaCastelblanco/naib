@@ -1,0 +1,217 @@
+{
+  "errorResponses": {
+    "BadRequest": {
+      "description": "Bad Request - The server could not process the request due to malformed syntax.",
+      "content": {
+          "application/json": {
+              "schema": {                        
+                  "$ref": "#/components/schemas/BusinessException"                                                  
+              },
+              "example": {
+                "value": {
+                  "trackingCode": "386303833",
+                  "messages": [
+                    {
+                      "code": "BCC00001",
+                      "message": "An error occurred, please try again or contact the administrator.",
+                      "args": null
+                    }
+                  ]
+                }
+              }
+          }
+      }   
+    },
+    "Unauthorized": {
+      "description": "Unauthorized - Token is missing or invalid.",
+      "content": {
+          "application/json": {
+              "schema": {                        
+                  "$ref": "#/components/schemas/BusinessException"                                                  
+              },
+              "example": {
+                "value": {
+                  "trackingCode": "386303833",
+                  "messages": [
+                    {
+                      "code": "BCC00001",
+                      "message": "An error occurred, please try again or contact the administrator.",
+                      "args": null
+                    }
+                  ]
+                }
+              }
+          }
+      }   
+    },
+    "Forbidden": {
+      "description": "Forbidden - The client does not have permission to access the resource.",
+      "content": {
+          "application/json": {
+              "schema": {                        
+                  "$ref": "#/components/schemas/BusinessException"                                                  
+              },
+              "example": {
+                "value": {
+                  "trackingCode": "386303833",
+                  "messages": [
+                    {
+                      "code": "BCC00001",
+                      "message": "An error occurred, please try again or contact the administrator.",
+                      "args": null
+                    }
+                  ]
+                }
+              }
+          }
+      }   
+    },
+    "MethodNotAllowed": {
+      "description": "Method Not Allowed - HTTP method not allowed for this resource.",
+      "content": {
+          "application/json": {
+              "schema": {                        
+                  "$ref": "#/components/schemas/BusinessException"                                                  
+              },
+              "example": {
+                "value": {
+                  "trackingCode": "386303833",
+                  "messages": [
+                    {
+                      "code": "BCC00001",
+                      "message": "An error occurred, please try again or contact the administrator.",
+                      "args": null
+                    }
+                  ]
+                }
+              }
+          }
+      }   
+    },
+    "InternalServerError": {
+      "description": "Internal Server Error - An unexpected error occurred on the server.",
+      "content": {
+          "application/json": {
+              "schema": {                        
+                  "$ref": "#/components/schemas/BusinessException"                                                  
+              },
+              "example": {
+                "value": {
+                  "trackingCode": "386303833",
+                  "messages": [
+                    {
+                      "code": "BCC00001",
+                      "message": "An error occurred, please try again or contact the administrator.",
+                      "args": null
+                    }
+                  ]
+                }
+              }
+          }
+      }   
+    }
+  },
+  "definitions": {
+    "message": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      },
+      "description": "Mensaje de error",
+      "properties": {
+        "i18nCode": {
+          "description": "Código de error multi-idioma",
+          "type": "string"
+        },
+        "message": {
+          "description": "Mensaje para mostrar al cliente",
+          "type": "string"
+        },
+        "field": {
+          "description": "Campo en el que se ha producido el error.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "i18nCode",
+        "message"
+      ]
+    },
+    "messages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      },
+      "description": "Estructura de datos por defectos para errores en Bankinter APIs",
+      "properties": {
+        "messages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/message"
+          }
+        },
+        "trackingCode": {
+          "description": "Código trazabilidad bitácora",
+          "type": "string"
+        }
+      },
+      "required": [
+        "messages",
+        "trackingCode"
+      ]
+    },
+    "businessException": {
+      "type": "object",
+      "description": "Business Exception",
+      "properties": {
+          "trackingCode": {
+              "type": "string",
+              "description": "Tracking code for the exception"
+          },
+          "messages" : {
+              "type": "array",
+              "description": "List of error messages",
+              "items": {
+                  "$ref": "#/components/schemas/ErrorData"
+              }
+          }
+      }        
+    },
+    "errorData": {
+      "type": "object",
+      "description": "Error Message",
+      "properties": {
+          "code": {
+              "type": "string",
+              "description": "Error code"
+          },
+          "message": {
+              "type": "string",
+              "description": "Error message"
+          },
+          "args": {
+              "type": "object",
+              "description": "Arguments for the error message"
+          }
+      }
+    },
+    "externalReference": {
+      "type": "object",
+      "description": "Reference to an externa data entity",
+      "properties": {
+          "type": {
+              "type": "string",
+              "description": "Type of references object"
+          },
+          "id": {
+              "type": "string",
+              "description": "Identification of the Object"
+          },
+          "owner": {
+              "type": "string",
+              "description": "Identification of the Owner Service"
+          }
+      }
+    } 
+  }
+}

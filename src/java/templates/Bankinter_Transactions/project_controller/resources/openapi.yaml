@@ -1,0 +1,107 @@
+openapi: 3.0.1
+info:
+  title: OpenAPI definition
+  version: v0
+servers:
+  - url: http://localhost:8090
+    description: Generated server url
+paths:
+  /login:
+    post:
+      tags:
+        - trx-000-controller
+      operationId: executeTrx000
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Trx000ReqDTO'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Trx000ResDTO'
+  /contas/consulta_iban:
+    get:
+      tags:
+        - trx-055-controller
+      operationId: executeTrx055
+      parameters:
+        - name: queryParams
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Trx055ReqDTO'
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Trx055ResDTO'
+components:
+  schemas:
+    Trx000ReqDTO:
+      required:
+        - inCodCliente
+      type: object
+      properties:
+        inCodCliente:
+          maximum: 7
+          minimum: 7
+          type: integer
+          format: int32
+    Trx000ResDTO:
+      type: object
+      properties:
+        nome:
+          type: string
+        codGestor:
+          type: string
+        sexo:
+          type: string
+        tipo:
+          type: string
+        classe:
+          type: string
+        nivel:
+          type: string
+        segmento:
+          type: string
+        subSegmento:
+          type: string
+        telemovel:
+          type: string
+        codPais:
+          type: string
+        estado:
+          type: string
+        estadosync:
+          type: string
+        gestorbk:
+          type: string
+        codLEI:
+          type: string
+        iforweb:
+          type: string
+    Trx055ReqDTO:
+      type: object
+      properties:
+        inNumConta:
+          maxLength: 12
+          minLength: 12
+          type: string
+        inFillSer:
+          type: string
+    Trx055ResDTO:
+      type: object
+      properties:
+        iban:
+          type: string
+        contaInd:
+          type: string
+        contaDesc:
+          type: string

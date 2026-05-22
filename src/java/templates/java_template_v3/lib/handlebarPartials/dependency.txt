@@ -1,0 +1,6 @@
+{{javaName input.name}} {{input.name}}Input = {{javaName input.name}}.builder().build();
+// map data to input entity before calling the adaptor
+{{#each input.properties}}
+// {{../input.name}}Input.set{{javaName name}}(...);
+{{/each}}
+{{javaName output.name}} {{output.name}}Output = this.{{name}}.execute({{input.name}}Input);

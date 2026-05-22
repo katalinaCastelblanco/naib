@@ -1,0 +1,26 @@
+package {{config.package}}.{{config.requestDtoPath}};
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+import java.io.Serial;
+import java.io.Serializable;
+
+public record {{getRequestDTO model.name}}(
+    {{#each model.input}}
+    {{#each fields}}
+        @JsonProperty("{{name}}")
+        {{#if (isNull mandatory)}}
+        {{else}}
+        @NotNull(message = "Client code can not be null")
+        {{/if}}
+        @Size(min = {{size}}, max = {{size}}, message = "Client code must be exactly {{size}} digits")
+        Integer {{format}}
+    {{/each}}
+    {{/each}}
+) implements Serializable{
+    @Serial
+    private static final long serialVersionUID = 5758199172066367254L;
+}
+

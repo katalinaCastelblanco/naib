@@ -1,0 +1,89 @@
+package {{config.package}}.{{config.queryEntity.path}};
+
+{{> ImportsEntities}}
+
+import {{config.base_package_path}}.common.data.model.BaseData;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.validation.constraints.NotNull;
+import java.util.UUID;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.DiscriminatorType;
+{{#each model.imports.entities}}
+{{#if (endsWith this "ENUM")}} 
+import {{../config.package}}.{{../config.schema.path}}.{{javaName this}};
+{{else}}
+import {{../config.package}}.{{../config.queryEntity.path}}.{{javaName this}};
+{{/if}}
+{{/each}}
+{{#each model.imports.queryEntity}}
+import {{../config.package}}.{{../config.queryEntity.path}}.{{javaName this}};
+{{/each}}
+
+@Entity
+{{#if model.subTypes}}@DiscriminatorColumn(discriminatorType = DiscriminatorType.STRING, length = 50){{/if}}
+public class {{model.name}}{{#if model.extends}}{{#unless model.queryEntity}} extends {{queryEntityName model.extends}}{{/unless}}{{/if}} implements BaseData<String>{ 
+
+    @Serial
+    private static final long serialVersionUID = {{generateSerial}};
+
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<{{this.object}}> {{camelCase this.name}} = new ArrayList<>();
+    {{else if (isObject this.type)}}
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "{{convertToIdColumnName this.name}}")
+    private {{translatePropertyType this}} {{camelCase this.name}};
+    {{else}}
+    {{#if (isEqual this.name "id")}}
+    @Id
+    {{/if}}
+    private {{translatePropertyType this}} {{camelCase this.name}};
+    {{/if}}
+
+    {{/each}}
+    {{#unless model.extends}}
+    @PrePersist
+	public void generateId() {
+		if (this.id == null) {
+			this.id = UUID.randomUUID().toString();
+		}
+	}
+    {{/unless}}
+    
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    public List<{{this.object}}> get{{javaName this.name}}() {
+        return this.{{camelCase this.name}};
+    }
+    {{else}}
+    public {{translatePropertyType this}} get{{javaName this.name}}() {
+        return this.{{camelCase this.name}};
+    }
+    {{/if}}
+
+    {{/each}}
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    public void set{{javaName this.name}}(List<{{this.object}}> properties) {
+        this.{{camelCase this.name}} = properties;
+    }
+    public void add{{javaName this.name}}({{this.object}} property) {
+        this.{{camelCase this.name}}.add(property);
+    }
+    {{else}}
+    public void set{{javaName this.name}}({{translatePropertyType this}} property){
+    this.{{camelCase this.name}} = property;
+    }
+    {{/if}}
+
+    {{/each}}
+
+
+}

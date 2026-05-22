@@ -1,0 +1,34 @@
+package {{config.package}}.{{config.serviceInterface.path}};
+
+{{> ImportsDomainServices}}
+
+// import entities
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{entityName this}};
+{{/each}}
+
+// import services and commands
+{{#each model.imports.services}}
+import {{../config.package}}.{{../config.serviceInterface.path}}.{{javaName this}};
+{{/each}}
+{{#if model.byQualifier}}
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+{{!-- import {{config.package}}.{{config.schema.path}}.WorkstepStatusENUM; --}}
+{{/if}}
+{{#if (isEqual model.name "executeWorkFlow")}}
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+{{/if}}
+{{#each model.imports.adaptors}}
+import {{../config.package}}.{{../config.adaptor.path}}.{{javaName this}}Impl;
+{{/each}}
+{{#each model.imports.commands}}
+import {{../config.package}}.{{../config.command.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.repos}}
+import {{../config.package}}.{{../config.repository.path}}.{{javaName this}};
+{{/each}}
+ 
+public interface {{domainServiceInterfaceName model.name}} {
+    {{entityName model.output}} execute({{entityName model.input}} {{camelCase model.input}}{{#if model.byQualifier}}, {{entityName "ContextData"}} contextData, {{entityName "AssetType"}} assetType {{/if}});  
+}

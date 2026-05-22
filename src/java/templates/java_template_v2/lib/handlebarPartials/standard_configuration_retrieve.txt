@@ -1,0 +1,31 @@
+@Operation(
+    description = "{{documentation}}",
+    tags = { {{#each tags}}"{{name}}"{{#unless @last}}, {{/unless}}{{/each}} }
+)
+@GetMapping("/{{path.path}}")
+{{#if outSchema}}
+public ResponseEntity<{{javaName outSchema}}> {{camelCase operationId}}(
+    {{#if path.crPathParam}}
+    @PathVariable("{{path.crPathParam}}") @NotBlank(message = "{{path.crPathParam}} must not be blank") @NotNull(message = "{{path.crPathParam}} cannot be null") final String {{path.crPathParam}}{{#if path.bqPathParam}},{{/if}}
+    {{/if}}
+) {
+    logger.debug("{{javaName service.name}}Controller");    
+
+    return ResponseEntity.ok(this.{{service.name}}.execute({{#if path.crPathParam}}{{path.crPathParam}}{{/if}}{{#if path.bqPathParam}}, {{path.bqPathParam}}{{/if}}));
+}
+{{/if}}
+
+{{#if outSchemaList}}
+public ResponseEntity<List<{{javaName outSchemaList}}>> {{camelCase operationId}}(
+    {{#if path.crPathParam}}
+    @PathVariable("{{path.crPathParam}}") @NotBlank(message = "{{path.crPathParam}} must not be blank") @NotNull(message = "{{path.crPathParam}} cannot be null") final String {{path.crPathParam}}{{#if path.bqPathParam}},{{/if}}
+    {{/if}}
+    {{#each filter}}
+    @RequestParam("{{this}}") @NotNull(message = "{{this}} cannot be null") final {{getParamType this}} {{this}}{{#unless @last}},{{/unless}}
+    {{/each}}
+) {
+    logger.debug("{{javaName service.name}}Controller");
+
+    return ResponseEntity.ok(this.{{service.name}}.execute({{#if path.crPathParam}}{{path.crPathParam}}{{/if}}{{#if path.bqPathParam}}, {{path.bqPathParam}}{{/if}}));
+}
+{{/if}}

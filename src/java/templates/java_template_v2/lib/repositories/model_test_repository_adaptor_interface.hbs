@@ -1,0 +1,70 @@
+package {{config.package}}.{{config.repositoryAdaptorInterface.path}};
+
+import {{config.package}}.{{config.entity.path}}.{{javaName model.name}};
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+
+import java.util.Optional;
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.*;
+
+@DisplayName("Unit tests for {{javaName model.name}}RepositoryAdaptorInterface")
+class {{javaName model.name}}RepositoryAdaptorInterfaceTest {
+
+  @Mock
+  private {{javaName model.name}}RepositoryAdaptorInterface repository;
+
+  private {{javaName model.name}} sampleEntity;
+
+  @BeforeEach
+  void setUp() {
+    MockitoAnnotations.openMocks(this);
+    sampleEntity = new {{javaName model.name}}();
+    // Set sampleEntity fields with sample data
+    // sampleEntity.setId("123");
+    // ...
+  }
+
+  @Test
+  @DisplayName("Should save entity successfully")
+  void givenEntity_whenSave_thenEntitySaved() {
+    when(repository.save(sampleEntity)).thenReturn(sampleEntity);
+    {{javaName model.name}} result = repository.save(sampleEntity);
+    assertThat(result).isEqualTo(sampleEntity);
+    verify(repository, times(1)).save(sampleEntity);
+  }
+
+  @Test
+  @DisplayName("Should find entity by ID")
+  void givenId_whenFindById_thenReturnEntity() {
+    when(repository.findById("123")).thenReturn(Optional.of(sampleEntity));
+    Optional<{{javaName model.name}}> result = repository.findById("123");
+    assertThat(result).isPresent();
+    assertThat(result.get()).isEqualTo(sampleEntity);
+    verify(repository, times(1)).findById("123");
+  }
+
+  @Test
+  @DisplayName("Should return all entities")
+  void whenFindAll_thenReturnEntityList() {
+    List<{{javaName model.name}}> entities = List.of(sampleEntity);
+    when(repository.findAll()).thenReturn(entities);
+    List<{{javaName model.name}}> result = repository.findAll();
+    assertThat(result).containsExactlyElementsOf(entities);
+    verify(repository, times(1)).findAll();
+  }
+
+  @Test
+  @DisplayName("Should delete entity by ID")
+  void givenId_whenDeleteById_thenEntityDeleted() {
+    doNothing().when(repository).deleteById("123");
+    repository.deleteById("123");
+    verify(repository, times(1)).deleteById("123");
+  }
+}

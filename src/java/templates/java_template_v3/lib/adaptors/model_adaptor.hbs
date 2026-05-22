@@ -1,0 +1,77 @@
+package {{config.package}}.{{config.adaptor.path}};
+
+import java.util.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import {{config.base_package_path}}.exception.BusinessException; 
+import {{config.package}}.{{config.adaptorInterface.path}}.{{javaName model.name}}; 
+import {{config.package}}.{{config.adaptorConsumer.path}}.{{javaName model.name}}Consumer; 
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.services}}
+import {{../config.package}}.{{../config.service.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.adaptos}}
+import {{../config.package}}.{{../config.adaptor.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.commands}}
+import {{../config.package}}.{{../config.command.path}}.{{javaName this}};
+{{/each}}
+ 
+public class {{javaName model.name}}Impl implements {{javaName model.name}}{
+
+	private static final Logger logger = LoggerFactory.getLogger({{javaName model.name}}.class);	
+	private final {{javaName model.name}}Consumer {{camelCase model.name}}Consumer;
+
+	public {{javaName model.name}}Impl({{javaName model.name}}Consumer {{camelCase model.name}}Consumer) {
+		this.{{camelCase model.name}}Consumer = {{camelCase model.name}}Consumer;
+	}
+
+	public {{javaName model.output.name}} execute({{javaName model.input.name}} inputClass){
+
+		/*  this is an base tamplate to build integrations adaptores. 
+		    If you can read this, it means something is wriong and your architure team has not create the right template
+			for this type of adaptores*/
+
+	
+	{{javaName model.output.name}} {{model.output.name}}Output = {{javaName model.output.name}}.builder().build();
+
+
+	// implement the integration logic here
+
+	{{#each model.output.properties}}
+		// {{../model.output.name}}Input.set{{javaName name}}(...)
+	{{/each}}
+
+	return {{model.output.name}}Output;
+
+	}
+	
+	/* ------- Documentation Provided -------------
+	
+	{{#with model}}
+
+	name: {{name}}
+    input class: {{input}}
+	output class: {{output}}
+	Events to generate: 
+	{{#each events}}
+	- {{this}}
+	{{/each}}
+	Dependencies:
+	{{#each dependencies}}
+		- type: {{type}}
+		- label: {{label}}
+		- uri: {{uri}}
+		- service: {{service}}
+		- provider: {{provider}}
+		- documentation: {{documentation}}
+	{{/each}}
+    
+	Documentation: {{documentation}}
+
+	{{/with}}
+	*/
+
+}

@@ -1,0 +1,11 @@
+@Operation( 
+    description = "{{documentation}}",
+    tags = { {{#each tags}}"{{this}}"{{#unless @last}}, {{/unless}}{{/each}} }
+    )
+@DeleteMapping("/{{path.path}}")
+public ResponseEntity<{{javaName outSchema}}> deleteById(@PathVariable("{{crPathParam}}") @NotBlank(message = "{{crPathParam}} must not be blank")
+        @NotNull(message = "{{crPathParam}} cannot be null") final String {{crPathParam}}){
+    logger.debug("{{javaName service.name}}Controller");    
+
+    return ResponseEntity.ok(this.{{service.name}}.execute({{javaName inSchema}}.builder().{{crPathParam}}({{crPathParam}}).build()));
+}

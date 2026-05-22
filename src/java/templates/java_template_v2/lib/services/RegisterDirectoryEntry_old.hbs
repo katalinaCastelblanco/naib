@@ -1,0 +1,83 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// entities
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "ControlRecord"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+
+// servives
+import {{config.package}}.{{config.service.path}}.GetContextData;
+
+// commands
+import {{config.package}}.{{config.command.path}}.CreateDirectoryEntry;
+
+// repositories
+import {{config.package}}.{{config.repository.path}}.ControlRecordRepository;
+
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName model.name}};
+ 
+public class RegisterDirectoryEntryManagerImpl implements RegisterDirectoryEntryManager {
+
+	final Logger logger = LoggerFactory.getLogger(RegisterDirectoryEntryManagerImpl.class);	
+	
+	private CreateDirectoryEntry createDirectoryEntry;	
+	private GetContextData getContextData;	
+
+	// Constructor
+	public RegisterDirectoryEntryManagerImpl(ControlRecordRepository controlRecordRepository, GetContextData getContextData) {
+
+		this.createDirectoryEntry =  createDirectoryEntry;
+		this.getContextData =  getContextData;
+	}
+
+	public {{entityName "ControlRecord"}} execute({{entityName "AssetType"}} assetType) {
+
+		final boolean PROXY_MODE = true; 
+
+		// this services registers a directory entry instance from the control record repository
+		
+		//    if the service is in proxy mode, this means it has to retrieve the data from the master systems
+		//         - call GetContextData to retrieve the configuration and the information from the master system
+		//         - create an instance of the control record : ControlRecord controlRecord = new ControlRecord()
+		//         - complete the structure of the control record adding the assetType and the Properties (based on the data retrieved from master systems via GetContextData) 
+		//         - Persist the instance of the control Record in the Control Record Repository
+		//         - Return the Control Record 
+		//    if the service is not proxy mode, THE LOGIC IS NOT IMPLEMENTED YET!!
+		//	
+
+	
+		// ContextData contextData = this.getContextData(assetType);
+
+		/* Example of implementation..... Create Properties and add them to the control record from the info retreved in the ContextData service
+		for (account : contextData.getAltamiraAccounts().getAltamiraAccounts()) {
+			CurrentAccount currentAccount = new CurrentAccount();
+			currentAccount.setIdentification(account.getIdentification());
+			currentAccount.setAccountActivityStatus(account.getAccountActivityStatus());
+			currentAccount.setAccountingBalance(account.getAccountingBalance());
+			... etc...
+
+
+			createDirectoryEntryInput.addProperty(currentAccount);
+		}
+
+		for (card : contextData.getAltamiraCards().getAltamiraCards()) {
+			CardProducts cardProduct = new CardProducts();
+			cardProduct.setCardNumber(card.getCardNumber());
+			cardProduct.setProduct(card.getProduct());
+			... etc...
+
+			createDirectoryEntryInput.addProperty(car);
+		}
+		
+		*/
+
+		// we use the command to create and persist the directory entry
+		//ControlRecord newControlRecord = this.createDirectoryEntry.execute(createDirectoryEntryInput);
+
+		//return newControlRecord;
+		return null;
+	}
+
+}

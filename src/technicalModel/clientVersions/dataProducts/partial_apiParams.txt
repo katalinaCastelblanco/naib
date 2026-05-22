@@ -1,0 +1,6 @@
+        - name: "{{controlRecordId}}"
+          in: path
+          description: "Unique identifier for the control record."
+          required: true
+          schema:
+            type: string

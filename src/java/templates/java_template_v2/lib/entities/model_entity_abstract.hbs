@@ -1,0 +1,66 @@
+package {{config.package}}.{{config.entity.path}};
+
+{{> ImportsEntities}}
+
+{{#each model.imports.entities}}
+{{#if (endsWith this "ENUM")}} 
+import {{../config.package}}.{{../config.schema.path}}.{{javaName this}};
+{{else}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/if}}
+{{/each}}
+
+public abstract class {{javaName model.name}} {
+
+    {{#each model.properties}}
+    private {{> attributeTypeDef}};
+    {{/each}}
+
+    public {{javaName model.name}}(){}
+    public {{javaName model.name}}({{#each model.properties}}{{> attributeTypeDef}}{{#unless @last}}, {{/unless}}{{/each}}){
+        {{#each model.properties}}
+        {{> attributeTypeDef}};
+        {{/each}}
+    }
+
+    {{!-- Getters --}}
+    // Getters
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    public List<{{javaName this.object}}> get{{javaName this.name}}() {
+        return {{camelCase this.name}};
+    }
+    {{else}}
+    public {{translatePropertyType this}} get{{javaName this.name}}() {
+        return {{camelCase this.name}};
+    }
+    {{/if}}
+    {{/each}}
+
+    {{!-- Setters --}}
+    // Setters
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    public void set{{javaName this.name}}(List<{{javaName this.object}}> {{camelCase this.name}}) {
+        this.{{camelCase this.name}} = {{camelCase this.name}};
+    }
+    public void add{{javaName this.name}}({{javaName this.object}} {{camelCase this.name}}) {
+        this.{{camelCase this.name}}.add({{camelCase this.name}});
+    }
+    {{else}}
+    public void set{{javaName this.name}}({{translatePropertyType this}} {{camelCase this.name}}){
+        this.{{camelCase this.name}} = {{camelCase this.name}};
+    }
+    {{/if}}
+    {{/each}}   
+    
+    @Override
+    public String toString() {
+        return "{{javaName model.name}}{" +
+            {{#each model.properties}}
+            "{{camelCase this.name}} = " + {{camelCase this.name}} +
+            {{/each}}
+            '}';
+    }
+}
+

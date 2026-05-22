@@ -1,0 +1,72 @@
+// This is class generated from a generic model_service template. If the template is changes, many classes will be impacted
+
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// import entities
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+
+// import services and commands
+{{#each model.imports.services}}
+import {{../config.package}}.{{../config.serviceInterface.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.adaptors}}
+import {{../config.package}}.{{../config.adaptorInterface.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.commands}}
+import {{../config.package}}.{{../config.command.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.repos}}
+import {{../config.package}}.{{../config.repository.path}}.{{javaName this}};
+{{/each}}
+// import interface 
+import {{config.package}}.{{config.serviceInterface.path}}.{{javaName model.name}};
+{{#if model.byQualifier}}
+import {{config.package}}.{{config.entity.path}}.ContextData;
+import {{config.package}}.{{config.entity.path}}.AssetType;
+{{/if}}
+ 
+public class {{domainServiceName model.name}} implements {{javaName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);
+
+	{{#each model.imports.injects}} 
+	private final {{javaName this}} {{camelCase this}};
+	{{/each}}
+
+	{{! --  Constructor }}
+	public {{domainServiceName model.name}}({{#each model.imports.injects}}{{javaName this}} {{this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+		{{#each model.imports.injects}} 
+		this.{{camelCase this}} =  {{camelCase this}};
+		{{/each}}
+	}
+
+	public {{#if model.outputList}}List<{{javaName model.outputList}}> {{else}}{{javaName model.output}}{{/if}} execute({{javaName model.input}} inputClass{{#if model.byQualifier}}, ContextData contextData, AssetType assetType {{/if}}) {
+		logger.debug("{{javaName model.name}}.execute()");
+		// Implement the logic of the method
+		{{#if (isEqualToAny model.output "controlRecord" "configuration")}}
+		{{javaName model.output}} {{model.output}} = new {{javaName model.output}}();
+		{{else}}
+		{{#if model.outputList}}
+		List<{{javaName model.outputList}}> {{model.outputList}} = {{javaName model.outputList}}.builder().build();
+		{{else}}
+		{{javaName model.output}} {{model.output}} = {{javaName model.output}}.builder().build();
+		{{/if}}
+		{{/if}}
+	
+		return {{model.output}};
+	}
+	
+	/* ------- Documentation Provided -------------
+	{{#with model}}
+    
+	Documentation: {{documentation}}
+
+	{{/with}}
+
+	*/
+
+}

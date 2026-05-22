@@ -1,0 +1,75 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// import entities
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+import {{config.package}}.{{config.schema.path}}.WorkstepStatusENUM;
+import {{config.package}}.{{config.schema.path}}.TypeCodeENUM;
+
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+{{#each model.dependencies}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName input}};
+{{/each}}
+
+// import services and commands
+{{#each model.imports.services}}
+import {{../config.package}}.{{../config.serviceInterface.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.adaptors}}
+import {{../config.package}}.{{../config.adaptorInterface.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.commands}}
+import {{../config.package}}.{{../config.command.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.repos}}
+import {{../config.package}}.{{../config.repository.path}}.{{javaName this}};
+{{/each}}
+// import interface 
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName model.name}};
+ 
+public class {{domainServiceName model.name}} implements {{domainServiceInterfaceName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);
+
+	{{#each model.dependencies}}
+	private final {{javaName name}} {{camelCase name}};
+	{{/each}}
+	
+	// Constructor
+	public {{domainServiceName model.name}}({{#each model.imports.injects}}{{javaName this}} {{this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+		{{#each model.imports.injects}}
+		this.{{this}} =  {{this}};
+		{{/each}}
+	}
+
+	public {{javaName model.output}} execute({{javaName model.input}} {{camelCase model.input}}, {{entityName "ContextData"}} contextData, {{entityName "AssetType"}} assetType){
+		logger.debug("{{javaName model.name}}Impl.execute()");
+		// This services call to the integration adaptors required to execute the workstep.
+		// After the call, depending on the response from the called Adaptor, the developer will update the status of the workstep and additional information if required by the use case
+
+		// Map data to input entity before calling the adaptor
+		{{#each model.dependencies}} 
+		{{javaName input}} {{input}}Input = new {{javaName input}}();
+		{{javaName output}} {{output}}Output = this.{{name}}.execute({{input}}Input);
+						
+		{{/each}}		
+
+		{{camelCase model.output}}.setWorkstepStatus(WorkstepStatusENUM.COMPLETED);
+		{{camelCase model.output}}.setExecutionTimestamp(new Date());
+
+		return {{camelCase model.output}};
+
+	}
+	
+	/* ------- Documentation Provided -------------
+    
+	Documentation: 
+
+
+	*/
+
+}

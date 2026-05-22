@@ -1,0 +1,71 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+import {{config.package}}.{{config.repository.path}}.ConfigurationRepository;
+import {{config.package}}.{{config.repository.path}}.ReferenceDataRepository;
+
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.adaptors}}
+import {{../config.package}}.{{../config.adaptorInterface.path}}.{{javaName this}};
+{{/each}}
+import {{config.package}}.{{config.entity.path}}.{{entityName "ReferenceData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "Configuration"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "ExecutionContext"}};
+import {{config.package}}.{{config.serviceInterface.path}}.GetContextDataProcess;
+ 
+public class GetContextDataProcessImpl implements GetContextDataProcess {
+
+	private static final Logger logger = LoggerFactory.getLogger(GetContextDataProcessImpl.class);
+	
+	{{#each model.imports.injects}}	
+	private final {{javaName this}} {{this}};
+	{{/each}}
+
+	// Constructor
+	public GetContextDataProcessImpl({{#each model.imports.injects}}{{javaName this}} {{this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+		{{#each model.imports.injects}}
+		this.{{this}} =  {{this}};
+		{{/each}}
+	}
+	
+
+	public {{entityName "ContextData"}} execute({{entityName "AssetType"}} assetType) {
+		logger.debug("GetContextDataProcess.execute()");
+		// this services retrieve all necesary reference data and configuration data for the rest of the service to implement the business logic
+		// 1. it will retrieve the configuration that is relevant to the service operations based on the Asset Type and execution context
+		// 2. it will retrieve local reference data stored in local reference data repository
+		// 3. It will retrieve external reference data by calling the integration adaptors as described in the documentation of the service
+		
+		// Temporary code to create a new execution context, paymentServicesConfiguration and configuration. This should be removed when the service is implemented
+		{{entityName "ExecutionContext"}} newExecutionContext = {{entityName "ExecutionContext"}}.builder()
+				.userID(UUID.randomUUID().toString())
+				.sessionID(UUID.randomUUID().toString())
+				.uniqueTransactionId(UUID.randomUUID().toString())
+				.channelId(UUID.randomUUID().toString())
+				.executionDate(new Date())
+				.executionContextReference(UUID.randomUUID().toString())
+				.paging("1")
+				.build();
+
+		{{entityName "Configuration"}} newConfiguration = new {{entityName "Configuration"}}();
+
+		{{entityName "PaymentServicesConfiguration"}} newPaymentServicesConfiguration = {{entityName "PaymentServicesConfiguration"}}.builder().build();
+
+		{{entityName "ContextData"}} contextData = {{entityName "ContextData"}}.builder()
+				.executionContext(newExecutionContext)
+				.configuration(newConfiguration)
+				.paymentServicesConfiguration(newPaymentServicesConfiguration)
+				.build();
+
+		// The following is an template of implementation that must corrected or completed
+		{{#each model.dependencies}}
+		{{> dependency this}}
+		{{/each}}
+
+		return contextData;
+	}
+
+}

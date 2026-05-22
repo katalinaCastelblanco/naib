@@ -1,0 +1,17 @@
+package {{config.package}}.{{config.mapper.path}};
+
+import {{config.package}}.{{config.schema.path}}.{{dtoName 'DirectoryEntryInput'}};
+import {{config.package}}.{{config.schema.path}}.{{dtoName 'Property'}};
+import {{config.package}}.{{config.entity.path}}.{{entityName 'DirectoryEntryInput'}};
+import {{config.package}}.{{config.entity.path}}.{{entityName 'Property'}};
+import {{config.base_package_path}}.common.mapper.DtoDomainMapper;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.factory.Mappers;   
+
+import java.util.List;
+
+@Mapper(componentModel = "spring", uses = { {{javaName 'Property'}}Mapper.class})
+public interface DirectoryEntryInputMapper extends DtoDomainMapper<{{javaName model.map.schema}}, {{javaName model.map.entity}}> {
+
+}

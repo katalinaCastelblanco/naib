@@ -1,0 +1,47 @@
+package {{config.package}}.{{config.mapper.path}};
+
+import {{config.package}}.{{config.schema.path}}.{{javaName model.name}}DTO;
+import {{config.package}}.{{config.entity.path}}.{{javaName model.name}};
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@DisplayName("Unit tests for {{javaName model.name}}Mapper")
+class {{javaName model.name}}MapperTest {
+
+  private {{javaName model.name}}Mapper mapper;
+
+  private {{javaName model.name}} entity;
+  private {{javaName model.name}}DTO dto;
+
+  @BeforeEach
+  void setUp() {
+    mapper = new {{javaName model.name}}Mapper();
+    entity = new {{javaName model.name}}();
+    // Set entity fields with sample data
+    // entity.setId("123");
+    // ...
+    dto = new {{javaName model.name}}DTO();
+    // Set dto fields with sample data
+    // dto.setId("123");
+    // ...
+  }
+
+  @Test
+  @DisplayName("Should map entity to DTO correctly")
+  void givenEntity_whenMapToDto_thenFieldsMatch() {
+    {{javaName model.name}}DTO result = mapper.toDto(entity);
+    // assertThat(result.getId()).isEqualTo(entity.getId());
+    // ... (add assertions for all fields)
+  }
+
+  @Test
+  @DisplayName("Should map DTO to entity correctly")
+  void givenDto_whenMapToEntity_thenFieldsMatch() {
+    {{javaName model.name}} result = mapper.toDomain(dto);
+    // assertThat(result.getId()).isEqualTo(dto.getId());
+    // ... (add assertions for all fields)
+  }
+}

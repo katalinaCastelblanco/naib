@@ -1,0 +1,26 @@
+package {{config.package}}.{{config.commandInterface.path}};
+
+import java.util.Optional;
+import {{config.package}}.{{config.entity.path}}.{{javaName model.input}};
+{{#if (isEqual model.name "procedureCommand")}}
+import {{config.package}}.{{config.enumeration.path}}.{{enumName 'WorkstepStatus'}};
+{{/if}}
+{{#if (isEqual model.name "assessmentCommand")}}
+import {{config.package}}.{{config.enumeration.path}}.{{enumName 'TestStatus'}};
+{{/if}}
+
+ 
+public interface {{javaName model.name}} {
+    {{javaName model.output}} create{{javaName model.input}}({{javaName model.input}} input);  
+    Optional<{{javaName model.output}}> find{{javaName model.input}}ById(String id);  
+    {{javaName model.output}} update{{javaName model.input}}({{javaName model.input}} input);
+    void delete{{javaName model.input}}ById(String id);  
+    {{#if (isEqual model.name "procedureCommand")}}
+    {{entityName "ControlRecord"}} recalculateWorkflow({{entityName "ControlRecord"}} controlRecord);
+    int getWorkstepIndexByStatus({{entityName "ControlRecord"}} controlRecord, WorkstepStatusENUM status);
+    {{/if}}
+    {{#if (isEqual model.name "assessmentCommand")}}
+    {{entityName "ControlRecord"}} recalculateAssessmentFlow({{entityName "ControlRecord"}} controlRecord);
+    int getTestIndexByStatus({{entityName "ControlRecord"}} controlRecord, TestStatusENUM status);
+    {{/if}}
+}

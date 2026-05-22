@@ -1,0 +1,12 @@
+package {{config.package}}.{{config.repositoryMapper.path}};
+
+import org.mapstruct.Mapper;
+
+import {{config.package}}.{{config.queryEntity.path}}.{{model.queryEntity}};
+import {{config.package}}.{{config.entity.path}}.{{model.entity}};
+import {{config.base_package_path}}.common.data.mapper.EntityDomainMapper;
+
+@Mapper(componentModel = "spring")
+public interface {{model.mapper}} extends EntityDomainMapper<{{model.entity}}, {{model.queryEntity}}> {
+
+}

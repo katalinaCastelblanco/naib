@@ -1,0 +1,6 @@
+'500':
+  description: "Server Error"
+  content:
+    application/json:
+    schema:
+      $ref: "#/definitions/genericError"

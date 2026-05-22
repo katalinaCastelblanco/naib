@@ -1,0 +1,12 @@
+package {{config.package}};
+
+import org.springframework.boot.SpringApplication;
+import com.bankinter.base.amc.amcor.api.common.AmcorApplication;
+
+@AmcorApplication
+public class Application {
+
+    public static void main(final String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}

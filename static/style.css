@@ -1,0 +1,31 @@
+body {
+    color: black;
+    margin: 1ex 1em;
+}
+button {
+    text-transform: none;
+    font-size: 85%;
+    font-weight: normal;
+}
+
+button:hover,
+button:focus {
+    background-color: #7b2daa;
+}
+
+.file-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 5rem;
+    width: 15rem;
+    border: 1px solid gray;
+    border-radius: 8px;
+}
+
+#file-container-input {
+    position: absolute;
+    width: inherit;
+    height: inherit;
+    opacity: 0;
+}

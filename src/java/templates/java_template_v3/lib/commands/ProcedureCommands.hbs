@@ -1,0 +1,203 @@
+// this is class generated from a class specific template. Only this class is affected if the template is changed. the name of the template is the same of the name of the class
+
+package {{config.package}}.{{config.command.path}};
+
+{{> ImportsDomainServices}}
+
+import {{config.package}}.{{config.entity.path}}.ControlRecord;
+import {{config.package}}.{{config.repository.path}}.ControlRecordRepository;
+import {{config.package}}.{{config.schema.path}}.ControlRecordStatusENUM;
+import {{config.package}}.{{config.entity.path}}.FlowCondition;
+import {{config.package}}.{{config.entity.path}}.Workstep;
+import {{config.package}}.{{config.schema.path}}.WorkstepStatusENUM;
+{{#each model.dependencies}}
+import {{../config.package}}.{{../config.adaptorInterface.path}}.{{javaName this}};
+{{/each}}
+
+public class procedureCommand {
+
+    Logger logger = LoggerFactory.getLogger(procedureCommand.class);
+
+    private final ControlRecordRepository controlRecordRepository;
+    {{#each model.dependencies}}
+    private final {{javaName this}} {{camelCase this}};
+    {{/each}}
+
+    public procedureCommand(ControlRecordRepository controlRecordRepository, {{#each model.dependencies}}{{javaName this}} {{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+        this.controlRecordRepository = controlRecordRepository;
+        {{#each model.dependencies}}
+        this.{{camelCase this}} = {{camelCase this}};
+        {{/each}}
+    }
+
+    // Command to create an account
+    public void createProcedure(ControlRecord controlRecord) {
+        // This service validates and persists a new Procedure
+        // Add here validations and calculations if needed
+        controlRecordRepository.save(controlRecord);
+    }
+
+
+    public void updateProcedureState(ControlRecord controlRecord) {
+        // Fetch the existing ControlRecord from the database using controlRecordId
+        Optional<ControlRecord> existingControlRecordOptional = controlRecordRepository.findById(controlRecord.getControlRecordId());
+
+        if (existingControlRecordOptional.isPresent()) {
+            ControlRecord existingControlRecord = getControlRecord(controlRecord, existingControlRecordOptional.get());
+
+            // Save the updated ControlRecord back to the database
+            controlRecordRepository.save(existingControlRecord);
+        } else {
+            // Handle the case where the ControlRecord with the given controlRecordId does not exist
+            throw new BusinessException("404", "ControlRecord with ID " + controlRecord.getControlRecordId() + " not found.");
+        }
+    }
+
+    public Optional<ControlRecord> findProcedureById(String controlRecordId) {
+        return controlRecordRepository.findById(controlRecordId);       
+    }
+
+    private static ControlRecord getControlRecord(ControlRecord controlRecord, ControlRecord existingControlRecord) {
+        // Update the fields of the existing ControlRecord with the new values
+        existingControlRecord.setControlRecordStatus(controlRecord.getControlRecordStatus());
+        existingControlRecord.setWorksteps(controlRecord.getWorksteps());
+        existingControlRecord.setFlowConditions(controlRecord.getFlowConditions());
+        existingControlRecord.setAssetType(controlRecord.getAssetType());
+        return existingControlRecord;
+    }
+
+    // RecalculateWorkflow command
+    public ControlRecord recalculateWorkflow(ControlRecord controlRecord) {
+        logger.debug("ProcedureCommand.updateProcedureState()");
+
+        ControlRecordStatusENUM initialStatus = controlRecord.getControlRecordStatus();
+
+        switch (initialStatus) {
+            case IN_PROGRESS:
+                handleInProgress(controlRecord);
+                break;
+            case IN_RECOVERY:
+                handleInRecovery(controlRecord);
+                break;
+            case REQUIRES_RECOVERY:
+                handleRequiresRecovery(controlRecord);
+                break;
+            default:
+                break;
+        }
+
+        // If there's a change in the process status, we publish the state change event
+        if (initialStatus != controlRecord.getControlRecordStatus()) {
+            handleControlRecordStatusChange(controlRecord);
+        }
+
+        // Save changes
+        this.updateProcedureState(controlRecord);
+
+        return controlRecord;
+    }
+
+    private void handleInProgress(ControlRecord controlRecord) {
+        if (getWorkstepIndexByStatus(controlRecord, WorkstepStatusENUM.REQUIRES_RECOVERY) > -1) {
+            handleRequiresRecoveryWorksteps(controlRecord);
+        } else if (allWorkstepsCompleted(controlRecord)) {
+            controlRecord.setControlRecordStatus(ControlRecordStatusENUM.COMPLETED);
+        } else {
+            updateWorkstepStatuses(controlRecord);
+        }
+    }
+
+    private void handleInRecovery(ControlRecord controlRecord) {
+        if (getWorkstepIndexByStatus(controlRecord, WorkstepStatusENUM.IN_RECOVERY) < 0) {
+            controlRecord.setControlRecordStatus(ControlRecordStatusENUM.CANCELLED);
+        }
+    }
+
+    private void handleRequiresRecovery(ControlRecord controlRecord) {
+        if (getWorkstepIndexByStatus(controlRecord, WorkstepStatusENUM.REQUIRES_RECOVERY) > -1) {
+            controlRecord.setControlRecordStatus(ControlRecordStatusENUM.IN_RECOVERY);
+        } else {
+            controlRecord.setControlRecordStatus(ControlRecordStatusENUM.CANCELLED);
+        }
+    }
+
+    private void handleRequiresRecoveryWorksteps(ControlRecord controlRecord) {
+        for (Workstep item : controlRecord.getWorksteps()) {
+            switch (item.getWorkstepStatus()) {
+                case AVAILABLE, PLANNED:
+                    item.setWorkstepStatus(WorkstepStatusENUM.CANCELLED);
+                    break;
+                case IN_PROGRESS:
+                    item.setWorkstepStatus(WorkstepStatusENUM.REQUIRES_RECOVERY);
+                    break;
+                default:
+                    break;
+            }
+        }
+        controlRecord.setControlRecordStatus(ControlRecordStatusENUM.REQUIRES_RECOVERY);
+    }
+
+    private boolean allWorkstepsCompleted(ControlRecord controlRecord) {
+        return getWorkstepIndexByStatus(controlRecord, WorkstepStatusENUM.AVAILABLE) < 0 &&
+                getWorkstepIndexByStatus(controlRecord, WorkstepStatusENUM.PLANNED) < 0 &&
+                getWorkstepIndexByStatus(controlRecord, WorkstepStatusENUM.IN_PROGRESS) < 0;
+    }
+
+    private void updateWorkstepStatuses(ControlRecord controlRecord) {
+
+        for (Workstep workstep : controlRecord.getWorksteps()) {
+            if (workstep.getWorkstepStatus() == WorkstepStatusENUM.PLANNED && prerequisitesMet(controlRecord.getFlowConditions(), workstep)) {
+                workstep.setWorkstepStatus(WorkstepStatusENUM.AVAILABLE);
+            }
+        }
+    }
+
+    public int getWorkstepIndexByStatus(ControlRecord controlRecord, WorkstepStatusENUM status) {
+        int index = -1;
+
+        for (Workstep item : controlRecord.getWorksteps()) {
+            if (item.getWorkstepStatus() == status) {
+                index = controlRecord.getWorksteps().indexOf(item);
+                break;
+            }
+        }
+        return index;
+    }
+
+    private void handleControlRecordStatusChange(ControlRecord controlRecord) {
+        switch (controlRecord.getControlRecordStatus()) {
+            case CANCELLED:
+                // Event to handle process cancellation
+                logger.info("Process cancelled");
+                break;
+            case COMPLETED:
+                // Event to handle process completion
+                logger.info("Process completed");
+                break;
+            case IN_PROGRESS:
+                // Event to handle process in progress
+                logger.info("Process in progress");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private boolean prerequisitesMet(List<FlowCondition> flowConditions, Workstep workstep) {
+        boolean prerequisitesMet = true;
+        for (FlowCondition precondition : workstep.getPreconditions()) {
+            boolean conditionMet = false;
+            for (FlowCondition flowCondition : flowConditions) {
+                if (flowCondition.getLabel().equals(precondition.getLabel())) {
+                    conditionMet = true;
+                    break;
+                }
+            }
+            if (!conditionMet) {
+                prerequisitesMet = false;
+                break;
+            }
+        }
+        return prerequisitesMet;
+    }
+}

@@ -1,0 +1,11 @@
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------
+@Operation(summary = "Execute Procedure Service", description = "Service operation called to instruct the service to execute or re-execute a procedure instance")
+@PostMapping("/{{path.path}}")
+public ResponseEntity<ControlRecordDTO> executeProcedureService(@Valid @RequestBody final ExecuteRequestDTO executeRequestDTO){
+    logger.debug("{{javaName service.name}} - Controller");
+    ExecuteRequest executeRequest = this.executeRequestMapper.toEntity(executeRequestDTO);        
+    ControlRecordDTO controlRecordDTO = this.controlRecordMapper.toDto(this.executeProcedureService.execute(executeRequest));
+
+    return ResponseEntity.ok(controlRecordDTO);
+}

@@ -1,0 +1,27 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// import entities
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{javaName model.name}};
+ 
+public class CreateControlRecordStructureImpl implements CreateControlRecordStructure {
+
+	private static final Logger logger = LoggerFactory.getLogger({{javaName model.name}}Impl.class);
+
+	public ControlRecord execute(AssetType assetType){
+		logger.debug("CreateControlRecordStructure.execute()");
+		// this method will create the structure of the control record 
+		ControlRecord controlRecord = new {{entityName "ControlRecord"}}();
+	
+		// logic here: adapt this code to the structure of the process. For complex or contextual processes you may include a configuration file
+
+
+		return {{entityName "ControlRecord"}};
+
+	}
+}

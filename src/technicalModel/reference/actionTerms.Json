@@ -1,0 +1,61 @@
+{
+    "operations": {
+        "Activate": {
+            "verb": "POST"
+        },
+        "Configure": {
+            "verb": "POST"
+        },
+        "Feedback": {
+            "verb": "POST"
+        }
+    },
+    "instantiation": {
+        "Create": {
+            "verb": "POST"
+        },
+        "Initiate": {
+            "verb": "POST"
+        },
+        "Register": {
+            "verb": "POST"
+        },
+        "Evaluate": {
+            "verb": "POST"
+        },
+        "Provide": {
+            "verb": "POST"
+        }
+    },
+    "invocation": {
+        "Update": {
+            "verb": "POST"
+        },
+        "Control": {
+            "verb": "POST"
+        },
+        "Exchange": {
+            "verb": "POST"
+        },
+        "Capture": {
+            "verb": "POST"
+        },
+        "Execute": {
+            "verb": "POST"
+        },
+        "Request": {
+            "verb": "POST"
+        },
+        "Grant": {
+            "verb": "POST"
+        }
+    },
+    "reporting": {
+        "Notify": {
+            "verb": "GET"
+        },
+        "Retrieve": {
+            "verb": "POST"
+        }
+    }
+}

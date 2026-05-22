@@ -1,0 +1,417 @@
+{
+  "CARD_PAYMENT_PUNCTUAL": {
+    "worksteps": [
+      {
+        "name":"BqTransactionAuthorization",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [],
+        "postconditions": ["Transaction authorized"]
+      },
+      {
+        "name":"BqPaymentExecution",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [
+          "Transaction authorized"
+        ],
+        "postconditions": ["Payment executed"]
+      },
+      {
+        "name":"BqNotifications",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment executed"],
+        "postconditions": []
+      },
+      {
+        "name":"BqFavorites",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment executed"],
+        "postconditions": []
+      }
+    ]
+  },
+  "CARD_PAYMENT_FUTURE": {
+    "worksteps": [
+      {
+        "name":"BqTransactionAuthorization",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [],
+        "postconditions": ["Transaction authorized"]
+      },
+      {
+        "name":"BqPaymentScheduler",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [
+          "Transaction authorized"
+        ],
+        "postconditions": ["Payment scheduled"]
+      },
+      {
+        "name":"BqFavorites",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment scheduled"],
+        "postconditions": []
+      },
+      {
+        "name":"BqNotifications",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment scheduled"],
+        "postconditions": []
+      },
+      {
+        "name":"BqPaymentExecution",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [
+          "Transaction authorized",
+          "Execution day today"
+        ],
+        "postconditions": ["Payment executed"]
+      },
+      {
+        "name":"BqNotifications",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment executed"],
+        "postconditions": []
+      }
+    ]
+  },
+  "CARD_PAYMENT_PERIODIC": {
+    "worksteps": [
+      {
+        "name":"BqTransactionAuthorization",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [],
+        "postconditions": ["Transaction authorized"]
+      },
+      {
+        "name":"BqPaymentExecution",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [
+          "Transaction authorized"
+        ],
+        "postconditions": ["Payment executed"]
+      },
+      {
+        "name":"BqFavorites",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment executed"],
+        "postconditions": []
+      },
+      {
+        "name":"BqStandingOrders",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment executed"],
+        "postconditions": ["Standing Order Executed"]
+      },
+      {
+        "name":"BqNotifications",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Standing Order Executed"],
+        "postconditions": []
+      }
+    ]
+  },
+  "STATE_PAYMENT_PUNCTUAL": {
+    "worksteps": [
+      {
+        "name":"BqTransactionAuthorization",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [],
+        "postconditions": ["Transaction authorized"]
+      },
+      {
+        "name":"BqPaymentExecution",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [
+          "Transaction authorized"
+        ],
+        "postconditions": ["Payment executed"]
+      },
+      {
+        "name":"BqNotifications",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment executed"],
+        "postconditions": []
+      },
+      {
+        "name":"BqFavorites",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment executed"],
+        "postconditions": []
+      }
+    ]
+  },
+  "STATE_PAYMENT_FUTURE": {
+    "worksteps": [
+      {
+        "name":"BqTransactionAuthorization",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [],
+        "postconditions": ["Transaction authorized"]
+      },
+      {
+        "name":"BqPaymentScheduler",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [
+          "Transaction authorized"
+        ],
+        "postconditions": ["Payment scheduled"]
+      },
+      {
+        "name":"BqFavorites",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment scheduled"],
+        "postconditions": []
+      },
+      {
+        "name":"BqNotifications",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment scheduled"],
+        "postconditions": []
+      },
+      {
+        "name":"BqPaymentExecution",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [
+          "Transaction authorized",
+          "Execution day today"
+        ],
+        "postconditions": ["Payment executed"]
+      },
+      {
+        "name":"BqNotifications",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment executed"],
+        "postconditions": []
+      }
+    ]
+  },
+  "SOCIALSECURITY_PAYMENT_PUNCTUAL": {
+    "worksteps": [
+      {
+        "name":"BqTransactionAuthorization",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [],
+        "postconditions": ["Transaction authorized"]
+      },
+      {
+        "name":"BqPaymentExecution",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [
+          "Transaction authorized"
+        ],
+        "postconditions": ["Payment executed"]
+      },
+      {
+        "name":"BqNotifications",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment executed"],
+        "postconditions": []
+      },
+      {
+        "name":"BqFavorites",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment executed"],
+        "postconditions": []
+      }
+    ]
+  },
+  "SOCIALSECURITY_PAYMENT_FUTURE": {
+    "worksteps": [
+      {
+        "name":"BqTransactionAuthorization",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [],
+        "postconditions": ["Transaction authorized"]
+      },
+      {
+        "name":"BqPaymentScheduler",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [
+          "Transaction authorized"
+        ],
+        "postconditions": ["Payment scheduled"]
+      },
+      {
+        "name":"BqFavorites",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment scheduled"],
+        "postconditions": []
+      },
+      {
+        "name":"BqNotifications",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment scheduled"],
+        "postconditions": []
+      },
+      {
+        "name":"BqPaymentExecution",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": [
+          "Transaction authorized",
+          "Execution day today"
+        ],
+        "postconditions": ["Payment executed"]
+      },
+      {
+        "name":"BqNotifications",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment executed"],
+        "postconditions": []
+      }
+    ]
+  },
+  "TRANSFER_PUNCTUAL": {
+    "worksteps": [
+      {
+        "name":"BqTransactionAuthorization",
+        "WorkstepStatus": "AVAILABLE",
+        "preconditions": [],
+        "postconditions": ["Sanction lists checked"]
+      },
+      {
+        "name":"BqPaymentSimulation",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Sanction lists checked"],
+        "postconditions": ["Payment simulated"]
+      },
+      {
+        "name":"BqTransactionAuthorization",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Sanction lists checked",
+          "Payment simulated",
+          "Client confirmed"
+        ],
+        "postconditions": ["Transaction authorized"]
+      },
+      {
+        "name":"BqPaymentExecution",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Sanction lists checked",
+          "Payment simulated",
+          "Client confirmed",
+          "Transaction authorized"
+        ],
+        "postconditions": ["Payment executed"]
+      },
+      {
+        "name":"BqNotifications",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment executed"],
+        "postconditions": []
+      },
+      {
+        "name":"BqFavorites",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment executed"],
+        "postconditions": []
+      }
+    ]
+  },
+  "TRANSFER_FUTURE": {
+    "worksteps": [
+      {
+        "name":"BqTransactionAuthorization",
+        "WorkstepStatus": "AVAILABLE",
+        "preconditions": [],
+        "postconditions": ["Sanction lists checked"]
+      },
+      {
+        "name":"BqPaymentSimulation",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Sanction lists checked"],
+        "postconditions": ["Payment simulated"]
+      },
+      {
+        "name":"BqTransactionAuthorization",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Sanction lists checked",
+          "Payment simulated",
+          "Client confirmed"
+        ],
+        "postconditions": ["Transaction authorized"]
+      },
+      {
+        "name":"BqPaymentScheduler",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Sanction lists checked",
+          "Payment simulated",
+          "Client confirmed",
+          "Transaction authorized"
+        ],
+        "postconditions": ["Payment scheduled"]
+      },
+      {
+        "name":"BqFavorites",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment scheduled"],
+        "postconditions": []
+      },
+      {
+        "name":"BqNotifications",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment scheduled"],
+        "postconditions": []
+      },
+      {
+        "name":"BqPaymentExecution",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Sanction lists checked",
+          "Payment simulated",
+          "Client confirmed",
+          "Transaction authorized",
+          "Execution day today"
+        ],
+        "postconditions": ["Payment executed"]
+      },
+      {
+        "name":"BqNotifications",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Payment executed"],
+        "postconditions": []
+      }
+    ]
+  },
+  "SEPA_TRANSFER": {
+    "worksteps": [
+      {
+        "name":"BqTransactionAuthorization",
+        "WorkstepStatus": "AVAILABLE",
+        "preconditions": [],
+        "postconditions": ["Sanction lists checked"]
+      },
+      {
+        "name":"BqPaymentSimulation",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Sanction lists checked"],
+        "postconditions": ["Payment simulated"]
+      },
+      {
+        "name":"BqTransactionAuthorization",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Sanction lists checked",
+          "Payment simulated",
+          "Client confirmed"
+        ],
+        "postconditions": ["Transaction authorized"]
+      },
+      {
+        "name":"BqStandingOrders",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Transaction Authorized"],
+        "postconditions": ["Standing Order Executed"]
+      },
+      {
+        "name":"BqNotifications",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Standing Order Executed"],
+        "postconditions": []
+      },
+      {
+        "name":"BqFavorites",
+        "WorkstepStatus": "PLANNED",
+        "preconditions": ["Standing Order Executed"],
+        "postconditions": []
+      }
+    ]
+  }
+}

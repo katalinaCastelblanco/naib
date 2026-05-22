@@ -1,0 +1,69 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// DTOs
+import {{config.package}}.{{config.schema.path}}.{{dtoName "ControlRecord"}};
+import {{config.package}}.{{config.schema.path}}.{{dtoName "AssetType"}};
+
+// entities
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "Procedure"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "ExecutionContext"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "ControlRecord"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+
+//commands
+import {{config.package}}.{{config.commandInterface.path}}.ProcedureCommand;
+
+// services
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName 'GetContextDataProcess'}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName 'CreateProcedureStructure'}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName 'ExecuteWorkFlow'}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName 'InitiateProcedure'}};
+
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName model.name}};
+ 
+public class {{domainServiceName model.name}} implements {{domainServiceInterfaceName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);
+	
+	private final {{domainServiceInterfaceName 'CreateProcedureStructure'}} createProcedureStructure;
+	private final ProcedureCommand procedureCommand;
+	private final {{domainServiceInterfaceName 'GetContextDataProcess'}} getContextDataProcess;
+	private final {{domainServiceInterfaceName 'ExecuteWorkFlow'}}  executeWorkFlow;
+
+	public {{domainServiceName model.name}}({{domainServiceInterfaceName 'CreateProcedureStructure'}} createProcedureStructure, 
+										ProcedureCommand procedureCommand, 
+										{{domainServiceInterfaceName 'GetContextDataProcess'}} getContextDataProcess, 
+										{{domainServiceInterfaceName 'ExecuteWorkFlow'}} executeWorkFlow){
+		this.procedureCommand =  procedureCommand;
+		this.createProcedureStructure = createProcedureStructure;
+		this.getContextDataProcess =  getContextDataProcess;
+		this.executeWorkFlow = executeWorkFlow;
+	}
+
+	public {{entityName "ControlRecord"}} execute({{entityName "AssetType"}} assetType) {		
+		logger.debug("InitiateProcedureService.execute()");
+	
+		// Call GetContextData to retrieve the configuration and the information from the master system
+		{{entityName "ContextData"}} contextData = this.getContextDataProcess.execute(assetType);	
+
+		// Check the repository for existing procedure with same id (i.e idempotency check, recovery of processes, etc)
+		// This search must be updated because we are searching by control record id (findControlRecordById), but the way we need to search is not defined yet
+		Optional<{{entityName "ControlRecord"}}> controlRecordDB = this.procedureCommand.find{{entityName "ControlRecord"}}ById(contextData.getExecutionContext().getUniqueTransactionId());
+		// If it exists, we use the existing control record, otherwise we create a new one
+		{{entityName "ControlRecord"}} procedure = controlRecordDB.orElseGet(() -> {
+			{{entityName "ControlRecord"}} newControlRecord = this.createProcedureStructure.execute(assetType);
+			newControlRecord = this.procedureCommand.create{{entityName "ControlRecord"}}(newControlRecord);
+			return newControlRecord;
+		});
+
+		// Execute the workflow
+		this.executeWorkFlow.execute(procedure);
+
+		return procedure;
+	}
+
+}
+

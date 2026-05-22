@@ -1,0 +1,36 @@
+@startuml
+'https://plantuml.com/component-diagram
+
+title {{label}}
+header Overview Diagram
+left to right direction
+
+"{{findLabel 'entity' assetType}}"  as (root) #LightBlue
+
+{{#each dependencies}}
+"{{findLabel 'dependency' name}}"  as ({{name}}_dep)
+{{/each}}
+
+{{#with controlRecord}}
+{{#each behaviorQualifiers}}
+
+"{{findLabel 'qualifier' name}}"  as ({{name}}_bq) #LightPink
+(root) *-- ({{name}}_bq)
+
+{{#each dependencies}}
+({{../name}}_bq) <-- ({{this}}_dep)
+{{/each}}
+
+{{/each}}
+{{/with}}
+
+
+{{#each referenceData}}
+{{#each dependencies}}
+(root) <-- ({{this}}_dep)
+
+{{/each}}
+{{/each}}
+
+                
+@enduml

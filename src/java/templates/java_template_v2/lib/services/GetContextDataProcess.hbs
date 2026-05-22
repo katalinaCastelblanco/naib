@@ -1,0 +1,63 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.adaptors}}
+import {{../config.package}}.{{../config.adaptorInterface.path}}.{{javaName this}};
+{{/each}}
+import {{config.package}}.{{config.entity.path}}.{{entityName "ExecutionContext"}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName model.name}};
+{{#each model.dependencies}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this.input}};
+{{/each}}
+// Temp import, it must be removed when the service is implemented
+import org.bson.types.ObjectId;
+ 
+public class {{domainServiceName model.name}} implements {{domainServiceInterfaceName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);
+	
+	{{#each model.imports.injects}}	
+	private final {{javaName this}} {{this}};
+	{{/each}}
+
+	// Constructor
+	public {{domainServiceName model.name}}({{#each model.imports.injects}}{{javaName this}} {{this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+		{{#each model.imports.injects}}
+		this.{{this}} =  {{this}};
+		{{/each}}
+	}
+	
+
+	public {{entityName "ContextData"}} execute({{entityName "AssetType"}} assetType) {
+		logger.debug("GetContextDataProcess.execute()");
+		// this services retrieve all necesary reference data and configuration data for the rest of the service to implement the business logic
+		// 1. it will retrieve the configuration that is relevant to the service operations based on the Asset Type and execution context
+		// 2. it will retrieve local reference data stored in local reference data repository
+		// 3. It will retrieve external reference data by calling the integration adaptors as described in the documentation of the service
+		
+		{{entityName "ContextData"}} contextData = new {{entityName "ContextData"}}();
+
+		// Temporary code to create a new execution context. This should be removed when the service is implemented
+		{{entityName "ExecutionContext"}} newExecutionContext = new {{entityName "ExecutionContext"}}();
+		newExecutionContext.setUniqueTransactionId(new ObjectId().toString());
+		newExecutionContext.setChannelId(UUID.randomUUID().toString());
+		newExecutionContext.setExecutionDate(new Date());
+		newExecutionContext.setSessionID(UUID.randomUUID().toString());
+		newExecutionContext.setUserID(UUID.randomUUID().toString());
+
+		contextData.setExecutionContext(newExecutionContext);
+
+		// The following is a template of implementation that must be corrected or completed
+		{{#each model.dependencies}}
+		{{> dependency this}}
+		contextData.set{{javaName this.output}}({{camelCase this.output}}Output);
+		{{/each}}
+
+		return contextData;
+	}
+
+}

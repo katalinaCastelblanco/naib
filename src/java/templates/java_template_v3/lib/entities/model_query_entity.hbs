@@ -1,0 +1,59 @@
+package {{config.package}}.{{config.queryEntity.path}};
+
+{{> ImportsEntities}}
+
+import com.querydsl.core.annotations.QueryEntity;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.MongoId;
+
+{{#each model.imports.entities}}
+{{#if (endsWith this "ENUM")}} 
+import {{../config.package}}.{{../config.schema.path}}.{{javaName this}};
+{{else}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/if}}
+{{/each}}
+
+@QueryEntity
+@Document(collection = "{{config.domainName}}-control-records")
+public class {{javaName model.name}}{{#if model.extends}} extends {{javaName model.extends}}{{/if}}{ 
+
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    private List<{{javaName this.object}}> {{camelCase this.name}} = new ArrayList<>();
+    {{else}}
+    {{#if (isEqual this.name "controlRecordId")}}
+    @MongoId
+    {{/if}}
+    private {{translatePropertyType this}} {{camelCase this.name}};
+    {{/if}}
+
+    {{/each}}
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    public List<{{javaName this.object}}> get{{javaName this.name}}() {
+        return this.{{camelCase this.name}};
+    }
+    {{else}}
+    public {{translatePropertyType this}} get{{javaName this.name}}() {
+        return this.{{camelCase this.name}};
+    }
+    {{/if}}
+
+    {{/each}}
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    public void set{{javaName this.name}}(List<{{javaName this.object}}> properties) {
+        this.{{camelCase this.name}} = properties;
+    }
+    public void add{{javaName this.name}}({{javaName this.object}} property) {
+        this.{{camelCase this.name}}.add(property);
+    }
+    {{else}}
+    public void set{{javaName this.name}}({{translatePropertyType this}} property){
+    this.{{camelCase this.name}} = property;
+    }
+    {{/if}}
+
+    {{/each}}
+}

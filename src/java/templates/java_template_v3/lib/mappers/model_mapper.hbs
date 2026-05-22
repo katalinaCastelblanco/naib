@@ -1,0 +1,11 @@
+package {{config.package}}.{{config.mapper.path}};
+
+import {{config.package}}.{{config.schema.path}}.{{javaName model.map.schema}};
+import {{config.package}}.{{config.entity.path}}.{{javaName model.map.entity}};
+import org.mapstruct.Mapper;
+
+@Mapper(componentModel = "spring")
+public interface {{javaName model.name}} {
+    {{javaName model.map.entity}} toEntity({{javaName model.map.schema}} dto);
+    {{javaName model.map.schema}} toDto({{javaName model.map.entity}} entity);
+}

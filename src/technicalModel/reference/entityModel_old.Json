@@ -1,0 +1,2156 @@
+{
+   "genericArtifactComplex": {
+      "name": "genericArtifactComplex",
+      "label": "Generic Artifact",
+      "properties": [
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         },
+         {
+            "name": "classifiedBy",
+            "required": true,
+            "type": "array",
+            "object": "classification"
+         },
+         {
+            "name": "assessedBy",
+            "required": true,
+            "type": "array",
+            "object": "controlRecordAssessment"
+         },
+         {
+            "name": "hasRoles",
+            "required": true,
+            "type": "array",
+            "object": "rolePlayer"
+         },
+         {
+            "name": "changedByEvents",
+            "required": true,
+            "type": "array",
+            "object": "changeEvent"
+         },
+         {
+            "name": "involvedIn",
+            "required": true,
+            "type": "array",
+            "object": "businessObjectReference"
+         },
+         {
+            "name": "createOnContext",
+            "label": "Created on Context",
+            "documentation": "identify the context where the control record is created, for example a session Id, a date, etc",
+            "required": true,
+            "type": "string"
+         }
+      ]
+   },
+   "directoryEntry": {
+      "name": "directoryEntry",
+      "label": "Directory Entry",
+      "abstract": true,
+      "queryEntity": true,
+      "documentation": "This is the parent Entity for all Directory Entries, the Generic Artifact in Catalog Services.\n This Entity is prebuilt and must not be modified  ",
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "active inactive closed",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "properties",
+            "required": true,
+            "type": "array",
+            "object": "property",
+            "description": "Key attributes and configuration details defining the control record instance."
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "contextData",
+            "label": "Context Data",
+            "type": "object",
+            "required": true,
+            "object": "contextData"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "directoryEntryInput": {
+      "name": "directoryEntryInput",
+      "label": "Directory Entry Input",
+      "abstract": true,
+      "queryEntity": true,
+      "documentation": "This is the parent Entity for all Directory Entries, the Generic Artifact in Catalog Services.\n This Entity is prebuilt and must not be modified  ",
+      "properties": [
+         {
+            "name": "properties",
+            "required": true,
+            "type": "array",
+            "object": "property",
+            "description": "Key attributes and configuration details defining the directory Entry Input."
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "directoryEntryItem": {
+      "name": "directoryEntryItem",
+      "label": "Directory Entry Item",
+      "abstract": true,
+      "queryEntity": true,
+      "documentation": "Short version of directory entry used for retrieve all actions",
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "active inactive closed",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "assessment": {
+      "name": "assessment",
+      "label": "Assessment",
+      "abstract": true,
+      "queryEntity": true,
+      "properties": [         
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "requested cancelled completed in_progress pending_authorization failed blocked",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "assessmentResult",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "failed passed",
+            "description": "Indicates the outcome of an evaluation, such as passed or failed"
+         },
+         {
+            "name": "assessmentStatusDetails",
+            "required": true,
+            "type": "string",
+            "description": "Provides additional information or commentary about the current status of an assessment.",
+            "example": "Creditworthiness assessment passed; customer meets all lending criteria with a high credit score."
+         },
+         {
+            "name": "tests",
+            "required": true,
+            "type": "array",
+            "object": "test",
+            "description": "Contains the collection of individual test instances conducted as part of an assessment."
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "contextData",
+            "label": "Context Data",
+            "type": "object",
+            "required": true,
+            "object": "contextData"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "assessmentItem": {
+      "name": "assessmentItem",
+      "label": "Assessment Item",
+      "description": "Represents a specific component or element of an overall assessment, including its result and status.",
+      "abstract": true,
+      "queryEntity": true,
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "requested cancelled completed in_progress pending_authorization failed blocked",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "assessmentResult",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "not_passed passed",
+            "description": "Indicates the outcome of an evaluation, such as passed or not passed"
+         },
+         {
+            "name": "assessmentStatusDetails",
+            "required": true,
+            "type": "string",
+            "description": "Provides additional information or commentary about the current status of an assessment.",
+            "example": "Creditworthiness assessment passed; customer meets all lending criteria with a high credit score."
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "state": {
+      "name": "state",
+      "label": "State",
+      "abstract": true,
+      "queryEntity": true,
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "active inactive closed",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "indicators",
+            "required": true,
+            "type": "array",
+            "object": "indicator",
+            "description": "Behaviour qualifier indicator list"
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "analysis": {
+      "name": "analysis",
+      "label": "Analysis",
+      "abstract": true,
+      "queryEntity": true,
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "requested in_progress completed cancelled",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "analysisResultSummary",
+            "required": true,
+            "type": "string"
+         },
+         {
+            "name": "algorithms",
+            "required": true,
+            "type": "array",
+            "object": "algorithm"
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "procedure": {
+      "name": "procedure",
+      "label": "Procedure",
+      "abstract": true,
+      "queryEntity": true,
+      "properties": [
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "cancelled completed in_progress in_recovery requires_recovery",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "worksteps",
+            "required": true,
+            "type": "array",
+            "object": "workstep",
+            "description": "Individual actions or activities that make up a service operation or business process."
+         },
+         {
+            "name": "flowConditions",
+            "required": true,
+            "type": "array",
+            "object": "flowCondition",
+            "description": "Rules or criteria controlling the progression and sequencing of process steps."
+           
+         },
+         {
+            "name": "contextData",
+            "label": "Context Data",
+            "type": "object",
+            "required": true,
+            "object": "contextData"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "configurationItem": {
+      "name": "configurationItem",
+      "label": "Configuration Item",
+      "abstract": false,
+      "queryEntity": false,
+      "properties": [
+         {
+            "name": "id",
+            "label": "Configuration Id",
+            "required": true,
+            "type": "string",
+            "description": "Unique identifier for a specific configuration setting or entity.",
+            "example": "c0nf17561d3597"
+         }
+      ]
+   },
+   "procedureItem": {
+      "name": "procedureItem",
+      "label": "Procedure Item",
+      "abstract": false,
+      "queryEntity": false,
+      "properties": [
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "cancelled completed in_progress in_recovery requires_recovery",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "stateItem": {
+      "name": "stateItem",
+      "label": "State Item",
+      "abstract": false,
+      "queryEntity": false,
+      "description": "Customer Profile state item",
+      "properties": [
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "cancelled completed in_progress in_recovery requires_recovery",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "facilityItem": {
+      "name": "facilityItem",
+      "label": "Facility Item",
+      "documentation": "Specific component, asset, or resource that is part of a broader banking facility or arrangement.",
+      "abstract": true,
+      "queryEntity": true,
+      "properties": [
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "requested active closing closed inactive",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "agreementItem": {
+      "name": "agreementItem",
+      "label": "Agreement Item",
+      "abstract": true,
+      "queryEntity": true,
+      "description": "Represents a specific component or element of an agreement, including its status, identifiers, and associated asset details.",
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "preregistered registered expired invalid cancelled",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "transaction": {
+      "name": "transaction",
+      "label": "Transaction",
+      "abstract": true,
+      "queryEntity": true,
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "in_progress completed recovered in_recovery",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "tasks",
+            "required": true,
+            "type": "array",
+            "object": "task"
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "facility": {
+      "name": "facility",
+      "label": "Facility",
+      "abstract": true,
+      "queryEntity": true,
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "requested active closing closed inactive",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "fulfillments",
+            "required": true,
+            "type": "array",
+            "object": "fulfillment",
+            "description": "Completed actions, deliveries, or outcomes that satisfy the requirements of a service request or agreement."
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         },
+         {
+            "name": "contextData",
+            "label": "Context Data",
+            "type": "object",
+            "required": true,
+            "object": "contextData"
+         }
+      ]
+   },
+   "agreement": {
+      "name": "agreement",
+      "label": "Agreement",
+      "abstract": true,
+      "queryEntity": true,
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "preregistered registered expired invalid cancelled",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "terms",
+            "required": true,
+            "type": "array",
+            "object": "term",
+            "description": "Contains the set of contractual or agreed conditions that define the obligations, rights, and parameters of an agreement"
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         },
+         {
+            "name": "contextData",
+            "label": "Context Data",
+            "type": "object",
+            "required": true,
+            "object": "contextData"
+         }
+      ]
+   },
+   "log": {
+      "name": "log",
+      "label": "Log",
+      "abstract": true,
+      "queryEntity": true,
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "active inactive closed",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "logEvents",
+            "required": true,
+            "type": "array",
+            "object": "logEvent",
+            "description": "Recorded entries of significant actions or changes during service or process execution."
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         },
+         {
+            "name": "contextData",
+            "label": "Context Data",
+            "type": "object",
+            "required": true,
+            "object": "contextData"
+         }
+      ]
+   },
+   "operatingSession": {
+      "name": "operatingSession",
+      "label": "Operating Session",
+      "abstract": true,
+      "queryEntity": true,
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "active inactive closed",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "functions",
+            "required": true,
+            "type": "array",
+            "object": "function"
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": false,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+    "logItem": {
+      "name": "logItem",
+      "label": "Log",
+      "abstract": true,
+      "queryEntity": true,
+      "description": "Individual recorded entry detailing a specific event or action.",
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "active inactive closed",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "operatingSessionItem": {
+      "name": "operatingSessionItem",
+      "label": "Operating Session Item",
+      "abstract": false,
+      "queryEntity": false,
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "active inactive closed",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": false,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "adminPlan": {
+      "name": "adminPlan",
+      "label": "Admin Plan",
+      "abstract": true,
+      "queryEntity": true,
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "active proposed rejected closed",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "routines",
+            "required": true,
+            "type": "array",
+            "object": "routine"
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "allocation": {
+      "name": "allocation",
+      "label": "Allocation",
+      "abstract": true,
+      "queryEntity": true,
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "proposed active expired rejected closed",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "criteria",
+            "required": true,
+            "type": "array",
+            "object": "criteria"
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "assetType",
+            "label": "Asset Type",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "specification": {
+      "name": "specification",
+      "label": "Specification",
+      "abstract": true,
+      "properties": [
+         {
+            "name": "controlRecordStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "proposed active expired rejected closed",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "aspects",
+            "required": true,
+            "type": "array",
+            "object": "aspect"
+         }
+      ]
+   },
+   "property": {
+      "name": "property",
+      "label": "Property",
+      "abstract": true,
+      "documentation": "This is the parent Entity for all Property, the type of Behavior Qualifier in Catalog Services.\nThis Entity is prebuilt and must not be modified",
+      "properties": [
+         {
+            "name": "propertyStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "provisional active replaced cancelled",
+            "description": "Current state or condition of a specific property"
+         },
+         {
+            "name": "id",
+            "label": "property ID",
+            "required": true,
+            "type": "string",
+            "description": "Unique identifier for a specific property or behavior qualifier instance.",
+            "example": "pr0p337561d3597"
+         }
+      ]
+   },
+   "properties": {
+      "name": "properties",
+      "label": "properties",
+      "properties": []
+   },
+   "test": {
+      "name": "test",
+      "label": "Test",
+      "description": "Represents a specific verification or evaluation activity conducted within an assessment.",
+      "abstract": true,
+      "properties": [
+         {
+            "name": "testStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "planned requested assessing assessed failed",
+            "description": "Indicates the current lifecycle stage or progress of a test, such as planned, requested, assessing, assessed or failed."
+         },
+         {
+            "name": "id",
+            "label": "Test ID",
+            "required": true,
+            "type": "string",
+            "description": "Unique identifier for a specific test instance conducted within an assessment.",
+            "example": "t33st37561d3597"
+         },
+         {
+            "name": "evaluationsTimestamp",
+            "required": true,
+            "type": "timestamp",
+            "description": "Records the date and time when a test or assessment evaluation was performed"
+         },
+         {
+            "name": "testResult",
+            "label": "Test Result",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "passed failed pending_authorization",
+            "description": "Records the outcome of a test or verification activity, such as passed, failed, or pending authorization."
+         },
+         {
+            "name": "testMessage",
+            "label": "Test Message",
+            "required": true,
+            "type": "string",
+            "description": "Provides explanatory details or contextual information about a test's execution or outcome",
+            "example": "Payment fraud detection test passed; no suspicious patterns identified."
+         },
+         {
+            "name": "stopOnFailing",
+            "label": "Stop on Failing",
+            "required": true,
+            "type": "boolean",
+            "description": "Indicates whether subsequent tests or activities should be halted if the current test fails"
+         },
+         {
+            "name": "order",
+            "label": "Test Order",
+            "required": true,
+            "type": "integer",
+            "description": "Defines the sequence or execution priority of a test within an assessment"
+         }
+      ]
+   },
+   "algorithm": {
+      "name": "algorithm",
+      "label": "Algorithm",
+      "abstract": true,
+      "properties": [
+         {
+            "name": "algorithmStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "requested calculating calculated"
+         }
+      ]
+   },
+   "workstep": {
+      "name": "workstep",
+      "label": "Workstep",
+      "abstract": true,
+      "properties": [
+         {
+            "name": "workstepStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "available cancelled completed in_progress in_recovery planned requires_recovery voided",
+            "description": "Details about an specific workstep"
+         },
+         {
+            "name": "id",
+            "label": "Workstep ID",
+            "required": true,
+            "type": "string",
+            "description": "Unique identifier for a specific workstep or task executed within a process.",
+            "example": "w0rks561d3597"
+         },
+         {
+            "name": "executionTimestamp",
+            "required": true,
+            "type": "timestamp"
+         },
+         {
+            "name": "executionPartyReference",
+            "required": true,
+            "type": "string",
+            "example": "PARTY-12345",
+            "description": "Reference to the party responsible for executing the service or workstep."
+         },
+         {
+            "name": "preconditions",
+            "required": true,
+            "type": "array",
+            "object": "flowCondition",
+            "description": "Required state, criteria, or circumstances that must be met before a business service, workstep, or process can be initiated."
+           
+         },
+         {
+            "name": "postconditions",
+            "required": true,
+            "type": "array",
+            "object": "flowCondition",
+            "description": "The resulting state or outputs achieved after service execution, confirming completion criteria."
+            
+         }
+      ]
+   },
+   "criteria": {
+      "name": "criteria",
+      "label": "criteria",
+      "abstract": true,
+      "documentation": "This is the default entity for behavior qualifiers in allocation services",
+      "properties": [
+         {
+            "name": "criteriaStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "proposed active replaced expired cancelled"
+         }
+      ]
+   },
+   "flowCondition": {
+      "name": "flowCondition",
+      "label": "flowCondition",
+      "description": "Rules or criteria controlling the progression and sequencing of process steps.",
+      "properties": [
+         {
+            "name": "label",
+            "required": true,
+            "type": "string",
+            "example": "Trade execution has been completed and settlement confirmation has been sent to the counterparty."
+         }
+      ]
+   },
+   "task": {
+      "name": "task",
+      "label": "Task",
+      "abstract": true,
+      "properties": [
+         {
+            "name": "TaskStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "requested processing processed"
+         },
+         {
+            "name": "allowed",
+            "required": true,
+            "type": "boolean"
+         },
+         {
+            "name": "executionTimestamp",
+            "required": true,
+            "type": "timestamp"
+         },
+         {
+            "name": "valueDate",
+            "required": true,
+            "type": "date"
+         },
+         {
+            "name": "executionPartyReference",
+            "required": true,
+            "type": "string",
+            "example": "PARTY-12345",
+            "description": "Reference to the party responsible for executing the service or workstep."
+         }
+      ]
+   },
+   "fulfillment": {
+      "name": "fulfillment",
+      "label": "Fulfillment",
+      "abstract": true,
+      "type": "behaviorQualifierTypes",
+      "properties": [
+         {
+            "name": "fulfillmentStatus",
+            "label": "Fulfillment Status",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "active inactive",
+            "description": "Current state or progress of a fulfillment process or service delivery against an agreed request or arrangement."
+         },
+         {
+            "name": "id",
+            "label": "term ID",
+            "required": false,
+            "type": "string",
+            "description": "Unique identifier for a specific term instance within an agreement or assessment.",
+            "example": "t3rm61d3597"
+         }
+      ]
+   },
+      "fulfillments": {
+      "name": "fulfillments",
+      "label": "Fulfillments",
+      "properties": []
+   },
+   "term": {
+      "name": "term",
+      "label": "Term",
+      "abstract": true,
+      "type": "behaviorQualifierTypes",
+      "properties": [
+         {
+            "name": "termStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "provisional valid invalid",
+            "description": "Indicates the current lifecycle state of a specific agreement term within the service domain, such as provisional, valid, or invalid."
+         },
+         {
+            "name": "id",
+            "label": "term ID",
+            "required": false,
+            "type": "string",
+            "description": "Unique identifier for a specific term instance within an agreement or assessment.",
+            "example": "t3rm561d3597"
+         }
+      ]
+   },
+   "logEvent": {
+      "name": "logEvent",
+      "label": "Log Event",
+      "abstract": true,
+      "properties": [
+         {
+            "name": "logEventStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "received processed failed",
+            "description": "Recorded entries of significant actions or changes during service or process execution."
+         },
+         {
+            "name": "id",
+            "label": "logEvent ID",
+            "required": false,
+            "type": "string",
+            "description": "Unique identifier for a specific log event recorded.",
+            "example": "l0g5597"
+         }
+      ]
+   },
+   "event": {
+      "name": "event",
+      "label": "Event",
+      "abstract": true,
+      "properties": []
+   },
+   "indicator": {
+      "name": "indicator",
+      "label": "Indicator",
+      "abstract": true,
+      "properties": [
+         {
+            "name": "indicatorStatus",
+            "label": "Indicator Status",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "active inactive",
+            "description": "Indicator status value"
+         },
+         {
+            "name": "id",
+            "label": "indicator ID",
+            "required": true,
+            "type": "string",
+            "description": "Unique identifier for a specific performance or status indicator.",
+            "example": "1nd1c4t0r61d3597"
+         }
+      ]
+   },
+   "function": {
+      "name": "function",
+      "label": "Function",
+      "abstract": true,
+      "properties": [
+         {
+            "name": "functionStatus",
+            "label": "Function Status",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "failed successful",
+            "description": "Status for the type of BqFunction invoked"
+         },
+         {
+            "name": "id",
+            "label": "function ID",
+            "required": false,
+            "type": "string",
+            "description": "Unique identifier for a specific business or operational function",
+            "example": "fu7n42ct1on561d3597"
+         }
+      ]
+   },
+   "routine": {
+      "name": "routine",
+      "label": "Routine",
+      "abstract": true,
+      "properties": []
+   },
+   "aspect": {
+      "name": "aspect",
+      "label": "Aspect",
+      "abstract": true,
+      "documentation": "This is behavior qualifer type for a Design service",
+      "properties": [
+         {
+            "name": "propertyStatus",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "provisional active replaced cancelled",
+            "description": "Current state or condition of a specific property"
+         }
+      ]
+   },
+   "assetType": {
+      "name": "assetType",
+      "label": "Asset Type",
+      "documentation": "Abstract class which all asset type entities will extend",
+      "properties": []
+   },
+   "configuration": {
+      "name": "configuration",
+      "label": "Configuration",
+      "queryEntity": true,
+      "properties": [
+         {
+            "name": "configurationElements",
+            "label": "Configuration Elements",
+            "required": true,
+            "type": "array",
+            "object": "configurationEntity"
+         },
+         {
+            "name": "id",
+            "label": "Configuration ID",
+            "required": false,
+            "type": "string",
+            "description": "Unique identifier for a specific configuration setting or entity.",
+            "example": "c0nf1561d3597"
+         }
+      ]
+   },
+   "catalogConfigurations": {
+      "name": "catalogConfigurations",
+      "label": "Catalog Configurations",
+      "properties": [
+         {
+            "name": "catalogObjectType",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "resource_item party product agreement event account"
+         },
+         {
+            "name": "labels",
+            "required": true,
+            "type": "array",
+            "object": "classification"
+         },
+         {
+            "name": "property",
+            "required": true,
+            "type": "object",
+            "object": "test"
+         }
+      ]
+   },
+   "assessmentConfigurations": {
+      "name": "assessmentConfigurations",
+      "label": "Assessment Configurations",
+      "properties": [
+         {
+            "name": "assessmentType",
+            "required": true,
+            "type": "string"
+         },
+         {
+            "name": "labels",
+            "required": true,
+            "type": "array",
+            "object": "classification"
+         },
+         {
+            "name": "tests",
+            "required": true,
+            "type": "array",
+            "object": "test",
+            "description": "Contains the collection of individual test instances conducted as part of an assessment."
+         }
+      ]
+   },
+   "analysisConfigurations": {
+      "name": "analysisConfigurations",
+      "label": "analysis Configurations",
+      "properties": [
+         {
+            "name": "analysisType",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "default"
+         },
+         {
+            "name": "labels",
+            "required": true,
+            "type": "array",
+            "object": "classification"
+         },
+         {
+            "name": "tests",
+            "required": true,
+            "type": "object",
+            "object": "algorithms",
+            "description": "Contains the collection of individual test instances conducted as part of an assessment."
+         }
+      ]
+   },
+   "processConfigurations": {
+      "name": "processConfigurations",
+      "label": "Process Configurations",
+      "properties": [
+         {
+            "name": "processType",
+            "required": true,
+            "type": "string"
+         },
+         {
+            "name": "labels",
+            "required": true,
+            "type": "array",
+            "object": "classification"
+         },
+         {
+            "name": "worksteps",
+            "required": true,
+            "type": "array",
+            "object": "workstep",
+            "description": "Individual actions or activities that make up a service operation or business process."
+         }
+      ]
+   },
+   "transactionConfigurations": {
+      "name": "transactionConfigurations",
+      "label": "Transaction Configurations",
+      "properties": [
+         {
+            "name": "transactionType",
+            "required": true,
+            "type": "string"
+         },
+         {
+            "name": "labels",
+            "required": true,
+            "type": "array",
+            "object": "classification"
+         },
+         {
+            "name": "tasks",
+            "required": true,
+            "type": "array",
+            "object": "task"
+         }
+      ]
+   },
+   "classification": {
+      "name": "classification",
+      "documentation": "Prebuilt Entity to contain classification elements, used to classify any kind of elements.\nThis is a prebuilt entity and must not be developed or changed",
+      "label": "classification",
+      "properties": [
+         {
+            "name": "type",
+            "required": true,
+            "type": "string",
+            "description": "Defines the classification or category of the referenced business object."
+         },
+         {
+            "name": "value",
+            "required": true,
+            "type": "string",
+            "example": "NBCL1909-OBJ",
+            "description": "Specific data element or code representing a category"
+         }
+      ]
+   },
+   "controlRecordAssessment": {
+      "name": "controlRecordAssessment",
+      "label": "Control Record Assessment",
+      "properties": [
+         {
+            "name": "type",
+            "required": true,
+            "type": "string",
+            "description": "Defines the classification or category of the referenced business object."
+         },
+         {
+            "name": "value",
+            "required": true,
+            "type": "string"
+         }
+      ]
+   },
+   "referenceData": {
+      "name": "referenceData",
+      "label": "Reference Data",
+      "queryEntity": true,
+      "properties": [
+         {
+            "name": "id",
+            "label": "referenceData ID",
+            "required": false,
+            "type": "string",
+            "description": "Unique identifier for a specific reference data record",
+            "example": "r3f337561d3597"
+         }
+      ]
+   },
+   "executionContext": {
+      "name": "executionContext",
+      "label": "Execution Context",
+      "description": "Captures the operational and channel-related details under which a service or transaction is executed",
+      "properties": [
+         {
+            "name": "userID",
+            "label": "User ID",
+            "required": true,
+            "type": "string",
+            "description": "Unique identifier for the user initiating or associated with a service transaction.",
+            "example": "56b78df005d7"
+         },
+         {
+            "name": "uniqueTransactionId",
+            "label": "Transaction ID",
+            "required": true,
+            "type": "string",
+            "description": "Unique identifier assigned to a specific transaction instance for tracking and audit purposes.",
+            "example": "tr4n554ct10n61d3597"
+         },
+         {
+            "name": "channel",
+            "label": "Channel",
+            "required": true,
+            "type": "string",
+            "description": "Identifies the service delivery channel through which the transaction or interaction is initiated.",
+            "example": "mobile"
+         },
+         {
+            "name": "language",
+            "label": "Language",
+            "required": true,
+            "type": "string",
+            "description": "Specifies the language for communication and interaction during the service transaction.",
+            "example": "pt"
+         },
+         {
+            "name": "entitlementProfileId",
+            "label": "Entitlement Profile Id",
+            "required": true,
+            "type": "string",
+            "description": "Reference to the entitlement profile that defines access rights and permissions for the user or transaction.",
+            "example": "68fed685aa8ef70dacbada8c"
+         },
+         {
+            "name": "profileType",
+            "label": "Profile Type",
+            "required": true,
+            "type": "string",
+            "description": "Specifies the type of profile associated with the user or transaction context (person/company).",
+            "example": "person"
+         },
+         {
+            "name": "partyIdNumberHb",
+            "label": "Party Id Number Hb",
+            "required": true,
+            "type": "string",
+            "description": "Reference to the party id number within the Homebanking system.",
+            "example": "U0001260"
+         },
+         {
+            "name": "executionTimestamp",
+            "label": "Execution Timestamp",
+            "required": true,
+            "type": "timestamp",
+            "description": "Specifies the time and date on which the service transaction or process execution was initiated."
+         }
+      ]
+   },
+   "contextData": {
+      "name": "contextData",
+      "label": "Context Data",
+      "documentation": "This entity contains the reference data that is passes to the services to be used in the implementation of business logic",
+      "properties": [
+         {
+            "name": "executionContext",
+            "label": "Execution Context",
+            "required": true,
+            "type": "object",
+            "object": "executionContext"
+         }
+      ]
+   },
+   "businessObjectReference": {
+      "name": "businessObjectReference",
+      "label": "Business Object Reference",
+      "properties": [
+         {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "description": "Unique identifier for a specific entity or record",
+            "example": "56b78df005d7"
+         },
+         {
+            "name": "objectType",
+            "required": true,
+            "type": "string"
+         }
+      ]
+   },
+   "behaviorQualifierList": {
+      "name": "behaviorQualifierList",
+      "label": "Behavior Qualifier List",
+      "documentation": "This Entity is prebuilt and must not be modified",
+      "properties": [
+         {
+            "name": "behaviorQualifiers",
+            "required": true,
+            "type": "array",
+            "object": "behaviorQualifierType"
+         }
+      ]
+   },
+   "configurationEntity": {
+      "name": "configurationEntity",
+      "label": "Configuration Entity Model",
+      "abstract": true,
+      "documentation": "This Entity is prebuilt and must not be modified",
+      "properties": [
+         {
+            "name": "name",
+            "label": "Configuration Entity Name",
+            "required": true,
+            "type": "string"
+         }
+      ]
+   },
+   "referenceDataEntity": {
+      "name": "referenceDataEntity",
+      "label": "Reference Data Entity Model",
+      "abstract": true,
+      "documentation": "This Entity is prebuilt and must not be modified",
+      "properties": []
+   },
+   "proxyService": {
+      "name": "proxyService",
+      "label": "Proxy Service",
+      "documentation": "This Entity is prebuilt and must not be modified",
+      "properties": []
+   },
+   "externalService": {
+      "name": "externalService",
+      "label": "External Service",
+      "documentation": "This Entity is prebuilt and must not be modified",
+      "properties": []
+   },
+   "root": {
+      "name": "root",
+      "label": "Root Entity",
+      "properties": []
+   },
+   "processType": {
+      "name": "processType",
+      "label": "Process Type",
+      "properties": []
+   },
+   "analysisType": {
+      "name": "analysisType",
+      "label": "Analysis Type",
+      "properties": []
+   },
+   "productType": {
+      "name": "productType",
+      "label": "Product Type",
+      "properties": []
+   },
+   "transactionType": {
+      "name": "transactionType",
+      "label": "Transaction Type",
+      "properties": []
+   },
+   "agreementType": {
+      "name": "agreementType",
+      "label": "Agreement Type",
+      "properties": []
+   },
+   "operatingSessionType": {
+      "name": "operatingSessionType",
+      "label": "Operating Session Type",
+      "properties": []
+   },
+   "logType": {
+      "name": "logType",
+      "label": "Log Type",
+      "properties": []
+   },
+   "stateType": {
+      "name": "stateType",
+      "label": "State Type",
+      "properties": []
+   },
+   "rolePlayer": {
+      "name": "rolePlayer",
+      "label": "Role Player",
+      "documentation": "Entity used to manage the information of the roles players related to a control record instance.",
+      "properties": [
+         {
+            "name": "role",
+            "label": "Role",
+            "required": true,
+            "type": "string"
+         },
+         {
+            "name": "party",
+            "label": "Party",
+            "required": true,
+            "type": "array",
+            "object": "party"
+         }
+      ]
+   },
+   "currencyAmount": {
+      "name": "currencyAmount",
+      "label": "Currency Amount",
+      "documentation": "Primitive to manage Currency Ammounts. prebuilt entity, do not change the definition!",
+      "properties": [
+         {
+            "type": "string",
+            "label": "Currency",
+            "name": "currency",
+            "description": "Specifies the monetary currency applicable to an amount, using standard ISO currency codes."
+         },
+         {
+            "type": "decimal",
+            "label": "Amount",
+            "name": "amount",
+            "description": "Represents a numeric value with decimal precision, for monetary amounts."
+         }
+      ]
+   },
+   "party": {
+      "name": "party",
+      "label": "Party",
+      "documentation": "Entity used to manage involved Party Information",
+      "properties": [
+         {
+            "name": "id",
+            "label": "Party Id",
+            "required": true,
+            "type": "string",
+            "description": "Unique identifier for a specific party, such as a customer, counterparty, or organization.",
+            "example": "p4rt156b78df005d7"
+         }
+      ]
+   },
+   "changeEvent": {
+      "name": "changeEvent",
+      "label": "Change Event",
+      "documentation": "Entity used to register events relevant for the control record",
+      "properties": [
+         {
+            "name": "eventTimestamp",
+            "label": "Event Timestamp",
+            "required": true,
+            "type": "date"
+         },
+         {
+            "name": "type",
+            "label": "Event Type",
+            "required": true,
+            "type": "string",
+            "description": "Specifies the category or nature of an event recorded."
+         },
+         {
+            "name": "description",
+            "label": "Event Description",
+            "required": true,
+            "type": "string"
+         }
+      ]
+   },
+   "executeFunctionRequest": {
+      "name": "executeFunctionRequest",
+      "label": "Execute Function Request",
+      "documentation": "Entity used to request the execution of a function",
+      "properties": []
+   },
+   "controlRequest": {
+      "name": "controlRequest",
+      "label": "Control Request",
+      "documentation": "Send instructions to control the lifecycle for the instance of the control record",
+      "properties": [
+         {
+            "name": "controlAction",
+            "label": "Control Action",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "clear approve reject",
+            "description": "Specifies the instruction to update or change the state of a control record."
+         }
+      ]
+   },
+   "controlAssessmentRequest": {
+      "name": "controlAssessmentRequest",
+      "label": "Control Assessment Request",
+      "documentation": "Send instructions to control the lifecycle for the instance of the control record",
+      "properties": [
+         {
+            "name": "controlAction",
+            "label": "Control Action",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "cancel block execute",
+            "description": "Specifies the instruction to update or change the state of a control record."
+         }
+      ]
+   },
+   "controlCatalog": {
+      "name": "controlCatalog",
+      "label": "Control  Catalog",
+      "documentation": "Send instructions to control the lifecycle for the instance of the control record",
+      "properties": [
+         {
+            "name": "controlAction",
+            "label": "Control Action",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "cancel delete",
+            "description": "Specifies the instruction to update or change the state of a control record."
+         }
+      ]
+   },
+   "operationEventProcess": {
+      "name": "operationEventProcess",
+      "label": "Operation Event",
+      "documentation": "Send instructions to control the lifecycle for the instance of the control record",
+      "properties": [
+         {
+            "name": "eventTopic",
+            "label": "Event Topic",
+            "required": true,
+            "type": "string"
+         },
+        {
+          "type": "string",
+          "label": "Status",
+          "name": "status",
+          "documentation": "Status associated to the topic",
+          "required": true
+        }
+      ]
+   },
+   "controlTermRequest": {
+      "name": "controlTermRequest",
+      "label": "Control Term Request",
+      "documentation": "Send instructions to control the lifecycle for the instance of a term in an assessment",
+      "properties": [
+         {
+            "name": "controlAction",
+            "label": "Control Action",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "cancel approve delete reject",
+            "description": "Specifies the instruction to update or change the state of a control record."
+         },
+         {
+            "name": "id",
+            "label": "Term id",
+            "required": true,
+            "type": "string",
+            "description": "Unique identifier for a specific term instance within an agreement or assessment.",
+            "example": "t3rm337561d3597"
+         }
+      ]
+   },
+   "controlTestRequest": {
+      "name": "controlTestRequest",
+      "label": "Control Test Request",
+      "documentation": "Send instructions to control the lifecycle for the instance of a test in an assessment",
+      "properties": [
+         {
+            "name": "controlAction",
+            "label": "Control Action",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "cancel approve delete reject",
+            "description": "Specifies the instruction to update or change the state of a control record."
+         }
+      ]
+   },
+   "grantTestRequest": {
+      "name": "grantTestRequest",
+      "label": "Grant Test Request",
+      "documentation": "Send approval instructions to either grant or reject a test within an assessment.",
+      "properties": [
+         {
+            "name": "grantInstruction",
+            "label": "Grant Instruction",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "cancel approve delete reject",
+            "description": "Specifies the approval or rejection directive for a test or assessment."
+         }
+      ]
+   },
+   "executeRequestBody": {
+      "name": "executeRequestBody",
+      "label": "execute Request",
+      "documentation": "Send instructions in a Execution Request",
+      "properties": [
+         {
+            "name": "requestType",
+            "label": "Request Type",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "confirmation retry execute"
+         }
+      ]
+   },
+   "executeRequest": {
+      "name": "executeRequest",
+      "label": "execute Request",
+      "documentation": "Send instructions in a Execution Request",
+      "properties": [
+         {
+            "name": "requestType",
+            "label": "Request Type",
+            "required": true,
+            "type": "enumeration",
+            "enumValues": "confirmation retry execute"
+         }
+      ]
+   },
+   "executeWorkstepInput": {
+      "name": "executeWorkstepInput",
+      "label": "Execute Workstep Input",
+      "properties": [
+         {
+            "name": "workstep",
+            "required": true,
+            "type": "object",
+            "object": "workstep"
+         },
+         {
+            "name": "contextData",
+            "required": true,
+            "type": "object",
+            "object": "contextData"
+         },
+         {
+            "name": "assetType",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "evaluateTestInput": {
+      "name": "evaluateTestInput",
+      "label": "Evaluate Test Input",
+      "properties": [
+         {
+            "name": "test",
+            "required": true,
+            "type": "object",
+            "object": "test",
+            "description": "Represents a specific verification or evaluation activity conducted within an assessment."
+         },
+         {
+            "name": "contextData",
+            "required": true,
+            "type": "object",
+            "object": "contextData"
+         },
+         {
+            "name": "assetType",
+            "required": true,
+            "type": "object",
+            "object": "assetType"
+         }
+      ]
+   },
+   "controlRecordStateChange": {
+      "name": "controlRecordStateChange",
+      "label": "Control Record State Change",
+      "documentation": "provides the type of control record and its Id when if have been changed",
+      "properties": [
+         {
+            "name": "controlRecordId",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "controlRecordStatus",
+            "label": "Control Record Status",
+            "required": true,
+            "type": "string",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         }
+      ]
+   },
+   "behaviorQualifierStateChange": {
+      "name": "behavirQualifierStateChange",
+      "label": "Behavior Qualifiers State Change",
+      "documentation": "provides the type of control record and qualifier, and its Ids when if have been changed in a qualifier",
+      "properties": [
+         {
+            "name": "controlRecordId",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "controlRecordStatus",
+            "label": "Control Record Status",
+            "required": true,
+            "type": "string",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "behaviorQualifiers",
+            "label": "Behavior Qualifiers",
+            "required": true,
+            "type": "string"
+         },
+         {
+            "name": "behaviorQualifiersId",
+            "label": "Behavior Qualifiers Id",
+            "required": true,
+            "type": "string",
+            "example": "bq1d337561d3597"
+         },
+         {
+            "name": "behaviorQualifiersStatus",
+            "label": "Behavior Qualifiers Status",
+            "required": true,
+            "type": "string"
+         }
+      ]
+   },
+   "allocationCriteriaChange": {
+      "name": "allocationCriteriaChange",
+      "label": "Allocation Criteria State Change",
+      "documentation": "Schema definition for representation of Change of Criteria in Allocations",
+      "properties": [
+         {
+            "name": "ControlRecord",
+            "label": "Control Record",
+            "required": true,
+            "type": "string"
+         },
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "controlRecordStatus",
+            "label": "Control Record Status",
+            "required": true,
+            "type": "string",
+            "description": "Refers to the current state (or phase) of that control record in its lifecycle"
+         },
+         {
+            "name": "behaviorQualifiers",
+            "label": "Behavior Qualifiers",
+            "required": true,
+            "type": "string"
+         },
+         {
+            "name": "behaviorQualifiersId",
+            "label": "Behavior Qualifiers Id",
+            "required": true,
+            "type": "string",
+            "example": "bq1d7561d3597"
+         },
+         {
+            "name": "behaviorQualifiersStatus",
+            "label": "Behavior Qualifiers Status",
+            "required": true,
+            "type": "string"
+         }
+      ]
+   },
+   "objectReference": {
+      "name": "objectReference",
+      "label": "Object Reference",
+      "documentation": "A reference to another business asset or qualifier",
+      "properties": [
+         {
+            "name": "objectReference",
+            "label": "Object Reference",
+            "required": true,
+            "type": "string"
+         },
+         {
+            "name": "objectReferenceType",
+            "label": "Object ReferenceType",
+            "documentation": "the type of referenced object, for example a customer , account, etc.",
+            "required": true,
+            "type": "string"
+         }
+      ]
+   },
+   "retrieveQuery": {
+      "name": "retrieveQuery",
+      "label": "Retrieve Query",
+      "documentation": "Entity with the query parameters for retrieve services",
+      "properties": [
+         {
+            "name": "controlRecordId",
+            "label": "Control Record Id",
+            "documentation": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "behaviorQualifierId",
+            "label": "Behavior Qualifier Id",
+            "documentation": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "example": "bq1d337561d3597"
+         }
+      ]
+   },
+   "retrieveAllQuery": {
+      "name": "retrieveAllQuery",
+      "label": "Retrieve All Query",
+      "documentation": "Entity with the query parameters to retrieve filtered objects",
+      "properties": []
+   },
+   "retrieveConfigurationQuery": {
+      "name": "retrieveConfigurationQuery",
+      "label": "Retrieve Configuration Query",
+      "documentation": "Entity with the id to retrieve configuration",
+      "properties": [
+         {
+            "name": "id",
+            "label": "Configuration Id",
+            "documentation": "Configuration Id",
+            "required": true,
+            "type": "string",
+            "description": "Unique identifier for a specific configuration setting or entity.",
+            "example": "c0nf1561d3597"
+         }
+      ]
+   },
+   "retrieveAllConfigurationQuery": {
+      "name": "retrieveAllConfigurationQuery",
+      "label": "Retrieve All Configuration Query",
+      "documentation": "Entity with the query parameters to retrieve filtered configurations",
+      "properties": []
+   },
+   "deleteConfigurationQuery": {
+      "name": "deleteConfigurationQuery",
+      "label": "Delete Configuration Query",
+      "documentation": "Entity with the query parameters for delete configuration",
+      "properties": [
+         {
+            "name": "configurationItemId",
+            "label": "Configuration Id",
+            "documentation": "Configuration Id",
+            "required": true,
+            "type": "string",
+            "description": "Unique identifier for a specific configuration setting or entity.",
+            "example": "c0nf1561d3597"
+         }
+      ]
+   },
+   "retrieveTermQuery": {
+      "name": "retrieveTermQuery",
+      "label": "Retrieve Term Query",
+      "documentation": "Entity used to retrieve a term",
+      "properties": [
+         {
+            "name": "id",
+            "label": "Control Record Id",
+            "documentation": "Control Record Id",
+            "required": true,
+            "type": "string",
+            "description": "Identification of the control record instance, needed to retrieve or manage a specific instance",
+            "example": "68ee7972cd34f44b628727a1"
+         },
+         {
+            "name": "termId",
+            "label": "Term Id",
+            "documentation": "Term Id",
+            "required": true,
+            "type": "string",
+            "description": "Unique identifier for a specific term instance within an agreement or assessment.",
+            "example": "t33st37561d3597"
+         }
+      ]
+   },
+   "updateTermRequest": {
+      "name": "updateTermRequest",
+      "label": "Update Term Request",
+      "documentation": "Entity used to update a term",
+      "properties": []
+   },
+   "evaluateTermRequest": {
+      "name": "evaluateTermRequest",
+      "label": "Evaluate Term Request",
+      "documentation": "Entity used to evaluate a term",
+      "properties": []
+   }
+}

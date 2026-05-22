@@ -1,0 +1,361 @@
+# {{model.label}}
+
+{{formatDescription model.documentation}}
+
+- **Name:** {{model.name}}
+- **Functional Pattern:** {{model.pattern.name}}  
+- **Short Code:** {{model.shortCode}}
+- **Asset Type:** {{findLabel model.entities 'assetType'}}
+
+
+# Diagrams
+## System Context
+
+This diagram shows the service dependencies
+
+![Data Model]({{diagram_paths.system_context}})
+
+
+{{#if diagram_paths.overview_diagram}}
+## Service Domain Overview
+
+This diagram shows the main Business Entities within the Service. This diagram is useful to understand the scope of the service to design or implement.  
+
+![Overview Diagram]({{diagram_paths.overview_diagram}})
+{{/if}}
+
+{{#if diagram_paths.api_diagram}}
+## API model Diagram
+
+This diagram shows the main API Operations within the Service. T
+
+![API Diagram]({{diagram_paths.api_diagram}})
+{{/if}}
+
+## Component Model
+
+This diagram shows the main components in the Service. The components contains the business logic of the service.  
+
+![Component Model]({{diagram_paths.component_model}})
+
+
+## Aggregate Model
+
+This diagram shows the Service described as a BOM. 
+
+![Aggregate Model]({{diagram_paths.aggregate_model}})
+
+{{#if diagram_paths.data_model}}
+## Data Model
+
+This diagram shows the full data model in the Service described as a BOM. This diagram is the basis to design or generate the datamodel of the Service.  
+
+![Data Model]({{diagram_paths.data_model}})
+{{/if}}
+
+
+# APIs
+
+A service may expose multiple APIs; however, according to our standards, only one Business API is exposed, following the BIAN standard. This API is referred to as the **Core API**.
+
+The Core API is the primary API of the service and, in most cases, the only one that is automatically generated from the domain model. This API is preconfigured, and the developer only needs to adapt it to the specific needs of the service. For each API operation, a controller and a mapping class are generated.
+
+In general, it is not necessary to modify the controller. Most of the developer’s work focuses on mapping the API input schemas and operations to the input classes required by the core domain services that are invoked by the API.
+
+There may be other APIs, one per Configuration Entity defined in the model
+
+{{#each (itemsIn model.apis)}}
+## Api: {{name}}
+
+Operations: 
+{{#each (itemsIn object.actionTerms)}}
+
+- **Action: {{name}}:** 
+    - Service called: {{findLabel ../../domainServices object.service}}
+    {{#if object.inSchema}}
+    - Input Schema: {{findLabel ../../domainServices object.inSchema}}
+    {{/if}}
+    {{#if object.outSchema}}
+    - Output Schema: {{findLabel ../../domainServices object.outSchema}}
+    {{/if}}
+    {{#if object.outSchemaList}}
+    - Output Schema (List): {{findLabel ../../domainServices object.outSchemaList}}
+    {{/if}}
+
+{{/each}}
+{{#each object.paramDefinitions}}
+{{#if @first}} 
+|Label | Type | Name | Example | Documentation |
+|---- | ----- | ---- |  ----- | --- |
+{{/if}}
+| {{label}} | {{type}} | {{name}} |{{example}} |{{prepareText documentation}} |
+{{/each}}
+{{/each}}
+
+[API Swagger]({{diagram_paths.api_swagger}})
+
+
+## Dominio
+
+En esta sección se detallan los elementos que forman parte del Core del dominio, es decir, que contiene la lógica de negocio y de datos del mismo. La mayoría de los elementos de esta sección vienen predefinidos y preconstruidos, como parte del template del patrón funcional, por lo que el desarrollador no debe codificar estos elementos, salvo que el diseño técnico indique lo contrario. Por claridad se separa los elementos que pertenecen a la plantilla de los elementos que son específicos de este servicio y no aparecen en ningún otro, por lo que sí, deben ser específicamente, implementado o generados en el desarrollo de este servicio.  
+
+### Control Record
+
+The Control Record is the most important data structure within the domain and describes the domain’s responsibility based on the data it creates and provides. For example, in a Product Catalog, the Control Record contains each product instance along with its associated collection of terms and conditions.
+
+The Control Record for this service is as follows:
+
+
+{{#with model.roots}}
+{{#with controlRecord}}
+**Control Record**: {{findLabel ../../entities entity}}  
+- **Asset Type**: {{findLabel ../../entities assetType}}  
+- **Behavior Qualifier Type**: {{behaviorQualifierType}}   
+
+- **Behavior Qualifiers**:
+
+|Name | Modeled by Entity | Documentation | Dependencies |
+|---- | ----- | ---- |  ----- |
+{{#each behaviorQualifiers}}
+| {{label}} | {{findLabel ../../entities entity}} | {{prepareText documentation}} |{{#each dependencies}} - {{this}}<br/> {{/each}} |
+{{/each}}
+
+{{/with}}
+{{#with referenceData}}
+
+### Reference Data
+
+This entity models the information that is obtained from other services and is required to implement the business logic. Since this information is not owned by this service, it must not be exposed externally.
+
+In many cases, this information is retrieved in real time by invoking the corresponding API provided by the domain that owns the data.
+
+In other cases, in order to ensure adequate performance and availability, this information is persisted locally using the `referenceData` repository.
+
+For each entity defined as reference data, the following information is provided, which is required by the developer when implementing the business logic that consumes this information:
+
+- **Entity name**  
+  Corresponds to the name of the Java class that will be generated and that contains the attributes defining this information structure.
+
+- **One or more dependencies**  
+  Dependencies indicate the external service that must be accessed to retrieve this information. The details of each dependency can be found in the *Dependencies* section included later in this document. Depending on the type of dependency, the developer must implement the corresponding integration service.
+
+The reference data defined for this service are:
+
+{{#each entities}}
+1. **{{label}}**
+    - **Documentation**: {{#if documentation}}{{documentation}}{{else}} no se ha encontrado descripcion relativa a este dato de referencia en el modelo de dominio{{/if}}
+    - **Modelled by Entity**: {{findLabel 'entity' entity}}
+    - **Dependencies**:
+{{#each dependencies}}
+        - {{this}}
+{{/each}}
+{{/each}}
+{{/with}}
+
+
+### Configuration
+
+This entity allows the management of service configuration data and parameters. This data is required to implement the business logic, but it is not part of the Control Record.
+
+In traditional applications, this typically corresponds to parameter or configuration tables. 
+
+The configurations defined for this service are:
+
+{{#with configuration}}
+{{#each entities}}
+- **{{label}}**
+    - **Documentation**: {{#if documentation}}{{documentation}}{{else}} no se ha encontrado descripcion relativa a esta configuracion en el modelo de dominio{{/if}}
+    - **Modelled by Entity**: {{findLabel ../../entities entity}}
+{{/each}}
+{{/with}}
+{{/with}}
+
+
+### Data Entities
+
+This section defines all the classes that model the information structures of the service. These information structures are used both to access and persist data, and as input and output interfaces for the domain’s commands, services, and adapters.
+
+For simplicity in the documentation, only the entities that are specific to this service are described first, followed by the entities that are common to the functional pattern and are predefined and prebuilt.
+
+#### Entities Extending the Functional Pattern
+
+These entities are specific to this service and must be generated or implemented by the developer.
+
+
+{{#each model.entities}}
+{{#if extensionToPattern}}
+**Entity: {{label}}**
+
+| name| extends | type | documentation | description |
+|-----| ----|---| -- |  -- | 
+|{{name}}| {{#if extends}}{{findLabel ../../entities extends}}{{/if}}| {{type}} | {{prepareText documentation}} | {{#if description}}{{prepareText description}}{{else}}{{prepareText documentation}}{{/if}} |
+{{#if properties}} 
+
+|  Property label | Name | Type | Details | Documentation |
+|----|-----|----|-----|----|
+{{#each properties}} 
+| {{label}} | {{name}} | {{type}} |{{#if object}}[{{object}}]{{/if}}{{#if enumValues}}[{{enumValues}}]{{/if}}| {{prepareText documentation}} | 
+{{/each}}
+{{else}}
+
+There are not properties defined for this entity  
+{{/if}}
+{{/if}}
+
+{{/each}}
+
+#### Entities That Are Part of the Functional Pattern
+
+There are entities that are common to all services following the same functional pattern. These classes are prebuilt and must not be developed or modified by the developer.
+
+However, in some cases, it will be explicitly indicated that the developer must apply specific changes to them.
+ 
+
+{{#each model.entities}}
+{{#if extensionToPattern}}{{else}}
+**Entity: {{label}}**
+
+| name| extends | type | documentation | description |
+|-----| ----|---| -- |  -- | 
+|{{name}}| {{#if extends}}{{findLabel ../../entities extends}}{{/if}}| {{type}} | {{prepareText documentation}} | {{#if description}}{{prepareText description}}{{else}}{{prepareText documentation}}{{/if}} |
+{{#if properties}} 
+
+|  Property label | Name | Type | Details | Documentation |  
+|----|-----|----|-----|----|  
+{{#each properties}} 
+| {{label}} | {{name}} | {{type}} |{{#if object}}[{{object}}]{{/if}}{{#if enumValues}}[{{enumValues}}]{{/if}}| {{prepareText documentation}}  |
+{{/each}}
+{{else}}
+
+There are not properties defined for this entity   
+{{/if}}
+
+{{/if}}
+{{/each}}
+
+### Domain Services
+
+This section contains the domain services. Domain services, together with commands, encapsulate the business logic of the service.
+
+For simplicity in the documentation, only the elements that are specific to this service are described first, followed by the elements that are common to the functional pattern and are predefined and prebuilt.
+
+For each service, the input and output data classes are described. In some cases, dependencies on other commands and services are also detailed; this is done primarily to support the representation of UML diagrams.
+
+#### Domain Services Extending the Functional Pattern
+
+These elements are specific to this service and must be generated or implemented by the developer.
+
+{{#each model.domainServices}}
+{{#if extensionToPattern}}
+**Service: {{label}}**
+
+|Key | value |  
+|-----| ----|  
+|name | {{name}} |   
+|based on model | {{model}} |  
+|Input | {{findLabel ../../entities input}} |  
+|Output | {{findLabel ../../entities output}} |  
+|Documentation |  {{prepareText documentation}} |  
+|Published Events | {{#each event}} - {{this}}\n{{/each}} |  
+|Dependencies | {{#each dependencies}} - {{this}} {{/each}} |
+
+ 
+{{/if}}
+{{/each}}
+
+#### Domain Services Common to the Functional Pattern
+
+These elements are common to all services that follow the same functional pattern. These classes are prebuilt and must not be developed or modified by the developer. However, in some cases, it will be explicitly indicated that the developer must apply specific changes to them.
+
+{{#each model.domainServices}}
+{{#if extensionToPattern}}{{else}}
+**Service: {{label}}**
+
+|Key | value |  
+|-----| ----|  
+|name |{{name}}|   
+|based on model|{{model}}|  
+|Input | {{findLabel ../../entities input}} |  
+|Output | {{findLabel ../../entities output}} |  
+|Documentation |  {{prepareText documentation}} |  
+|Published Events | {{#each event}} - {{this}}\n{{/each}} |  
+|Dependencies |{{#each dependencies}} - {{this}}<br/> {{/each}}|  
+{{/if}}
+{{/each}}
+
+## Integration
+
+### Integration Adaptors
+
+This section describes the integration adaptors required by the service. An integration adaptor is created for each defined dependency and is responsible for encapsulating all technical aspects of the interaction with the external service.
+
+Integration adaptors act as the boundary between the domain and external systems, ensuring that the domain logic remains isolated from communication protocols, data formats, and technology-specific concerns.
+
+For each dependency, a corresponding integration adaptor is defined with the following responsibilities:
+
+- Implement the communication with the external service according to the specified dependency type (e.g. REST, events, reference data access).
+- Handle protocol-specific concerns such as authentication, authorization, headers, timeouts, retries, and error handling.
+- Perform data transformation and mapping between the external schema and the internal domain data structures.
+- Enforce resilience and availability patterns (e.g. circuit breakers, fallbacks, caching) when required.
+- Ensure compliance with security, logging, monitoring, and audit requirements.
+
+Each integration adaptor is explicitly linked to a single dependency to maintain a clear one-to-one relationship between external integrations and their technical implementations. This approach improves maintainability, testability, and traceability across the service architecture.
+
+{{#each model.integrationAdapters}}
+**Adaptor: {{label}}**
+
+|Key | value |  
+|-----| ----|  
+|name |{{name}}|
+|Type|{{extends}}|  
+
+|Input | {{findLabel ../../entities input}} |  
+|Output | {{findLabel ../../entities output}} |  
+|Published Events | {{#each event}} - {{this}}\n{{/each}} |  
+|Dependencies |{{#each dependencies}} - {{this}}  {{/each}}|  
+
+Documentation:  
+
+{{#each (encodeMyString documentation)}}
+> `{{{this}}}`  
+{{/each}}
+
+{{/each}}
+
+### Dependencies
+
+This section describes the external dependencies required by the service. Dependencies represent integrations with other domain services, systems, or shared components that provide data or functionality needed to implement the service’s business logic.
+
+Each dependency specifies the external service to be invoked, the purpose of the interaction, and the type of integration required. Dependencies may be consumed synchronously through APIs or asynchronously through events, depending on the interaction pattern defined for the service.
+
+For each dependency, the following information is provided:
+**Attribute descriptions:**
+
+- **Name**: Logical name of the dependency, used to identify the external service or capability within the domain.
+- **Type**: Indicates the dependency type and interaction pattern (e.g. synchronous REST API, asynchronous event, reference data lookup).
+- **Adaptor**: Technical adaptor responsible for implementing the integration with the external service, including protocol handling, transformation, and error management.
+- **URI**: Endpoint or resource identifier used to access the external service.
+- **Schema**: Data schema or contract that defines the structure of the request and response messages exchanged with the dependency.
+- **Service**: External service or domain capability being consumed.
+- **Provider**: Owning domain, system, or organization responsible for providing and maintaining the dependency.
+
+This information is used by developers to implement the required integration services and to support the definition of architecture and UML diagrams.
+The detailed definition of each dependency is used both to guide the implementation of the required integration services and to support the generation of UML and architecture diagrams.
+
+
+{{#each model.externalDependencies}}
+**Dependency: {{label}}**  
+
+| Key | value |  
+| -----| ----|  
+| Name | {{name}} |   
+| Type | {{type}} |  
+| Adaptor | {{adaptor}} |  
+| Uri | {{uri}} | 
+| Schema | {{schema}} |  
+| Service | {{service}} |  
+| Provder | {{provider}} |  
+
+
+{{/each}}
+

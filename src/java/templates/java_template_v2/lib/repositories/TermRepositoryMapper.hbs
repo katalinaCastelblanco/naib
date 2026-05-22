@@ -1,0 +1,46 @@
+package {{config.package}}.{{config.repositoryMapper.path}};
+
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
+import {{config.package}}.{{config.queryEntity.path}}.{{queryEntityName "Term"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "Term"}};
+
+{{#each model.root.subTypes}}
+import {{../config.package}}.{{../config.queryEntity.path}}.{{queryEntityName this}};
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+
+
+@Mapper(componentModel = "spring")
+public interface TermRepositoryMapper {
+    TermRepositoryMapper INSTANCE = Mappers.getMapper(TermRepositoryMapper.class);
+
+    default {{queryEntityName "Term"}} toEntity({{entityName "Term"}} domain) {
+        return switch (domain) {
+            {{#each model.root.subTypes}}
+            case {{javaName this}} {{camelCase this}} -> to{{queryEntityName this}}({{camelCase this}});
+            {{/each}}
+        
+            default -> throw new IllegalArgumentException("Unknown Term type: " + domain.getClass().getName());
+        };
+    }
+
+    {{#each model.root.subTypes}}
+    {{queryEntityName this}} to{{queryEntityName this}}({{entityName this}} domain);
+    {{/each}}
+
+
+    default {{entityName "Term"}} toDomain({{queryEntityName "Term"}} entity) {
+        return switch (entity) {
+            {{#each model.root.subTypes}}
+            case {{queryEntityName this}} {{camelCase this}} -> to{{entityName this}}({{camelCase this}});
+            {{/each}}
+            
+            default -> throw new IllegalArgumentException("Unknown {{entityName "Term"}} type: " + entity.getClass().getName());
+        };
+    }
+    
+    {{#each model.root.subTypes}}
+    {{entityName this}} to{{entityName this}}({{queryEntityName this}} entity);
+    {{/each}}
+}

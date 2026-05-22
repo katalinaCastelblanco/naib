@@ -1,0 +1,57 @@
+@startuml
+allowmixing
+hide empty members
+title {{name}}
+!pragma teoz true
+skinparam groupInheritance 2
+header Service Domain Sequence Diagram
+@startuml
+
+
+
+{{#each component}}
+
+{{#each services}}
+    {{#each exposedThrough}}
+        boundary "{{name}}" as {{ prepareName name}} <<api>>
+    {{/each}}
+{{/each}}
+{{/each}}
+
+{{#each component}}        
+
+    box #LightBlue
+        {{#each services}}
+            participant "{{name}}" as {{ prepareName name}} <<service>>
+        {{/each}}
+        {{#each adapters}}
+            participant "{{label}}" as {{ prepareName name}} <<adaptor>> 
+        {{/each}}
+
+    end box
+
+    {{#each externalDependencies}}
+            {{#if (interfaceType 'Data' this)}}
+                database "{{label}}" as {{prepareName name}} <<api>>
+            {{/if}}
+            {{#if (interfaceType 'API' this)}}
+                boundary "{{label}}" as {{prepareName name}} <<api>>
+            {{/if}}
+    {{/each}}    
+    {{/each}}    
+    
+{{#each component}}   
+{{#each services}}
+    {{#each exposedThrough}}
+        {{ prepareName name}} -> {{prepareName ../name}}
+    {{/each}}
+    {{#each dependencies}}
+        {{prepareName ../name}} -> {{prepareName name}}
+    {{/each}}
+    
+{{/each}}
+{{/each}}    
+    
+
+
+ @enduml

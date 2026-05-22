@@ -1,0 +1,30 @@
+package {{config.package}}.{{config.controllerPath}};
+
+import com.bankinter.base.amc.amcor.pt.internal.cics.transaction.TrxProxyService;
+
+import {{config.package}}.{{config.requestDtoPath}}.{{getRequestDTO model.name}};
+import {{config.package}}.{{config.responseDtoPath}}.{{getResponseDTO model.name}};
+
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@Validated
+public class {{javaName model.name}}Controller {
+
+    private final TrxProxyService trxProxyService;
+
+    public {{javaName model.name}}Controller(@Qualifier("{{getService model.name}}") TrxProxyService trxProxyService) {
+        this.trxProxyService = trxProxyService;
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<{{getResponseDTO model.name}}> execute{{getService model.name}}(@RequestBody final {{getRequestDTO model.name}}ReqDTO body){
+        trxProxyService.exec(body, null);
+        return ResponseEntity.ok().body(trxProxyService.exec(body, null));
+    }
+}

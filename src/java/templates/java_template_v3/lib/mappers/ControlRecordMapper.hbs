@@ -1,0 +1,34 @@
+package {{config.package}}.{{config.mapper.path}};
+
+import {{config.package}}.{{config.schema.path}}.ControlRecord;
+import {{config.package}}.{{config.schema.path}}.{{javaName model.behaviorQualifierType}};
+import {{config.package}}.{{config.entity.path}}.ControlRecordEnt;
+import {{config.package}}.{{config.entity.path}}.{{javaName model.behaviorQualifierType}}Ent;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.factory.Mappers;
+
+import java.util.List;
+
+@Mapper(componentModel = "spring", uses = { {{javaName model.behaviorQualifierType}}Mapper.class})
+public interface ControlRecordMapper {
+    ControlRecordMapper INSTANCE = Mappers.getMapper(ControlRecordMapper.class);
+
+    @Mapping(source = "{{camelCase model.behaviorQualifierType}}s", target = "{{camelCase model.behaviorQualifierType}}s")
+    ControlRecordEnt toEntity(ControlRecord dto);
+
+    @Mapping(source = "{{camelCase model.behaviorQualifierType}}s", target = "{{camelCase model.behaviorQualifierType}}s")
+    ControlRecord toDto(ControlRecordEnt entity);
+
+    default List<{{javaName model.behaviorQualifierType}}Ent> map{{javaName model.behaviorQualifierType}}s(List<{{javaName model.behaviorQualifierType}}> {{camelCase model.behaviorQualifierType}}DTOs) {
+        return {{camelCase model.behaviorQualifierType}}DTOs.stream()
+                .map({{javaName model.behaviorQualifierType}}Mapper.INSTANCE::toEntity)
+                .toList();
+    }
+
+    default List<{{javaName model.behaviorQualifierType}}> map{{javaName model.behaviorQualifierType}}DTOs(List<{{javaName model.behaviorQualifierType}}Ent> {{camelCase model.behaviorQualifierType}}Ents) {
+        return {{camelCase model.behaviorQualifierType}}Ents.stream()
+                .map({{javaName model.behaviorQualifierType}}Mapper.INSTANCE::toDto)
+                .toList();
+    }
+}

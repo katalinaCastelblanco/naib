@@ -1,0 +1,9 @@
+package {{config.package}}.{{config.schema.path}};
+
+public enum {{javaName model.name}}ENUM {
+
+{{#each (getEnumValues model.enumValues)}}
+    {{this}}{{#if @last}}{{else}},{{/if}} 
+{{/each}}
+
+}

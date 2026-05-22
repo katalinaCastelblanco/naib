@@ -1,0 +1,9 @@
+package {{config.package}}.{{config.repositoryAdaptorInterface.path}};
+
+import {{config.package}}.{{config.entity.path}}.{{model.entity}};
+import {{config.package}}.{{config.queryEntity.path}}.{{model.queryEntity}};
+import {{config.base_package_path}}.mongodb.service.BaseMongoDBService;
+
+
+public interface {{model.interface}} extends BaseMongoDBService<String, {{model.queryEntity}}> {
+}

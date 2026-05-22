@@ -1,0 +1,18 @@
+package {{config.package}}.{{config.repositoryAdaptor.path}};
+
+import {{config.base_package_path}}.mongodb.service.impl.BaseMongoDBServiceImpl;
+import {{config.package}}.{{config.entity.path}}.{{model.entity}};
+import {{config.package}}.{{config.queryEntity.path}}.{{model.queryEntity}};
+import {{config.package}}.{{config.repositoryMapper.path}}.{{model.mapper}};
+import {{config.package}}.{{config.repository.path}}.{{model.repository}};
+import {{config.package}}.{{config.repositoryAdaptorInterface.path}}.{{model.interface}};
+
+
+public class {{model.adaptor}}
+        extends BaseMongoDBServiceImpl<String, {{model.queryEntity}}, {{model.repository}}> 
+            implements {{model.interface}} {
+
+    public {{model.adaptor}}(final {{model.repository}} repository) {
+        super(repository);
+    }
+}

@@ -1,0 +1,14 @@
+package {{config.package}}.{{config.repository.path}};
+
+import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.mongodb.repository.Query;
+import org.springframework.data.querydsl.QuerydslPredicateExecutor;
+import org.springframework.stereotype.Repository;
+import {{config.package}}.{{config.queryEntity.path}}.{{model.queryEntity}};
+import java.util.Optional;
+
+
+@Repository
+public interface {{model.repository}}
+        extends MongoRepository<{{model.queryEntity}}, String>, QuerydslPredicateExecutor<{{model.queryEntity}}> {
+}

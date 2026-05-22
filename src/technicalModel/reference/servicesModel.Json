@@ -1,0 +1,4109 @@
+{
+   "initiateProcedure": {
+      "name": "initiateProcedure",
+      "label": "Initiate Procedure",
+      "documentation": "Initiates and executes a procedure instance",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "createProcedureStructure",
+         "procedureCommand",
+         "getContextDataProcess",
+         "executeWorkFlow"
+      ],
+      "input": "initiateProcedureRequest",
+      "output": "controlRecord"
+   },
+   "initiateState": {
+      "name": "initiateState",
+      "label": "Initiate State",
+      "documentation": "Initiates and executes a state instance",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand",
+         "getContextData"
+      ],
+      "input": "initiateStateRequest",
+      "output": "controlRecord"
+   },
+   "registerAgreement": {
+      "name": "registerAgreement",
+      "label": "Register a new Agreement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand",
+         "getContextData"
+      ],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "captureAgreement": {
+      "name": "captureAgreement",
+      "label": "Capture a new Agreement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "captureIndicator": {
+      "name": "captureIndicator",
+      "label": "Capture a new Indicator",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "indicator",
+      "output": "indicator"
+   },
+   "captureLog": {
+      "name": "captureLog",
+      "label": "Capture a new Log",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "evaluateAgreement": {
+      "name": "evaluateAgreement",
+      "label": "Create Agreement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "retrieveAgreement": {
+      "name": "retrieveAgreement",
+      "label": "Retrieve Agreement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "output": "controlRecord"
+   },
+   "retrieveCriteria": {
+      "name": "retrieveCriteria",
+      "label": "Retrieve Criteria",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "output": "criteria"
+   },
+   "createTransactionService": {
+      "name": "createTransactionService",
+      "label": "create Transaction",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "getContextData",
+         "createControlRecordStructure",
+         "executeTask"
+      ],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "evaluateAssessment": {
+      "name": "evaluateAssessment",
+      "label": "Evaluate Assessment",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "createAssessmentStructure",
+         "getContextData",
+         "assessmentCommand",
+         "executeAssessmentFlow"
+      ],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "evaluateState": {
+      "name": "evaluateState",
+      "label": "Evaluate State Service",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "getContextData",
+         "createControlRecordStructure",
+         "controlRecordCommand"
+      ],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "retrieveState": {
+      "name": "retrieveState",
+      "label": "Retrieve State Service",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "output": "controlRecord"
+   },
+   "retrieveAllIndicators": {
+      "name": "retrieveAllIndicators",
+      "label": "Retrieve All Indicators",
+      "documentation": "Service operation called to retrieve a list of indicators in a State",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "retrieveAllQuery",
+      "outputList": "indicator"
+   },
+   "createControlRecordStructure": {
+      "name": "createControlRecordStructure",
+      "label": "Create Control Record Structure",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "assetType",
+      "output": "controlRecord",
+      "structuringService": true
+   },
+   "createProcedureStructure": {
+      "name": "createProcedureStructure",
+      "label": "Create Procedure Structure",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "getContextDataProcess"
+      ],
+      "input": "assetType",
+      "output": "controlRecord",
+      "structuringService": true
+   },
+   "createAssessmentStructure": {
+      "name": "createAssessmentStructure",
+      "label": "Create Assessment Structure",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "getContextData"
+      ],
+      "input": "assetType",
+      "output": "controlRecord",
+      "structuringService": true
+   },
+   "updateAssessment": {
+      "name": "updateAssessment",
+      "label": "Update Assessment",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "assessmentCommand"
+      ],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "aggregateTestResults": {
+      "name": "aggregateTestResults",
+      "label": "Aggregate Test Results",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "assessment",
+      "output": "assessment"
+   },
+   "evaluateTest": {
+      "name": "evaluateTest",
+      "label": "Evaluate Test",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "evaluateTestInput",
+      "output": "test",
+      "gatewayService": true
+   },
+   "executeWorkFlow": {
+      "name": "executeWorkFlow",
+      "label": "Execute Workflow",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "executeWorkstep",
+         "procedureCommand",
+         "executeRecoveryFlow"
+      ],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "executeAssessmentFlow": {
+      "name": "executeAssessmentFlow",
+      "label": "Calculate Assessment",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "evaluateTest",
+         "assessmentCommand"
+      ],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "executeAssessment": {
+      "name": "executeAssessment",
+      "label": "Calculate Assessment",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "evaluateTest",
+         "assessmentCommand"
+      ],
+      "input": "executeAssessmentRequest",
+      "output": "controlRecord"
+   },
+   "executeRecoveryFlow": {
+      "name": "executeRecoveryFlow",
+      "label": "Execute Recovery Workflow",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "executeWorkstep": {
+      "name": "executeWorkstep",
+      "label": "Execute Workstep",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeWorkstepInput",
+      "output": "workstep",
+      "gatewayService": true
+   },
+   "executeTransactionFlow": {
+      "name": "executeTransactionFlow",
+      "label": "Execute Transaction Workflow",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "executeTask",
+         "controlRecordCommand",
+         "executeTransactionRecoveryFlow"
+      ],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "executeTransactionRecoveryFlow": {
+      "name": "executeTransactionRecoveryFlow",
+      "label": "Execute Recovery Workflow",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "transaction",
+      "output": "transaction"
+   },
+   "executeRecoveryTransactionFlow": {
+      "name": "executeRecoveryTransactionFlow",
+      "label": "execute Recovery Transaction Flow",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "transaction"
+   },
+   "executeTask": {
+      "name": "executeTask",
+      "label": "Execute Task",
+      "documentation": "Service to execute a task",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeTaskRequest",
+      "output": "task"
+   },
+   "getContextData": {
+      "name": "getContextData",
+      "label": "Get Context Data",
+      "documentation": "Prebuilt template class that MUST be modified by developers. This service retrieve the reference data required to execute the business logic, by accessing local configuration and reference data repository, or calling external services (API, Transactions, Datastore) through the corresponding integration adaptors ",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "assetType",
+      "output": "contextData"
+   },
+   "getContextDataProcess": {
+      "name": "getContextDataProcess",
+      "label": "Get Context Data for Processes",
+      "documentation": "Prebuilt template class that MUST be modified by developers. This service retrieve the reference data required to execute the business logic, by accessing local configuration and reference data repository, or calling external services (API, Transactions, Datastore) through the corresponding integration adaptors ",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "assetType",
+      "output": "contextData"
+   },
+   "requestFulfillment": {
+      "name": "requestFulfillment",
+      "label": "Request Fulfillment",
+      "documentation": "Request a new fulfillment",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "fulfillmentRequest",
+      "output": "fulfillment"
+   },
+   "updateFulfillment": {
+      "name": "updateFulfillment",
+      "label": "Update Fulfillment",
+      "documentation": "Update a fulfillment",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "fulfillment",
+      "output": "fulfillment"
+   },
+   "integrationAdaptorModel": {
+      "name": "integrationAdaptorModel",
+      "label": "Integration Adaptor Model",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "integrationAdaptorInput",
+      "output": "integrationAdaptorOutput"
+   },
+   "APIAdaptorModel": {
+      "name": "APIAdaptorModel",
+      "label": "API Adaptor Model",
+      "documentation": "Adaptor to call an external API. This class MUST be coded by the developers following the instructions provided. the adaptor will receove an input class, call the API, and provide a response on the output class of the service",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "integrationAdaptorInput",
+      "output": "integrationAdaptorOutput"
+   },
+   "dataAdaptorModel": {
+      "name": "dataAdaptorModel",
+      "label": "Data Adaptor Model",
+      "documentation": "Adaptor to access a datastore. This class MUST be coded by the developers following the instructions provided. the adaptor will read or update data in the datastore following the instructions provided",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "integrationAdaptorInput",
+      "output": "integrationAdaptorOutput"
+   },
+   "eventAdaptorModel": {
+      "name": "eventAdaptorModel",
+      "documentation": "Adaptor to subscribe to an event. This class MUST be coded by the developers following the instructions provided. The agent will be triggered when the event is received and will implement the neccesary logic on response to the event ",
+      "label": "Event Adaptor Model",
+      "output": "integrationAdaptorOutput",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": []
+   },
+   "eventEmiterAdaptorModel": {
+      "name": "eventEmiterAdaptorModel",
+      "documentation": "Adaptor to publish to an event. This class is precoded and should not mbe modified",
+      "label": "Event Emiter Model",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": []
+   },
+   "adHocAdaptorModel": {
+      "name": "adHocAdaptorModel",
+      "documentation": "Adaptor to implement non standard integrations",
+      "label": "Adhoc Adaptor Model",
+      "input": "integrationAdaptorInput",
+      "output": "integrationAdaptorOutput",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": []
+   },
+   "registerDirectoryEntry": {
+      "name": "registerDirectoryEntry",
+      "label": "Register Directory Entry",
+      "documentation": "This service registers a new directory entry into the Directory. Receives as input the asset type to register and return the directory entry created",
+      "input": "directoryEntryInput",
+      "output": "controlRecord",
+      "events": [],
+      "aiGen": "prebuilt",
+      "dependencies": [
+         "controlRecordCommand",
+         "getContextData"
+      ]
+   },
+   "retrieveDirectoryEntry": {
+      "name": "retrieveDirectoryEntry",
+      "label": "Retrieve Directory Entry",
+      "documentation": "This service retrieves a directory entry.",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "output": "controlRecord"
+   },
+   "retrieveAllDirectoryEntries": {
+      "name": "retrieveAllDirectoryEntries",
+      "label": "Retrieve All Directory Entries",
+      "documentation": "Allows to retrieve a list of directory entries filtered by the query",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "retrieveAllQuery",
+      "outputList": "directoryEntryItem"
+   },
+   "retrieveAllLogs": {
+      "name": "retrieveAllLogs",
+      "label": "Retrieve All Logs",
+      "documentation": "Allows to retrieve a list of logs filtered by the query",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "outputList": "logItem"
+   },
+   "retrieveAllLogEvents": {
+      "name": "retrieveAllLogEvents",
+      "label": "Retrieve All Log Events",
+      "documentation": "Allows to retrieve a list of event in a log filtered by the query",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "outputList": "logEvent"
+   },
+   "retrieveAllAssessments": {
+      "name": "retrieveAllAssessments",
+      "label": "Retrieve All Assesessments",
+      "documentation": "Allows to retrieve a list of assesments by the query",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "outputList": "assessmentItem"
+   },
+   "retrieveConfiguration": {
+      "name": "retrieveConfiguration",
+      "label": "retrieve Configuration",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "configurationCommand"
+      ],
+      "output": "configuration"
+   },
+   "retrieveAssessment": {
+      "name": "retrieveAssessment",
+      "label": "Retrieve Assessment",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "assessmentCommand"
+      ],
+      "output": "controlRecord"
+   },
+   "retrieveTest": {
+      "name": "retrieveTest",
+      "label": "Retrieve Test",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "assessmentCommand"
+      ],
+      "output": "test"
+   },
+   "retrieveAllocation": {
+      "name": "retrieveAllocation",
+      "label": "Retrieve Allocation",
+      "documentation": "Prebuilt template class that will usually not be modified by developers.\nThis services is call from the @retrieve action in the coreAPI, apply the query requested and return the requested entries.\nPlease see specific details in the java class generated",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "retrieveAllQuery",
+      "output": "controlRecord"
+   },
+   "configureService": {
+      "name": "configureService",
+      "label": "Configure Service",
+      "documentation": "Prebuilt template class that will usually MUST modified by developers. Depending on the request, it will retrieve or update the service configuration. Please see specific details in the java class generated",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "configurationCommand"
+      ],
+      "input": "configuration",
+      "output": "configuration"
+   },
+   "backendAdaptorModel": {
+      "name": "backendAdaptorModel",
+      "documentation": "Adaptor to access traditional mainframe transactional systems. This class MUST be coded by the developers following the instructions provided",
+      "label": "Model for Backend Adaptors",
+      "input": "integrationAdaptorInput",
+      "output": "integrationAdaptorOutput",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": []
+   },
+   "retrieveProcedure": {
+      "name": "retrieveProcedure",
+      "label": "Retrieve Procedure",
+      "documentation": "Allows to retrieve the information of a procedure instance by its ID",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "procedureCommand"
+      ],
+      "output": "controlRecord"
+   },
+   "retrieveAllProcedures": {
+      "name": "retrieveAllProcedures",
+      "label": "Retrieve Procedure List",
+      "documentation": "Allows to retrieve a list of the information of a procedure",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "procedureCommand"
+      ],
+      "input": "retrieveAllQuery",
+      "outputList": "procedureItem"
+   },
+   "retrieveAllAgreements": {
+      "name": "retrieveAllAgreements",
+      "label": "Retrieve Agreement List",
+      "documentation": "Allows to retrieve a list of agreements",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "retrieveAllQuery",
+      "outputList": "agreementItem"
+   },
+   "retrieveAllTerms": {
+      "name": "retrieveAllTerms",
+      "label": "Retrieve All Terms",
+      "documentation": "Allows to retrieve a filtered list of terms",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "retrieveAllQuery",
+      "outputList": "term"
+   },
+   "retrieveAllFunctions": {
+      "name": "retrieveAllFunctions",
+      "label": "Retrieve All Functions",
+      "documentation": "Allows to retrieve a filtered list of functions",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "retrieveAllQuery",
+      "outputList": "function"
+   },
+   "retrieveAllStates": {
+      "name": "retrieveAllStates",
+      "label": "Retrieve State List",
+      "documentation": "Allows to retrieve a list of states",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "retrieveAllQuery",
+      "outputList": "stateItem"
+   },
+   "retrieveTransaction": {
+      "name": "retrieveTransaction",
+      "label": "Retrieve Transaction",
+      "documentation": "Prebuilt template class that will usually not be modified by developers.\nThis services is call from the @retrieve action in the coreAPI, apply the query requested and return the requested transaction.\nPlease see specific details in the java class generated",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "retrieveQuery",
+      "output": "controlRecord"
+   },
+   "retrieveLog": {
+      "name": "retrieveLog",
+      "label": "Retrieve Log",
+      "documentation": "Prebuilt template class that will usually not be modified by developers.\nThis services is call from the @retrieve action in the coreAPI, apply the query requested and return the requested log.\nPlease see specific details in the java class generated",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand",
+         "getContextData"
+      ],
+      "input": "retrieveQuery",
+      "output": "controlRecord"
+   },
+   "executeProcedure": {
+      "name": "executeProcedure",
+      "label": "Execute Procedure Service",
+      "documentation": "Service operation called to instruct the service to execute or re-execute a procedure instance",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "executeWorkFlow",
+         "procedureCommand"
+      ],
+      "input": "executeProcedureRequest",
+      "output": "controlRecord"
+   },
+   "executeFunction": {
+      "name": "executeFunction",
+      "label": "Execute Function",
+      "documentation": "Service operation called to instruct the service to execute or re-execute a function",
+      "events": [],
+      "aiGen": "refine",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "function",
+      "output": "function"
+   },
+   "updateIndicator": {
+      "name": "updateIndicator",
+      "label": "Update Indicator",
+      "documentation": "Service operation called to instruct the service to update an Indicator",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "indicator",
+      "output": "indicator"
+   },
+   "updateLogEvent": {
+      "name": "updateLogEvent",
+      "label": "Update Log Event",
+      "documentation": "Service operation called to instruct the service to update a log event",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "logEvent",
+      "output": "logEvent"
+   },
+   "captureLogEvent": {
+      "name": "captureLogEvent",
+      "label": "Capture Log Event",
+      "documentation": "Service operation called to instruct the service to update a log event",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "logEvent",
+      "output": "logEvent"
+   },
+   "retrieveLogEvent": {
+      "name": "retrieveLogEvent",
+      "label": "Retrieve Log Event",
+      "documentation": "Service operation called to retrieve data from a log event",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "output": "logEvent"
+   },
+   "updateDirectoryEntry": {
+      "name": "updateDirectoryEntry",
+      "label": "Update Directory Entry",
+      "documentation": "Service operation called to update a directory entry",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "directoryEntryInput",
+      "output": "controlRecord"
+   },
+   "initiateOperatingSession": {
+      "name": "initiateOperatingSession",
+      "label": "Initiate Operation Session",
+      "documentation": "Service operation called to initiate a new operating session",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand",
+         "getContextData",
+         "controlRecordCommand"
+      ],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "provideAllocation": {
+      "name": "provideAllocation",
+      "label": "Provide Allocation",
+      "documentation": "Service operation called to create a new instance of Allocations",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand",
+         "getContextData",
+         "createControlRecordStructure",
+         "createAllocation"
+      ],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "retrieveOperatingSession": {
+      "name": "retrieveOperatingSession",
+      "label": "Retrieve Operation Session",
+      "documentation": "Service operation called to retrive data from a operating session or any of the functions",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "output": "controlRecord"
+   },
+   "retrieveAllOperatingSessions": {
+      "name": "retrieveAllOperatingSessions",
+      "label": "Retrieve All Operating Sessions",
+      "documentation": "Service operation called to retrieve a list of Operating Sessions",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "retrieveAllQuery",
+      "outputList": "operatingSessionItem"
+   },
+   "initiateFacility": {
+      "name": "initiateFacility",
+      "label": "Initiate Facility",
+      "documentation": "Service operation called to initiate a new facility",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand",
+         "getContextData"
+      ],
+      "input": "initiateFacilityRequest",
+      "output": "controlRecord"
+   },
+   "executeFacility": {
+      "name": "executeFacility",
+      "label": "Execute Facility",
+      "documentation": "Service operation called to execute a facility",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand",
+         "getContextData"
+      ],
+      "input": "executeFacilityRequest",
+      "output": "controlRecord"
+   },
+   "captureFacility": {
+      "name": "captureFacility",
+      "label": "Capture Facility",
+      "documentation": "Service operation called to capture a facility",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand",
+         "getContextData"
+      ],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "requestFacility": {
+      "name": "requestFacility",
+      "label": "Request Facility",
+      "documentation": "Service operation called to request a new facility",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand",
+         "getContextData"
+      ],
+      "output": "controlRecord"
+   },
+   "executeFulfillment": {
+      "name": "executeFulfillment",
+      "label": "Execute Fulfillment",
+      "documentation": "Service operation called to execute a fulfillment in the facility",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "fulfillmentRequest",
+      "output": "fulfillment"
+   },
+   "updateCriteria": {
+      "name": "updateCriteria",
+      "label": "Update Criteria",
+      "documentation": "Service operation called to update an Allocation criteria",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand",
+         "updateCriteriaCmd"
+      ],
+      "input": "criteria",
+      "output": "criteria"
+   },
+   "captureCriteria": {
+      "name": "captureCriteria",
+      "label": "Capture Criteria",
+      "documentation": "Capture a criteria in an allocation",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "criteria",
+      "output": "criteria"
+   },
+   "grantAllocation": {
+      "name": "grantAllocation",
+      "label": "Grant Allocation",
+      "documentation": "Service to manage the approval of the Allocation",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "allocation",
+      "output": "allocation"
+   },
+   "captureAllocation": {
+      "name": "captureAllocation",
+      "label": "Capture Allocation",
+      "documentation": "Service to Capture and initiate a new Allocation",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "allocation",
+      "output": "controlRecord"
+   },
+   "retrieveFacility": {
+      "name": "retrieveFacility",
+      "label": "Retrieve Facility",
+      "documentation": "Service operation called to retrieve data from a Facility",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "output": "controlRecord"
+   },
+   "retrieveAllFacilities": {
+      "name": "retrieveAllFacilities",
+      "label": "Retrieve All Facility",
+      "documentation": "Service operation called to retrieve a list of Facilities",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "retrieveAllQuery",
+      "outputList": "facilityItem"
+   },
+   "retrieveAllFulfillments": {
+      "name": "retrieveAllFulfillments",
+      "label": "Retrieve All Fulfillments",
+      "documentation": "Service operation called to retrieve a list of fulfillments in a Facility",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "retrieveAllQuery",
+      "outputList": "fulfillment"
+   },
+   "retrieveAllProperties": {
+      "name": "retrieveAllProperties",
+      "label": "Retrieve All Properties",
+      "documentation": "Service operation called to retrieve a list of properties in a Directory Entry",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "retrieveAllQuery",
+      "outputList": "property"
+   },
+   "retrieveAllConfigurations": {
+      "name": "retrieveAllConfigurations",
+      "label": "Retrieve All Configurations",
+      "documentation": "Service operation called to retrieve a list of Configuration Items",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "configurationCommand"
+      ],
+      "input": "retrieveAllQuery",
+      "outputList": "configuration"
+   },
+   "retrieveFulfillment": {
+      "name": "retrieveFulfillment",
+      "label": "Retrieve Fulfillment",
+      "documentation": "Service operation called to retrieve data from a Fulfillment of a Facility",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "output": "fulfillment"
+   },
+   "controlProperty": {
+      "name": "controlProperty",
+      "label": "Control Property",
+      "documentation": "Service operation to control the properties of the directory entry",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "controlPropertyRequest",
+      "output": "property"
+   },
+   "registerProperty": {
+      "name": "registerProperty",
+      "label": "Register Property",
+      "documentation": "Service operation to register a new property to the directory entry",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "registerPropertyRequest",
+      "output": "property"
+   },
+   "controlTerm": {
+      "name": "controlTerm",
+      "label": "Control Term",
+      "documentation": "Service operation to control the terms of the directory entry",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "controlTermRequest",
+      "output": "term"
+   },
+   "controlTest": {
+      "name": "controlTest",
+      "label": "Control Test",
+      "documentation": "Service operation to control the test of the Assessment",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "assessmentCommand"
+      ],
+      "input": "controlTestRequest",
+      "output": "test"
+   },
+   "requestTest": {
+      "name": "requestTest",
+      "label": "Request Test",
+      "documentation": "Service operation to request a test for the Assessment",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "assessmentCommand"
+      ],
+      "input": "testRequest",
+      "output": "test"
+   },
+   "grantTest": {
+      "name": "grantTest",
+      "label": "Grant Test",
+      "documentation": "Send approval instructions to either grant or reject a test within an assessment.",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "assessmentCommand"
+      ],
+      "input": "grantTestRequest",
+      "output": "test"
+   },
+   "controlIndicator": {
+      "name": "controlIndicator",
+      "label": "Control Property",
+      "documentation": "Service operation to control the properties of the directory entry",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "controlIndicatorRequest",
+      "output": "indicator"
+   },
+   "updateProperty": {
+      "name": "updateProperty",
+      "label": "Update Property",
+      "documentation": "Service operation to update the properties of the directory entry",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "property",
+      "output": "property"
+   },
+   "retrieveProperty": {
+      "name": "retrieveProperty",
+      "label": "Retrieve Property",
+      "documentation": "Service operation to retrieve a property of the directory entry",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "output": "property"
+   },
+   "updateTerm": {
+      "name": "updateTerm",
+      "label": "Update Terms",
+      "documentation": "Service operation to update the terms of the agreement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "term",
+      "output": "term"
+   },
+   "registerTerm": {
+      "name": "registerTerm",
+      "label": "Register Terms",
+      "documentation": "Service operation to register the terms of the agreement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "term",
+      "output": "term"
+   },
+   "registerFulfillment": {
+      "name": "registerFulfillment",
+      "label": "Register Fulfillment",
+      "documentation": "Service operation to register the fulfillment of the facility",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "fulfillment",
+      "output": "fulfillment"
+   },
+   "registerWorkstep": {
+      "name": "registerWorkstep",
+      "label": "Register Workstep",
+      "documentation": "Service operation to register a workstep of the procedure",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "procedureCommand"
+      ],
+      "input": "workstep",
+      "output": "workstep"
+   },
+   "controlWorkstep": {
+      "name": "controlWorkstep",
+      "label": "Control Workstep",
+      "documentation": "Service operation to control the status of a workstep of the procedure",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "procedureCommand"
+      ],
+      "input": "controlWorkstepRequest",
+      "output": "workstep"
+   },
+   "updateWorkstep": {
+      "name": "updateWorkstep",
+      "label": "Update Workstep",
+      "documentation": "Service operation to update a workstep of the procedure",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "procedureCommand"
+      ],
+      "input": "workstep",
+      "output": "workstep"
+   },
+   "retrieveWorkstep": {
+      "name": "retrieveWorkstep",
+      "label": "Retrieve Workstep",
+      "documentation": "Service to retrieve details of a specific workstep",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "workstep"
+   },
+   "exchangeWorkstep": {
+      "name": "exchangeWorkstep",
+      "label": "Exchange Workstep",
+      "documentation": "Service to exchange information at workstep level",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeWorkstepRequest",
+      "output": "workstep"
+   },
+   "requestWorkstep": {
+      "name": "requestWorkstep",
+      "label": "Request Workstep",
+      "documentation": "Service to request manual intervention on a specific workstep",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "workstepRequest",
+      "output": "workstep"
+   },
+   "notifyWorkstep": {
+      "name": "notifyWorkstep",
+      "label": "Notify Workstep",
+      "documentation": "Service to retrieve notification status for a specific workstep",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "",
+      "output": "workstep"
+   },
+   "retrieveTerm": {
+      "name": "retrieveTerm",
+      "label": "Retrieve Terms",
+      "documentation": "Service operation to retrieve the terms of the agreement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "retrieveQuery",
+      "output": "term"
+   },
+   "updateAgreement": {
+      "name": "updateAgreement",
+      "label": "Update Agreement Service",
+      "documentation": "Service operation to update the Agreement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "grantRoutine": {
+      "name": "grantRoutine",
+      "label": "Grant Routine",
+      "documentation": "Service to grant authorization on a routine",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "grantRoutineRequest",
+      "output": "routine"
+   },
+   "evaluateTerm": {
+      "name": "evaluateTerm",
+      "label": "Evaluate Term",
+      "documentation": "Service operation called to evaluate a term in an agreement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "controlRecordCommand"
+      ],
+      "input": "evaluateTermRequest",
+      "output": "term"
+   },
+   "controlDirectoryEntry": {
+      "name": "controlDirectoryEntry",
+      "label": "Control Directory Entry",
+      "documentation": "Send instructions to control the lifecycle for the instance of the Directory Entry",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlDirectoryEntryRequest",
+      "output": "controlRecord"
+   },
+   "controlSpecification": {
+      "name": "controlSpecification",
+      "label": "Control Specification",
+      "documentation": "Control the lifecycle state of a Specification",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": ["controlRecordCommand"],
+      "input": "controlSpecificationRequest",
+      "output": "controlRecord"
+   },
+   "exchangeSpecification": {
+      "name": "exchangeSpecification",
+      "label": "Exchange Specification",
+      "documentation": "Exchange information about a Specification",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": ["controlRecordCommand"],
+      "input": "exchangeSpecificationRequest",
+      "output": "controlRecord"
+   },
+   "executeSpecification": {
+      "name": "executeSpecification",
+      "label": "Execute Specification",
+      "documentation": "Execute an automated action on a Specification",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": ["controlRecordCommand"],
+      "input": "executeSpecificationRequest",
+      "output": "controlRecord"
+   },
+   "registerSpecification": {
+      "name": "registerSpecification",
+      "label": "Register Specification",
+      "documentation": "Register a new Specification",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": ["controlRecordCommand", "getContextData"],
+      "input": "specificationInput",
+      "output": "controlRecord"
+   },
+   "requestSpecification": {
+      "name": "requestSpecification",
+      "label": "Request Specification",
+      "documentation": "Request manual intervention on a Specification",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": ["controlRecordCommand"],
+      "input": "specificationRequest",
+      "output": "controlRecord"
+   },
+   "retrieveSpecification": {
+      "name": "retrieveSpecification",
+      "label": "Retrieve Specification",
+      "documentation": "Retrieve details of a Specification",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": ["controlRecordCommand"],
+      "output": "controlRecord"
+   },
+   "retrieveAllSpecifications": {
+      "name": "retrieveAllSpecifications",
+      "label": "Retrieve All Specifications",
+      "documentation": "Retrieve a list of all Specifications",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "specificationItem"
+   },
+   "updateSpecification": {
+      "name": "updateSpecification",
+      "label": "Update Specification",
+      "documentation": "Update an existing Specification",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": ["controlRecordCommand"],
+      "input": "specificationInput",
+      "output": "controlRecord"
+   },
+   "controlAspect": {
+      "name": "controlAspect",
+      "label": "Control Aspect",
+      "documentation": "Control the lifecycle state of an Aspect",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlAspectRequest",
+      "output": "aspect"
+   },
+   "exchangeAspect": {
+      "name": "exchangeAspect",
+      "label": "Exchange Aspect",
+      "documentation": "Exchange information about an Aspect",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeAspectRequest",
+      "output": "aspect"
+   },
+   "executeAspect": {
+      "name": "executeAspect",
+      "label": "Execute Aspect",
+      "documentation": "Execute an automated action on an Aspect",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeAspectRequest",
+      "output": "aspect"
+   },
+   "updateAspect": {
+      "name": "updateAspect",
+      "label": "Update Aspect",
+      "documentation": "Update an existing Aspect",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "aspect",
+      "output": "aspect"
+   },
+   "registerAspect": {
+      "name": "registerAspect",
+      "label": "Register Aspect",
+      "documentation": "Register a new Aspect",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "aspect",
+      "output": "aspect"
+   },
+   "requestAspect": {
+      "name": "requestAspect",
+      "label": "Request Aspect",
+      "documentation": "Request manual intervention on an Aspect",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "aspectRequest",
+      "output": "aspect"
+   },
+   "retrieveAllAspects": {
+      "name": "retrieveAllAspects",
+      "label": "Retrieve All Aspects",
+      "documentation": "Retrieve a list of all Aspects",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "aspect"
+   },
+   "retrieveAspect": {
+      "name": "retrieveAspect",
+      "label": "Retrieve Aspect",
+      "documentation": "Retrieve details of an Aspect",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "aspect"
+   },
+   "cancelProcedure": {
+      "name": "cancelProcedure",
+      "label": "Cancel a Procedure",
+      "documentation": "Send instructions to cancel the instance of a process",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRequest",
+      "output": "controlRecord"
+   },
+   "controlAgreement": {
+      "name": "controlAgreement",
+      "label": "Control Action Service",
+      "documentation": "Send instructions to control the lifecycle for the instance of the control record",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlAgreementRequest",
+      "output": "controlRecord"
+   },
+   "controlProcedure": {
+      "name": "controlProcedure",
+      "label": "Control Procedure Service",
+      "documentation": "Send instructions to control the lifecycle for the instance of the control record",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "procedureCommand"
+      ],
+      "input": "controlProcedureRequest",
+      "output": "controlRecord"
+   },
+   "controlAssessment": {
+      "name": "controlAssessment",
+      "label": "Control Assessment Service",
+      "documentation": "Send instructions to control the lifecycle for the instance of the control record",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "assessmentCommand"
+      ],
+      "input": "controlAssessmentRequest",
+      "output": "controlRecord"
+   },
+   "captureEventProcess": {
+      "name": "captureEventProcess",
+      "label": "Capture an event to update the state of a Procedure",
+      "documentation": "Send instructions to control the lifecycle for the instance of the control record",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "procedureCommand"
+      ],
+      "input": "operationEventProcess",
+      "output": "controlRecord"
+   },
+   "controlFulfillment": {
+      "name": "controlFulfillment",
+      "label": "Control Fulfilments",
+      "documentation": "Send instructions to control the lifecycle for a fulfillment",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlFulfillmentRequest",
+      "output": "fulfillment"
+   },
+   "controlState": {
+      "name": "controlState",
+      "label": "Control States",
+      "documentation": "Send instructions to control the lifecycle for a State",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlStateRequest",
+      "output": "controlRecord"
+   },
+   "updateState": {
+      "name": "updateState",
+      "label": "Update State",
+      "documentation": "Service to update properties of an existing state monitoring instance",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "retrieveAdminPlanService": {
+      "name": "retrieveAdminPlanService",
+      "label": "Retrieve Admin Plan Service",
+      "documentation": "retrieve an admin plan instance",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveQuery",
+      "output": "controlRecord"
+   },
+   "grantAdminPlan": {
+      "name": "grantAdminPlan",
+      "label": "Grant Admin Plan",
+      "documentation": "Service to grant authorization on an admin plan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "grantAdminPlanRequest",
+      "output": "controlRecord"
+   },
+   "createAdminPlan": {
+      "name": "createAdminPlan",
+      "label": "Create AdminPlan",
+      "documentation": "Service to create a adminPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "updateAdminPlan": {
+      "name": "updateAdminPlan",
+      "label": "Update AdminPlan",
+      "documentation": "Service to update a adminPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "controlAdminPlan": {
+      "name": "controlAdminPlan",
+      "label": "Control AdminPlan",
+      "documentation": "Service to control a adminPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlAdminPlanRequest",
+      "output": "controlRecord"
+   },
+   "exchangeAdminPlan": {
+      "name": "exchangeAdminPlan",
+      "label": "Exchange AdminPlan",
+      "documentation": "Service to exchange information regarding a adminPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeAdminPlanRequest",
+      "output": "controlRecord"
+   },
+   "captureAdminPlan": {
+      "name": "captureAdminPlan",
+      "label": "Capture AdminPlan",
+      "documentation": "Service to capture activity against a adminPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "adminPlan",
+      "output": "controlRecord"
+   },
+   "requestAdminPlan": {
+      "name": "requestAdminPlan",
+      "label": "Request AdminPlan",
+      "documentation": "Service to request intervention on a adminPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "adminPlanRequest",
+      "output": "controlRecord"
+   },
+   "retrieveAdminPlan": {
+      "name": "retrieveAdminPlan",
+      "label": "Retrieve AdminPlan",
+      "documentation": "Service to retrieve a adminPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "controlRecord"
+   },
+   "updateRoutine": {
+      "name": "updateRoutine",
+      "label": "Update Routine",
+      "documentation": "Service to update a routine",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "routine",
+      "output": "routine"
+   },
+   "createRoutine": {
+      "name": "createRoutine",
+      "label": "Create Routine",
+      "documentation": "Service to create a routine",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "createRoutineRequest",
+      "output": "routine"
+   },
+   "controlRoutine": {
+      "name": "controlRoutine",
+      "label": "Control Routine",
+      "documentation": "Service to control a routine",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRoutineRequest",
+      "output": "routine"
+   },
+   "exchangeRoutine": {
+      "name": "exchangeRoutine",
+      "label": "Exchange Routine",
+      "documentation": "Service to exchange info at routine level",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeRoutineRequest",
+      "output": "routine"
+   },
+   "captureRoutine": {
+      "name": "captureRoutine",
+      "label": "Capture Routine",
+      "documentation": "Service to capture activity against a routine",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "routine",
+      "output": "routine"
+   },
+   "requestRoutine": {
+      "name": "requestRoutine",
+      "label": "Request Routine",
+      "documentation": "Service to request intervention on a routine",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "routineRequest",
+      "output": "routine"
+   },
+   "retrieveRoutine": {
+      "name": "retrieveRoutine",
+      "label": "Retrieve Routine",
+      "documentation": "Service to retrieve a routine",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "routine"
+   },
+   "retrieveAnalysis": {
+      "name": "retrieveAnalysis",
+      "label": "Retrieve Analysis Service",
+      "documentation": "retrieve an analysis ",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveQuery",
+      "output": "controlRecord"
+   },
+   "updateConfiguration": {
+      "name": "updateConfiguration",
+      "label": "Update Configuration",
+      "documentation": "Service to Update the Configuration",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "configurationCommand"
+      ],
+      "input": "configuration",
+      "output": "configuration"
+   },
+   "createConfiguration": {
+      "name": "createConfiguration",
+      "label": "Create Configuration",
+      "documentation": "Service to Create the Configuration",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "configurationCommand"
+      ],
+      "input": "configuration",
+      "output": "configuration"
+   },
+   "deleteConfiguration": {
+      "name": "deleteConfiguration",
+      "label": "Delete Configuration",
+      "documentation": "Service to Delete the Configuration",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [
+         "configurationCommand"
+      ]
+   },
+   "exchangeDirectoryEntry": {
+      "name": "exchangeDirectoryEntry",
+      "label": "Exchange Directory Entry",
+      "documentation": "Service to start the exchange of a directory entry.",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeDirectoryEntryRequest",
+      "output": "controlRecord"
+   },
+   "executeDirectoryEntry": {
+      "name": "executeDirectoryEntry",
+      "label": "Execute Directory Entry",
+      "documentation": "Service to execute a functionality over a directory entry.",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeDirectoryEntryRequest",
+      "output": "controlRecord"
+   },
+   "requestDirectoryEntry": {
+      "name": "requestDirectoryEntry",
+      "label": "Request Directory Entry",
+      "documentation": "Service to request something over a directory entry.",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "directoryEntryRequest",
+      "output": "controlRecord"
+   },
+   "exchangeProperty": {
+      "name": "exchangeProperty",
+      "label": "Exchange Property",
+      "documentation": "Service to start the exchange of a property.",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangePropertyRequest",
+      "output": "property"
+   },
+   "executeProperty": {
+      "name": "executeProperty",
+      "label": "Execute Property",
+      "documentation": "Service to start the execution of workflow over a property.",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executePropertyRequest",
+      "output": "property"
+   },
+   "requestProperty": {
+      "name": "requestProperty",
+      "label": "Request Property",
+      "documentation": "Service to request something over a property.",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "propertyRequest",
+      "output": "property"
+   },
+   "updateProcedure": {
+      "name": "updateProcedure",
+      "label": "Update Procedure",
+      "documentation": "Service to update a procedure.",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "procedureInput",
+      "output": "controlRecord"
+   },
+   "exchangeProcedure": {
+      "name": "exchangeProcedure",
+      "label": "Exchange Procedure",
+      "documentation": "Service to exchange information with external participants during a procedure",
+      "events": [],
+      "aiGen": "prebuilt",
+      "dependencies": [],
+      "input": "exchangeProcedureRequest",
+      "output": "controlRecord"
+   },
+   "requestProcedure": {
+      "name": "requestProcedure",
+      "label": "Request Procedure",
+      "documentation": "Service to request manual intervention on a procedure",
+      "events": [],
+      "aiGen": "prebuilt",
+      "dependencies": [],
+      "input": "procedureRequest",
+      "output": "controlRecord"
+   },
+   "exchangeState": {
+      "name": "exchangeState",
+      "label": "Exchange State",
+      "documentation": "Service to exchange information with external participants during state monitoring",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeStateRequest",
+      "output": "controlRecord"
+   },
+   "captureState": {
+      "name": "captureState",
+      "label": "Capture State",
+      "documentation": "Service to capture transactional activity details against a state instance",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "state",
+      "output": "controlRecord"
+   },
+   "executeState": {
+      "name": "executeState",
+      "label": "Execute State",
+      "documentation": "Service to execute an automated action on a state instance",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeStateRequest",
+      "output": "controlRecord"
+   },
+   "requestState": {
+      "name": "requestState",
+      "label": "Request State",
+      "documentation": "Service to request manual intervention on a state instance",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "stateRequest",
+      "output": "controlRecord"
+   },
+   "notifyState": {
+      "name": "notifyState",
+      "label": "Notify State",
+      "documentation": "Service to retrieve notification status for a state instance",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "",
+      "output": "controlRecord"
+   },
+   "retrieveIndicator": {
+      "name": "retrieveIndicator",
+      "label": "Retrieve Indicator",
+      "documentation": "Service to retrieve details of a specific indicator",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "indicator"
+   },
+   "exchangeIndicator": {
+      "name": "exchangeIndicator",
+      "label": "Exchange Indicator",
+      "documentation": "Service to exchange information at indicator level",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeIndicatorRequest",
+      "output": "indicator"
+   },
+   "executeIndicator": {
+      "name": "executeIndicator",
+      "label": "Execute Indicator",
+      "documentation": "Service to execute an automated action on an indicator",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeIndicatorRequest",
+      "output": "indicator"
+   },
+   "requestIndicator": {
+      "name": "requestIndicator",
+      "label": "Request Indicator",
+      "documentation": "Service to request manual intervention on an indicator",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "indicatorRequest",
+      "output": "indicator"
+   },
+   "updateFacility": {
+      "name": "updateFacility",
+      "label": "Update Facility",
+      "documentation": "Service to update properties of an existing facility arrangement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "exchangeFacility": {
+      "name": "exchangeFacility",
+      "label": "Exchange Facility",
+      "documentation": "Service to exchange information with external participants during a facility arrangement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeFacilityRequest",
+      "output": "controlRecord"
+   },
+   "exchangeFulfillment": {
+      "name": "exchangeFulfillment",
+      "label": "Exchange Fulfillment",
+      "documentation": "Service to exchange information at fulfillment level",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeFulfillmentRequest",
+      "output": "fulfillment"
+   },
+   "captureFulfillment": {
+      "name": "captureFulfillment",
+      "label": "Capture Fulfillment",
+      "documentation": "Service to capture transactional activity details against a fulfillment feature",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "fulfillment",
+      "output": "fulfillment"
+   },
+   "controlFacility": {
+      "name": "controlFacility",
+      "label": "Control Facility",
+      "documentation": "Service to control the lifecycle of a facility arrangement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlFacilityRequest",
+      "output": "controlRecord"
+   },
+   "updateOperatingSession": {
+      "name": "updateOperatingSession",
+      "label": "Update Operating Session",
+      "documentation": "Service to update properties of an existing operating session",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "exchangeOperatingSession": {
+      "name": "exchangeOperatingSession",
+      "label": "Exchange Operating Session",
+      "documentation": "Service to exchange information with external participants during an operating session",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeOperatingSessionRequest",
+      "output": "controlRecord"
+   },
+   "captureOperatingSession": {
+      "name": "captureOperatingSession",
+      "label": "Capture Operating Session",
+      "documentation": "Service to capture transactional activity details against an operating session",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "operatingSession",
+      "output": "controlRecord"
+   },
+   "requestOperatingSession": {
+      "name": "requestOperatingSession",
+      "label": "Request Operating Session",
+      "documentation": "Service to request manual intervention on an operating session",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "operatingSessionRequest",
+      "output": "controlRecord"
+   },
+   "updateFunction": {
+      "name": "updateFunction",
+      "label": "Update Function",
+      "documentation": "Service to update properties of a specific function",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "function",
+      "output": "function"
+   },
+   "exchangeFunction": {
+      "name": "exchangeFunction",
+      "label": "Exchange Function",
+      "documentation": "Service to exchange information at function level",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeFunctionRequest",
+      "output": "function"
+   },
+   "captureFunction": {
+      "name": "captureFunction",
+      "label": "Capture Function",
+      "documentation": "Service to capture transactional activity details against a function",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "function",
+      "output": "function"
+   },
+   "requestFunction": {
+      "name": "requestFunction",
+      "label": "Request Function",
+      "documentation": "Service to request manual intervention on a function",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "functionRequest",
+      "output": "function"
+   },
+   "retrieveFunction": {
+      "name": "retrieveFunction",
+      "label": "Retrieve Function",
+      "documentation": "Service to retrieve details of a specific function",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "function"
+   },
+   "executeOperatingSession": {
+      "name": "executeOperatingSession",
+      "label": "Execute Operating Session",
+      "documentation": "Service to execute an automated action on an operating session",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeOperatingSessionRequest",
+      "output": "controlRecord"
+   },
+   "controlOperatingSession": {
+      "name": "controlOperatingSession",
+      "label": "Control Operating Session",
+      "documentation": "Service to control the lifecycle of an operating session",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlOperatingSessionRequest",
+      "output": "controlRecord"
+   },
+   "controlFunction": {
+      "name": "controlFunction",
+      "label": "Control Function",
+      "documentation": "Service to control the lifecycle of a specific function",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlFunctionRequest",
+      "output": "function"
+   },
+   "createStrategy": {
+      "name": "createStrategy",
+      "label": "Create Strategy",
+      "documentation": "Service to create a new strategy",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "updateStrategy": {
+      "name": "updateStrategy",
+      "label": "Update Strategy",
+      "documentation": "Service to update properties of an existing strategy",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "controlStrategy": {
+      "name": "controlStrategy",
+      "label": "Control Strategy",
+      "documentation": "Service to control the lifecycle of a strategy",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlStrategyRequest",
+      "output": "controlRecord"
+   },
+   "exchangeStrategy": {
+      "name": "exchangeStrategy",
+      "label": "Exchange Strategy",
+      "documentation": "Service to exchange information with external participants regarding a strategy",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeStrategyRequest",
+      "output": "controlRecord"
+   },
+   "executeStrategy": {
+      "name": "executeStrategy",
+      "label": "Execute Strategy",
+      "documentation": "Service to execute an automated action on a strategy",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeStrategyRequest",
+      "output": "controlRecord"
+   },
+   "requestStrategy": {
+      "name": "requestStrategy",
+      "label": "Request Strategy",
+      "documentation": "Service to request manual intervention on a strategy",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "strategyRequest",
+      "output": "controlRecord"
+   },
+   "retrieveStrategy": {
+      "name": "retrieveStrategy",
+      "label": "Retrieve Strategy",
+      "documentation": "Service to retrieve details of a strategy",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "controlRecord"
+   },
+   "retrieveAllStrategys": {
+      "name": "retrieveAllStrategys",
+      "label": "Retrieve All Strategys",
+      "documentation": "Service to retrieve all strategy instances",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "strategyItem"
+   },
+   "updateGoal": {
+      "name": "updateGoal",
+      "label": "Update Goal",
+      "documentation": "Service to update properties of a specific goal",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "goal",
+      "output": "goal"
+   },
+   "createGoal": {
+      "name": "createGoal",
+      "label": "Create Goal",
+      "documentation": "Service to create a goal",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "createGoalRequest",
+      "output": "goal"
+   },
+   "controlGoal": {
+      "name": "controlGoal",
+      "label": "Control Goal",
+      "documentation": "Service to control the lifecycle of a specific goal",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlGoalRequest",
+      "output": "goal"
+   },
+   "exchangeGoal": {
+      "name": "exchangeGoal",
+      "label": "Exchange Goal",
+      "documentation": "Service to exchange information at goal level",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeGoalRequest",
+      "output": "goal"
+   },
+   "executeGoal": {
+      "name": "executeGoal",
+      "label": "Execute Goal",
+      "documentation": "Service to execute an automated action on a goal",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeGoalRequest",
+      "output": "goal"
+   },
+   "requestGoal": {
+      "name": "requestGoal",
+      "label": "Request Goal",
+      "documentation": "Service to request manual intervention on a goal",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "goalRequest",
+      "output": "goal"
+   },
+   "retrieveGoal": {
+      "name": "retrieveGoal",
+      "label": "Retrieve Goal",
+      "documentation": "Service to retrieve details of a specific goal",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "goal"
+   },
+   "retrieveAllGoals": {
+      "name": "retrieveAllGoals",
+      "label": "Retrieve All Goals",
+      "documentation": "Service to retrieve all goals",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "goal"
+   },
+   "createManagementPlan": {
+      "name": "createManagementPlan",
+      "label": "Create ManagementPlan",
+      "documentation": "Service to create a new managementPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "createManagementPlanRequest",
+      "output": "controlRecord"
+   },
+   "updateManagementPlan": {
+      "name": "updateManagementPlan",
+      "label": "Update ManagementPlan",
+      "documentation": "Service to update properties of an existing managementPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "controlManagementPlan": {
+      "name": "controlManagementPlan",
+      "label": "Control ManagementPlan",
+      "documentation": "Service to control the lifecycle of a managementPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlManagementPlanRequest",
+      "output": "controlRecord"
+   },
+   "exchangeManagementPlan": {
+      "name": "exchangeManagementPlan",
+      "label": "Exchange ManagementPlan",
+      "documentation": "Service to exchange information with external participants regarding a managementPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeManagementPlanRequest",
+      "output": "controlRecord"
+   },
+   "executeManagementPlan": {
+      "name": "executeManagementPlan",
+      "label": "Execute ManagementPlan",
+      "documentation": "Service to execute an automated action on a managementPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeManagementPlanRequest",
+      "output": "controlRecord"
+   },
+   "requestManagementPlan": {
+      "name": "requestManagementPlan",
+      "label": "Request ManagementPlan",
+      "documentation": "Service to request manual intervention on a managementPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "managementPlanRequest",
+      "output": "controlRecord"
+   },
+   "retrieveManagementPlan": {
+      "name": "retrieveManagementPlan",
+      "label": "Retrieve ManagementPlan",
+      "documentation": "Service to retrieve details of a managementPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "controlRecord"
+   },
+   "retrieveAllManagementPlans": {
+      "name": "retrieveAllManagementPlans",
+      "label": "Retrieve All ManagementPlans",
+      "documentation": "Service to retrieve all managementPlan instances",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "managementPlanItem"
+   },
+   "updateDuty": {
+      "name": "updateDuty",
+      "label": "Update Duty",
+      "documentation": "Service to update properties of a specific duty",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "duty",
+      "output": "duty"
+   },
+   "createDuty": {
+      "name": "createDuty",
+      "label": "Create Duty",
+      "documentation": "Service to create a duty",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "createDutyRequest",
+      "output": "duty"
+   },
+   "controlDuty": {
+      "name": "controlDuty",
+      "label": "Control Duty",
+      "documentation": "Service to control the lifecycle of a specific duty",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlDutyRequest",
+      "output": "duty"
+   },
+   "exchangeDuty": {
+      "name": "exchangeDuty",
+      "label": "Exchange Duty",
+      "documentation": "Service to exchange information at duty level",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeDutyRequest",
+      "output": "duty"
+   },
+   "executeDuty": {
+      "name": "executeDuty",
+      "label": "Execute Duty",
+      "documentation": "Service to execute an automated action on a duty",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeDutyRequest",
+      "output": "duty"
+   },
+   "requestDuty": {
+      "name": "requestDuty",
+      "label": "Request Duty",
+      "documentation": "Service to request manual intervention on a duty",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "dutyRequest",
+      "output": "duty"
+   },
+   "retrieveDuty": {
+      "name": "retrieveDuty",
+      "label": "Retrieve Duty",
+      "documentation": "Service to retrieve details of a specific duty",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "duty"
+   },
+   "retrieveAllDutys": {
+      "name": "retrieveAllDutys",
+      "label": "Retrieve All Dutys",
+      "documentation": "Service to retrieve all dutys",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "duty"
+   },
+   "createDevelopment": {
+      "name": "createDevelopment",
+      "label": "Create Development",
+      "documentation": "Service to create a new development",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "createDevelopmentRequest",
+      "output": "controlRecord"
+   },
+   "updateDevelopment": {
+      "name": "updateDevelopment",
+      "label": "Update Development",
+      "documentation": "Service to update properties of an existing development",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "controlDevelopment": {
+      "name": "controlDevelopment",
+      "label": "Control Development",
+      "documentation": "Service to control the lifecycle of a development",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlDevelopmentRequest",
+      "output": "controlRecord"
+   },
+   "exchangeDevelopment": {
+      "name": "exchangeDevelopment",
+      "label": "Exchange Development",
+      "documentation": "Service to exchange information with external participants regarding a development",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeDevelopmentRequest",
+      "output": "controlRecord"
+   },
+   "captureDevelopment": {
+      "name": "captureDevelopment",
+      "label": "Capture Development",
+      "documentation": "Service to capture transactional activity details against a development",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "development",
+      "output": "controlRecord"
+   },
+   "executeDevelopment": {
+      "name": "executeDevelopment",
+      "label": "Execute Development",
+      "documentation": "Service to execute an automated action on a development",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeDevelopmentRequest",
+      "output": "controlRecord"
+   },
+   "requestDevelopment": {
+      "name": "requestDevelopment",
+      "label": "Request Development",
+      "documentation": "Service to request manual intervention on a development",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "developmentRequest",
+      "output": "controlRecord"
+   },
+   "retrieveDevelopment": {
+      "name": "retrieveDevelopment",
+      "label": "Retrieve Development",
+      "documentation": "Service to retrieve details of a development",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "controlRecord"
+   },
+   "retrieveAllDevelopments": {
+      "name": "retrieveAllDevelopments",
+      "label": "Retrieve All Developments",
+      "documentation": "Service to retrieve all development instances",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "developmentItem"
+   },
+   "updateDeliverable": {
+      "name": "updateDeliverable",
+      "label": "Update Deliverable",
+      "documentation": "Service to update properties of a specific deliverable",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "deliverable",
+      "output": "deliverable"
+   },
+   "createDeliverable": {
+      "name": "createDeliverable",
+      "label": "Create Deliverable",
+      "documentation": "Service to create a deliverable",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "createDeliverableRequest",
+      "output": "deliverable"
+   },
+   "controlDeliverable": {
+      "name": "controlDeliverable",
+      "label": "Control Deliverable",
+      "documentation": "Service to control the lifecycle of a specific deliverable",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlDeliverableRequest",
+      "output": "deliverable"
+   },
+   "exchangeDeliverable": {
+      "name": "exchangeDeliverable",
+      "label": "Exchange Deliverable",
+      "documentation": "Service to exchange information at deliverable level",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeDeliverableRequest",
+      "output": "deliverable"
+   },
+   "captureDeliverable": {
+      "name": "captureDeliverable",
+      "label": "Capture Deliverable",
+      "documentation": "Service to capture transactional activity details against a deliverable",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "deliverable",
+      "output": "deliverable"
+   },
+   "executeDeliverable": {
+      "name": "executeDeliverable",
+      "label": "Execute Deliverable",
+      "documentation": "Service to execute an automated action on a deliverable",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeDeliverableRequest",
+      "output": "deliverable"
+   },
+   "requestDeliverable": {
+      "name": "requestDeliverable",
+      "label": "Request Deliverable",
+      "documentation": "Service to request manual intervention on a deliverable",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "deliverableRequest",
+      "output": "deliverable"
+   },
+   "retrieveDeliverable": {
+      "name": "retrieveDeliverable",
+      "label": "Retrieve Deliverable",
+      "documentation": "Service to retrieve details of a specific deliverable",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "deliverable"
+   },
+   "retrieveAllDeliverables": {
+      "name": "retrieveAllDeliverables",
+      "label": "Retrieve All Deliverables",
+      "documentation": "Service to retrieve all deliverables",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "deliverable"
+   },
+   "initiateMaintenanceArrangement": {
+      "name": "initiateMaintenanceArrangement",
+      "label": "Initiate MaintenanceArrangement",
+      "documentation": "Service to initiate a new maintenanceArrangement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "updateMaintenanceArrangement": {
+      "name": "updateMaintenanceArrangement",
+      "label": "Update MaintenanceArrangement",
+      "documentation": "Service to update properties of an existing maintenanceArrangement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "controlMaintenanceArrangement": {
+      "name": "controlMaintenanceArrangement",
+      "label": "Control MaintenanceArrangement",
+      "documentation": "Service to control the lifecycle of a maintenanceArrangement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlMaintenanceArrangementRequest",
+      "output": "controlRecord"
+   },
+   "exchangeMaintenanceArrangement": {
+      "name": "exchangeMaintenanceArrangement",
+      "label": "Exchange MaintenanceArrangement",
+      "documentation": "Service to exchange information with external participants regarding a maintenanceArrangement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeMaintenanceArrangementRequest",
+      "output": "controlRecord"
+   },
+   "captureMaintenanceArrangement": {
+      "name": "captureMaintenanceArrangement",
+      "label": "Capture MaintenanceArrangement",
+      "documentation": "Service to capture transactional activity details against a maintenanceArrangement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "maintenanceArrangement",
+      "output": "controlRecord"
+   },
+   "executeMaintenanceArrangement": {
+      "name": "executeMaintenanceArrangement",
+      "label": "Execute MaintenanceArrangement",
+      "documentation": "Service to execute an automated action on a maintenanceArrangement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeMaintenanceArrangementRequest",
+      "output": "controlRecord"
+   },
+   "requestMaintenanceArrangement": {
+      "name": "requestMaintenanceArrangement",
+      "label": "Request MaintenanceArrangement",
+      "documentation": "Service to request manual intervention on a maintenanceArrangement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "maintenanceArrangementRequest",
+      "output": "controlRecord"
+   },
+   "retrieveMaintenanceArrangement": {
+      "name": "retrieveMaintenanceArrangement",
+      "label": "Retrieve MaintenanceArrangement",
+      "documentation": "Service to retrieve details of a maintenanceArrangement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "controlRecord"
+   },
+   "retrieveAllMaintenanceArrangements": {
+      "name": "retrieveAllMaintenanceArrangements",
+      "label": "Retrieve All MaintenanceArrangements",
+      "documentation": "Service to retrieve all maintenanceArrangement instances",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "maintenanceArrangementItem"
+   },
+   "updateTask": {
+      "name": "updateTask",
+      "label": "Update Task",
+      "documentation": "Service to update a task",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "task",
+      "output": "task"
+   },
+   "controlTask": {
+      "name": "controlTask",
+      "label": "Control Task",
+      "documentation": "Service to control a task",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlTaskRequest",
+      "output": "task"
+   },
+   "exchangeTask": {
+      "name": "exchangeTask",
+      "label": "Exchange Task",
+      "documentation": "Service to exchange a task",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeTaskRequest",
+      "output": "task"
+   },
+   "captureTask": {
+      "name": "captureTask",
+      "label": "Capture Task",
+      "documentation": "Service to capture transactional activity details against a task",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "task",
+      "output": "task"
+   },
+   "requestTask": {
+      "name": "requestTask",
+      "label": "Request Task",
+      "documentation": "Service to request a task",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "taskRequest",
+      "output": "task"
+   },
+   "retrieveTask": {
+      "name": "retrieveTask",
+      "label": "Retrieve Task",
+      "documentation": "Service to retrieve a task",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "task"
+   },
+   "retrieveAllTasks": {
+      "name": "retrieveAllTasks",
+      "label": "Retrieve All Tasks",
+      "documentation": "Service to retrieve all tasks",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "task"
+   },
+   "initiateAdvice": {
+      "name": "initiateAdvice",
+      "label": "Initiate Advice",
+      "documentation": "Service to initiate a new advice",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "updateAdvice": {
+      "name": "updateAdvice",
+      "label": "Update Advice",
+      "documentation": "Service to update properties of an existing advice",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "controlAdvice": {
+      "name": "controlAdvice",
+      "label": "Control Advice",
+      "documentation": "Service to control the lifecycle of a advice",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlAdviceRequest",
+      "output": "controlRecord"
+   },
+   "exchangeAdvice": {
+      "name": "exchangeAdvice",
+      "label": "Exchange Advice",
+      "documentation": "Service to exchange information with external participants regarding a advice",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeAdviceRequest",
+      "output": "controlRecord"
+   },
+   "captureAdvice": {
+      "name": "captureAdvice",
+      "label": "Capture Advice",
+      "documentation": "Service to capture transactional activity details against a advice",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "advice",
+      "output": "controlRecord"
+   },
+   "executeAdvice": {
+      "name": "executeAdvice",
+      "label": "Execute Advice",
+      "documentation": "Service to execute an automated action on a advice",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeAdviceRequest",
+      "output": "controlRecord"
+   },
+   "requestAdvice": {
+      "name": "requestAdvice",
+      "label": "Request Advice",
+      "documentation": "Service to request manual intervention on a advice",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "adviceRequest",
+      "output": "controlRecord"
+   },
+   "retrieveAdvice": {
+      "name": "retrieveAdvice",
+      "label": "Retrieve Advice",
+      "documentation": "Service to retrieve details of a advice",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "controlRecord"
+   },
+   "retrieveAllAdvices": {
+      "name": "retrieveAllAdvices",
+      "label": "Retrieve All Advices",
+      "documentation": "Service to retrieve all advice instances",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "adviceItem"
+   },
+   "updateTopic": {
+      "name": "updateTopic",
+      "label": "Update Topic",
+      "documentation": "Service to update properties of a specific topic",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "topic",
+      "output": "topic"
+   },
+   "controlTopic": {
+      "name": "controlTopic",
+      "label": "Control Topic",
+      "documentation": "Service to control the lifecycle of a specific topic",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlTopicRequest",
+      "output": "topic"
+   },
+   "exchangeTopic": {
+      "name": "exchangeTopic",
+      "label": "Exchange Topic",
+      "documentation": "Service to exchange information at topic level",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeTopicRequest",
+      "output": "topic"
+   },
+   "captureTopic": {
+      "name": "captureTopic",
+      "label": "Capture Topic",
+      "documentation": "Service to capture transactional activity details against a topic",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "topic",
+      "output": "topic"
+   },
+   "executeTopic": {
+      "name": "executeTopic",
+      "label": "Execute Topic",
+      "documentation": "Service to execute an automated action on a topic",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeTopicRequest",
+      "output": "topic"
+   },
+   "requestTopic": {
+      "name": "requestTopic",
+      "label": "Request Topic",
+      "documentation": "Service to request manual intervention on a topic",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "topicRequest",
+      "output": "topic"
+   },
+   "retrieveTopic": {
+      "name": "retrieveTopic",
+      "label": "Retrieve Topic",
+      "documentation": "Service to retrieve details of a specific topic",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "topic"
+   },
+   "retrieveAllTopics": {
+      "name": "retrieveAllTopics",
+      "label": "Retrieve All Topics",
+      "documentation": "Service to retrieve all topics",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "topic"
+   },
+   "registerMembership": {
+      "name": "registerMembership",
+      "label": "Register Membership",
+      "documentation": "Service to register a new membership",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "updateMembership": {
+      "name": "updateMembership",
+      "label": "Update Membership",
+      "documentation": "Service to update properties of an existing membership",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "controlMembership": {
+      "name": "controlMembership",
+      "label": "Control Membership",
+      "documentation": "Service to control the lifecycle of a membership",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlMembershipRequest",
+      "output": "controlRecord"
+   },
+   "exchangeMembership": {
+      "name": "exchangeMembership",
+      "label": "Exchange Membership",
+      "documentation": "Service to exchange information with external participants regarding a membership",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeMembershipRequest",
+      "output": "controlRecord"
+   },
+   "executeMembership": {
+      "name": "executeMembership",
+      "label": "Execute Membership",
+      "documentation": "Service to execute an automated action on a membership",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeMembershipRequest",
+      "output": "controlRecord"
+   },
+   "requestMembership": {
+      "name": "requestMembership",
+      "label": "Request Membership",
+      "documentation": "Service to request manual intervention on a membership",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "membershipRequest",
+      "output": "controlRecord"
+   },
+   "retrieveMembership": {
+      "name": "retrieveMembership",
+      "label": "Retrieve Membership",
+      "documentation": "Service to retrieve details of a membership",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "controlRecord"
+   },
+   "retrieveAllMemberships": {
+      "name": "retrieveAllMemberships",
+      "label": "Retrieve All Memberships",
+      "documentation": "Service to retrieve all membership instances",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "membershipItem"
+   },
+   "updateClause": {
+      "name": "updateClause",
+      "label": "Update Clause",
+      "documentation": "Service to update properties of a specific clause",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "clause",
+      "output": "clause"
+   },
+   "controlClause": {
+      "name": "controlClause",
+      "label": "Control Clause",
+      "documentation": "Service to control the lifecycle of a specific clause",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlClauseRequest",
+      "output": "clause"
+   },
+   "exchangeClause": {
+      "name": "exchangeClause",
+      "label": "Exchange Clause",
+      "documentation": "Service to exchange information at clause level",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeClauseRequest",
+      "output": "clause"
+   },
+   "executeClause": {
+      "name": "executeClause",
+      "label": "Execute Clause",
+      "documentation": "Service to execute an automated action on a clause",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeClauseRequest",
+      "output": "clause"
+   },
+   "requestClause": {
+      "name": "requestClause",
+      "label": "Request Clause",
+      "documentation": "Service to request manual intervention on a clause",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "clauseRequest",
+      "output": "clause"
+   },
+   "retrieveClause": {
+      "name": "retrieveClause",
+      "label": "Retrieve Clause",
+      "documentation": "Service to retrieve details of a specific clause",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "clause"
+   },
+   "retrieveAllClauses": {
+      "name": "retrieveAllClauses",
+      "label": "Retrieve All Clauses",
+      "documentation": "Service to retrieve all clauses",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "clause"
+   },
+   "controlSpecification": {
+      "name": "controlSpecification",
+      "label": "Control Specification",
+      "documentation": "Service to control the lifecycle of a specification",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlSpecificationRequest",
+      "output": "controlRecord"
+   },
+   "createSpecification": {
+      "name": "createSpecification",
+      "label": "Create Specification",
+      "documentation": "Service to create a new specification",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "updateSpecification": {
+      "name": "updateSpecification",
+      "label": "Update Specification",
+      "documentation": "Service to update properties of a specification",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "exchangeSpecification": {
+      "name": "exchangeSpecification",
+      "label": "Exchange Specification",
+      "documentation": "Service to exchange information regarding a specification",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeSpecificationRequest",
+      "output": "controlRecord"
+   },
+   "captureSpecification": {
+      "name": "captureSpecification",
+      "label": "Capture Specification",
+      "documentation": "Service to capture activity against a specification",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "specification",
+      "output": "controlRecord"
+   },
+   "executeSpecification": {
+      "name": "executeSpecification",
+      "label": "Execute Specification",
+      "documentation": "Service to execute an action on a specification",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeSpecificationRequest",
+      "output": "controlRecord"
+   },
+   "requestSpecification": {
+      "name": "requestSpecification",
+      "label": "Request Specification",
+      "documentation": "Service to request intervention on a specification",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "specificationRequest",
+      "output": "controlRecord"
+   },
+   "retrieveSpecification": {
+      "name": "retrieveSpecification",
+      "label": "Retrieve Specification",
+      "documentation": "Service to retrieve details of a specification",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "controlRecord"
+   },
+   "retrieveAllSpecifications": {
+      "name": "retrieveAllSpecifications",
+      "label": "Retrieve All Specifications",
+      "documentation": "Service to retrieve all specifications",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "specificationItem"
+   },
+   "updateAspect": {
+      "name": "updateAspect",
+      "label": "Update Aspect",
+      "documentation": "Service to update a aspect",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "aspect",
+      "output": "aspect"
+   },
+   "createAspect": {
+      "name": "createAspect",
+      "label": "Create Aspect",
+      "documentation": "Service to create a aspect",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "createAspectRequest",
+      "output": "aspect"
+   },
+   "controlAspect": {
+      "name": "controlAspect",
+      "label": "Control Aspect",
+      "documentation": "Service to control a aspect",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlAspectRequest",
+      "output": "aspect"
+   },
+   "exchangeAspect": {
+      "name": "exchangeAspect",
+      "label": "Exchange Aspect",
+      "documentation": "Service to exchange info at aspect level",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeAspectRequest",
+      "output": "aspect"
+   },
+   "captureAspect": {
+      "name": "captureAspect",
+      "label": "Capture Aspect",
+      "documentation": "Service to capture activity against a aspect",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "aspect",
+      "output": "aspect"
+   },
+   "executeAspect": {
+      "name": "executeAspect",
+      "label": "Execute Aspect",
+      "documentation": "Service to execute an action on a aspect",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeAspectRequest",
+      "output": "aspect"
+   },
+   "requestAspect": {
+      "name": "requestAspect",
+      "label": "Request Aspect",
+      "documentation": "Service to request intervention on a aspect",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "aspectRequest",
+      "output": "aspect"
+   },
+   "retrieveAspect": {
+      "name": "retrieveAspect",
+      "label": "Retrieve Aspect",
+      "documentation": "Service to retrieve a aspect",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "aspect"
+   },
+   "retrieveAllAspects": {
+      "name": "retrieveAllAspects",
+      "label": "Retrieve All Aspects",
+      "documentation": "Service to retrieve all aspects",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "aspect"
+   },
+   "controlAnalysis": {
+      "name": "controlAnalysis",
+      "label": "Control Analysis",
+      "documentation": "Service to control the lifecycle of an analysis",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlAnalysisRequest",
+      "output": "controlRecord"
+   },
+   "initiateAnalysis": {
+      "name": "initiateAnalysis",
+      "label": "Initiate Analysis",
+      "documentation": "Service to initiate a new analysis",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "assetType",
+      "output": "controlRecord"
+   },
+   "updateAnalysis": {
+      "name": "updateAnalysis",
+      "label": "Update Analysis",
+      "documentation": "Service to update properties of an analysis",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "exchangeAnalysis": {
+      "name": "exchangeAnalysis",
+      "label": "Exchange Analysis",
+      "documentation": "Service to exchange information regarding an analysis",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeAnalysisRequest",
+      "output": "controlRecord"
+   },
+   "captureAnalysis": {
+      "name": "captureAnalysis",
+      "label": "Capture Analysis",
+      "documentation": "Service to capture activity against an analysis",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "analysis",
+      "output": "controlRecord"
+   },
+   "executeAnalysis": {
+      "name": "executeAnalysis",
+      "label": "Execute Analysis",
+      "documentation": "Service to execute an action on an analysis",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeAnalysisRequest",
+      "output": "controlRecord"
+   },
+   "requestAnalysis": {
+      "name": "requestAnalysis",
+      "label": "Request Analysis",
+      "documentation": "Service to request intervention on an analysis",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "analysisRequest",
+      "output": "controlRecord"
+   },
+   "retrieveAllAnalysiss": {
+      "name": "retrieveAllAnalysiss",
+      "label": "Retrieve All Analysiss",
+      "documentation": "Service to retrieve all analysiss",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "analysisItem"
+   },
+   "updateAlgorithm": {
+      "name": "updateAlgorithm",
+      "label": "Update Algorithm",
+      "documentation": "Service to update an algorithm",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "algorithm",
+      "output": "algorithm"
+   },
+   "controlAlgorithm": {
+      "name": "controlAlgorithm",
+      "label": "Control Algorithm",
+      "documentation": "Service to control an algorithm",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlAlgorithmRequest",
+      "output": "algorithm"
+   },
+   "exchangeAlgorithm": {
+      "name": "exchangeAlgorithm",
+      "label": "Exchange Algorithm",
+      "documentation": "Service to exchange info at algorithm level",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeAlgorithmRequest",
+      "output": "algorithm"
+   },
+   "captureAlgorithm": {
+      "name": "captureAlgorithm",
+      "label": "Capture Algorithm",
+      "documentation": "Service to capture activity against an algorithm",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "algorithm",
+      "output": "algorithm"
+   },
+   "executeAlgorithm": {
+      "name": "executeAlgorithm",
+      "label": "Execute Algorithm",
+      "documentation": "Service to execute an action on an algorithm",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeAlgorithmRequest",
+      "output": "algorithm"
+   },
+   "requestAlgorithm": {
+      "name": "requestAlgorithm",
+      "label": "Request Algorithm",
+      "documentation": "Service to request intervention on an algorithm",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "algorithmRequest",
+      "output": "algorithm"
+   },
+   "retrieveAlgorithm": {
+      "name": "retrieveAlgorithm",
+      "label": "Retrieve Algorithm",
+      "documentation": "Service to retrieve an algorithm",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "output": "algorithm"
+   },
+   "retrieveAllAlgorithms": {
+      "name": "retrieveAllAlgorithms",
+      "label": "Retrieve All Algorithms",
+      "documentation": "Service to retrieve all algorithms",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "retrieveAllQuery",
+      "output": "algorithm"
+   },
+   "captureStrategy": {
+      "name": "captureStrategy",
+      "label": "Capture Strategy",
+      "documentation": "Service to capture a strategy",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "strategy",
+      "output": "controlRecord"
+   },
+   "grantStrategy": {
+      "name": "grantStrategy",
+      "label": "Grant Strategy",
+      "documentation": "Service to grant a strategy",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "grantStrategyRequest",
+      "output": "controlRecord"
+   },
+   "captureGoal": {
+      "name": "captureGoal",
+      "label": "Capture Goal",
+      "documentation": "Service to capture a goal",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "goal",
+      "output": "goal"
+   },
+   "grantGoal": {
+      "name": "grantGoal",
+      "label": "Grant Goal",
+      "documentation": "Service to grant a goal",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "grantGoalRequest",
+      "output": "goal"
+   },
+   "captureManagementPlan": {
+      "name": "captureManagementPlan",
+      "label": "Capture ManagementPlan",
+      "documentation": "Service to capture a managementPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "managementPlan",
+      "output": "controlRecord"
+   },
+   "grantManagementPlan": {
+      "name": "grantManagementPlan",
+      "label": "Grant ManagementPlan",
+      "documentation": "Service to grant a managementPlan",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "grantManagementPlanRequest",
+      "output": "controlRecord"
+   },
+   "captureDuty": {
+      "name": "captureDuty",
+      "label": "Capture Duty",
+      "documentation": "Service to capture a duty",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "duty",
+      "output": "duty"
+   },
+   "grantDuty": {
+      "name": "grantDuty",
+      "label": "Grant Duty",
+      "documentation": "Service to grant a duty",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "grantDutyRequest",
+      "output": "duty"
+   },
+   "initiateTransaction": {
+      "name": "initiateTransaction",
+      "label": "Initiate Transaction",
+      "documentation": "Service to initiate a transaction",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "initiateTransactionRequest",
+      "output": "controlRecord"
+   },
+   "updateTransaction": {
+      "name": "updateTransaction",
+      "label": "Update Transaction",
+      "documentation": "Service to update a transaction",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "exchangeTransaction": {
+      "name": "exchangeTransaction",
+      "label": "Exchange Transaction",
+      "documentation": "Service to exchange a transaction",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeTransactionRequest",
+      "output": "controlRecord"
+   },
+   "executeTransaction": {
+      "name": "executeTransaction",
+      "label": "Execute Transaction",
+      "documentation": "Service to execute a transaction",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeTransactionRequest",
+      "output": "controlRecord"
+   },
+   "requestTransaction": {
+      "name": "requestTransaction",
+      "label": "Request Transaction",
+      "documentation": "Service to request a transaction",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "transactionRequest",
+      "output": "controlRecord"
+   },
+   "initiateLog": {
+      "name": "initiateLog",
+      "label": "Initiate Log",
+      "documentation": "Service to initiate a log",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "initiateLogRequest",
+      "output": "controlRecord"
+   },
+   "updateLog": {
+      "name": "updateLog",
+      "label": "Update Log",
+      "documentation": "Service to update a log",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "controlLogEvent": {
+      "name": "controlLogEvent",
+      "label": "Control LogEvent",
+      "documentation": "Service to control a logEvent",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlLogEventRequest",
+      "output": "logEvent"
+   },
+   "grantMembership": {
+      "name": "grantMembership",
+      "label": "Grant Membership",
+      "documentation": "Service to grant a membership",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "grantMembershipRequest",
+      "output": "controlRecord"
+   },
+   "grantClause": {
+      "name": "grantClause",
+      "label": "Grant Clause",
+      "documentation": "Service to grant a clause",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "grantClauseRequest",
+      "output": "clause"
+   },
+   "exchangeAgreement": {
+      "name": "exchangeAgreement",
+      "label": "Exchange Agreement",
+      "documentation": "Service to exchange a agreement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeAgreementRequest",
+      "output": "controlRecord"
+   },
+   "executeAgreement": {
+      "name": "executeAgreement",
+      "label": "Execute Agreement",
+      "documentation": "Service to execute a agreement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeAgreementRequest",
+      "output": "controlRecord"
+   },
+   "requestAgreement": {
+      "name": "requestAgreement",
+      "label": "Request Agreement",
+      "documentation": "Service to request a agreement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "agreementRequest",
+      "output": "controlRecord"
+   },
+   "grantAgreement": {
+      "name": "grantAgreement",
+      "label": "Grant Agreement",
+      "documentation": "Service to grant a agreement",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "grantAgreementRequest",
+      "output": "controlRecord"
+   },
+   "exchangeTerm": {
+      "name": "exchangeTerm",
+      "label": "Exchange Term",
+      "documentation": "Service to exchange a term",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeTermRequest",
+      "output": "term"
+   },
+   "captureTerm": {
+      "name": "captureTerm",
+      "label": "Capture Term",
+      "documentation": "Service to capture a term",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "term",
+      "output": "term"
+   },
+   "executeTerm": {
+      "name": "executeTerm",
+      "label": "Execute Term",
+      "documentation": "Service to execute a term",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeTermRequest",
+      "output": "term"
+   },
+   "requestTerm": {
+      "name": "requestTerm",
+      "label": "Request Term",
+      "documentation": "Service to request a term",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "termRequest",
+      "output": "term"
+   },
+   "grantTerm": {
+      "name": "grantTerm",
+      "label": "Grant Term",
+      "documentation": "Service to grant a term",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "grantTermRequest",
+      "output": "term"
+   },
+   "exchangeAssessment": {
+      "name": "exchangeAssessment",
+      "label": "Exchange Assessment",
+      "documentation": "Service to exchange a assessment",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeAssessmentRequest",
+      "output": "controlRecord"
+   },
+   "requestAssessment": {
+      "name": "requestAssessment",
+      "label": "Request Assessment",
+      "documentation": "Service to request a assessment",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "assessmentRequest",
+      "output": "controlRecord"
+   },
+   "grantAssessment": {
+      "name": "grantAssessment",
+      "label": "Grant Assessment",
+      "documentation": "Service to grant a assessment",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "grantAssessmentRequest",
+      "output": "controlRecord"
+   },
+   "updateTest": {
+      "name": "updateTest",
+      "label": "Update Test",
+      "documentation": "Service to update a test",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "test",
+      "output": "test"
+   },
+   "exchangeTest": {
+      "name": "exchangeTest",
+      "label": "Exchange Test",
+      "documentation": "Service to exchange a test",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeTestRequest",
+      "output": "test"
+   },
+   "executeTest": {
+      "name": "executeTest",
+      "label": "Execute Test",
+      "documentation": "Service to execute a test",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "executeTestRequest",
+      "output": "test"
+   },
+   "updateAllocation": {
+      "name": "updateAllocation",
+      "label": "Update Allocation",
+      "documentation": "Service to update a allocation",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlRecord",
+      "output": "controlRecord"
+   },
+   "exchangeAllocation": {
+      "name": "exchangeAllocation",
+      "label": "Exchange Allocation",
+      "documentation": "Service to exchange a allocation",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeAllocationRequest",
+      "output": "controlRecord"
+   },
+   "exchangeCriteria": {
+      "name": "exchangeCriteria",
+      "label": "Exchange Criteria",
+      "documentation": "Service to exchange a criteria",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "exchangeCriteriaRequest",
+      "output": "criteria"
+   },
+   "controlTransaction": {
+      "name": "controlTransaction",
+      "label": "Control Transaction",
+      "documentation": "Service to control a transaction",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlTransactionRequest",
+      "output": "controlRecord"
+   },
+   "controlLog": {
+      "name": "controlLog",
+      "label": "Control Log",
+      "documentation": "Service to control a log",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlLogRequest",
+      "output": "controlRecord"
+   },
+   "controlAllocation": {
+      "name": "controlAllocation",
+      "label": "Control Allocation",
+      "documentation": "Service to control an allocation",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlAllocationRequest",
+      "output": "controlRecord"
+   },
+   "controlCriteria": {
+      "name": "controlCriteria",
+      "label": "Control Criteria",
+      "documentation": "Service to control a criteria",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "controlCriteriaRequest",
+      "output": "criteria"
+   },
+   "evaluateAnalysis": {
+      "name": "evaluateAnalysis",
+      "label": "Evaluate Analysis",
+      "documentation": "Service to evaluate an analysis",
+      "events": [],
+      "aiGen": "prebuilt",
+      "annotations": [],
+      "dependencies": [],
+      "input": "assetType",
+      "output": "controlRecord"
+   }
+}

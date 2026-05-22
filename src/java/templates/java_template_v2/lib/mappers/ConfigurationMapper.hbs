@@ -1,0 +1,35 @@
+package {{config.package}}.{{config.mapper.path}};
+
+import {{config.package}}.{{config.schema.path}}.ConfigurationDTO;
+import {{config.package}}.{{config.schema.path}}.ConfigurationEntityDTO;
+import {{config.package}}.{{config.entity.path}}.Configuration;
+import {{config.package}}.{{config.entity.path}}.ConfigurationEntity;
+import {{config.base_package_path}}.common.mapper.DtoDomainMapper;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.factory.Mappers;
+
+import java.util.List;
+
+@Mapper(componentModel = "spring", uses = { ConfigurationEntityMapper.class})
+public interface ConfigurationMapper extends DtoDomainMapper<{{javaName model.map.schema}}, {{javaName model.map.entity}}> {
+    ConfigurationMapper INSTANCE = Mappers.getMapper(ConfigurationMapper.class);
+
+    @Mapping(source = "configurationElements", target = "configurationElements")
+    Configuration toDomain(ConfigurationDTO dto);
+
+    @Mapping(source = "configurationElements", target = "configurationElements")
+    ConfigurationDTO toDto(Configuration entity);
+
+    default List<ConfigurationEntity> mapConfigurationEntities(List<ConfigurationEntityDTO> configurationEntityDTOs) {
+        return configurationEntityDTOs.stream()
+                .map(ConfigurationEntityMapper.INSTANCE::toDomain)
+                .toList();
+    }
+
+    default List<ConfigurationEntityDTO> mapConfigurationEntityDTOs(List<ConfigurationEntity> configurationElements) {
+        return configurationElements.stream()
+                .map(ConfigurationEntityMapper.INSTANCE::toDto)
+                .toList();
+    }
+}

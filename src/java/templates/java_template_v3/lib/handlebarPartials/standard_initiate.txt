@@ -1,0 +1,11 @@
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------
+@Operation(summary = "{{service.label}}", description = "{{service.documentation}}")
+@PostMapping("/{{path.path}}")
+public ResponseEntity<ControlRecordDTO> {{javaName service.name}}(@Valid @RequestBody final {{javaName inSchema}} {{camelCase inSchema}}) {
+    logger.debug("{{javaName service.name}} - Controller");    
+    {{javaName service.input}} {{camelCase service.input}} = this.{{camelCase service.input}}Mapper.toEntity({{camelCase inSchema}});
+    ControlRecordDTO controlRecordDTO = this.controlRecordMapper.toDto(this.{{service.name}}.execute({{camelCase service.input}}));        
+     
+    return ResponseEntity.ok(controlRecordDTO);
+}

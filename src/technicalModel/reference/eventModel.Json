@@ -1,0 +1,17 @@
+{
+   "controlRecordStateChangeEvent": {
+      "name": "controlRecordStateChangeEvent",
+      "label": "Control Record State Change Event",
+      "schema": "controlRecordStateChange"
+   },
+   "behavirQualifierStateChangeEvent": {
+      "name": "behaviorQualifierStateChangeEvent",
+      "label": "Behavior Qualifier State Change Event",
+      "schema": "behaviorQualifierStateChange"
+   },
+   "allocationCriteriaChangeEvent": {
+      "name": "allocationCriteriaChangeEvent",
+      "label": "Allocation Criteria Change Event",
+      "schema": "allocationCriteriaChange"
+   }
+}

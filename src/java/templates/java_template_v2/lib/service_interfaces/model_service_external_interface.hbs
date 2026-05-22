@@ -1,0 +1,22 @@
+package {{config.package}}.{{config.serviceExternalInterface.path}};
+
+{{#if model.outputList}}
+import java.util.List;  
+{{/if}}
+{{#each model.imports.entities}}
+{{#if (schemaExists this)}}
+{{#unless (startsWith this "contextData")}}
+import {{../config.package}}.{{../config.schema.path}}.{{entityName2dtoName this}};
+{{/unless}}
+{{/if}}
+{{/each}}
+ 
+public interface {{externalServiceInterfaceName model.name}} {
+    {{#if model.output}}
+    {{entityName2dtoName model.output}} execute({{#if model.input}}final {{entityName2dtoName model.input}} {{camelCase model.input}}{{/if}}{{#if model.crId}}{{#if model.input}}, {{/if}}final String {{camelCase model.crId}}{{/if}}{{#if model.bqId}}, final String {{camelCase model.bqId}}{{/if}});  
+    {{else if model.outputList}}
+    List<{{entityName2dtoName model.outputList}}> execute({{#if model.input}}final {{entityName2dtoName model.input}} {{camelCase model.input}}{{/if}}{{#if model.crId}}{{#if model.input}}, {{/if}}final String {{camelCase model.crId}}{{/if}}{{#if model.bqId}}, final String {{camelCase model.bqId}}{{/if}});  
+    {{else}}
+    void execute({{#if model.input}}final {{entityName2dtoName model.input}} {{camelCase model.input}}{{/if}}{{#if model.crId}}{{#if model.input}}, {{/if}}final String {{camelCase model.crId}}{{/if}}{{#if model.bqId}}, final String {{camelCase model.bqId}}{{/if}});  
+    {{/if}}
+}

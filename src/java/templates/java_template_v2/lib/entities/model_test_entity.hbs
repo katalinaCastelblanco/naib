@@ -1,0 +1,11 @@
+package {{config.package}}.{{config.entity.path}};
+
+{{> ImportsTest}}
+
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+
+class {{javaName model.name}}Test {
+ 
+}

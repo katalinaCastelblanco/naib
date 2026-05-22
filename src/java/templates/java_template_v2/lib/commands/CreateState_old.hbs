@@ -1,0 +1,38 @@
+// this is class generated from a class specific template. Only this class is affected if the template is changed. the name of the template is the same of the name of the class
+
+package {{config.package}}.{{config.command.path}};
+
+{{> ImportsDomainServices}}
+
+import {{config.package}}.{{config.entity.path}}.ControlRecord;
+import {{config.package}}.{{config.entity.path}}.State;
+import {{config.package}}.{{config.repository.path}}.ControlRecordRepository;
+import {{config.package}}.{{config.schema.path}}.ControlRecordStatusENUM;
+ 
+public class CreateState {
+
+	private static final Logger logger = LoggerFactory.getLogger(CreateState.class);
+	
+	private final ControlRecordRepository controlRecordRepository;	
+
+	public CreateState(ControlRecordRepository controlRecordRepository) {
+		this.controlRecordRepository = controlRecordRepository;
+	}
+
+	// Command to create an account
+	public ControlRecord execute(State input) {
+
+		// implement the logic of the method
+		ControlRecord controlRecord = new ControlRecord();
+		controlRecord.setAssetType(input.getAssetType());
+		controlRecordRepository.save(controlRecord);
+		return controlRecord;
+
+	}
+	
+	/* ------- Documentation Provided -------------
+	
+	
+
+	*/
+}

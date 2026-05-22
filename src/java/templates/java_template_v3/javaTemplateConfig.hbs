@@ -1,0 +1,274 @@
+{
+"package": "com.bankinter.services.{{model.shortCode}}.{{lowerCase model.name}}.amcor.pt",
+"domainPath": "domain",
+"controllerPath": "api",
+"infrastructurePath": "infrastructure",
+"applicationName": "{{lowerCase model.name}}",
+"applicationNameFolder": "{{cleanText model.name}}",
+"groupId": "com.bankinter.services.{{model.shortCode}}",
+"projectCode": "{{model.shortCode}}",
+"CONST_ENUM": "ENUM",
+"ENTITY_SUFIX": "Ent",
+"DTO_SUFIX": "",
+"MAPPER_SUFIX": "Mapper",
+"SERVICE_INTERFACE_SUFIX": "Manager",
+"SERVICE_IMPL_SUFIX": "ManagerImpl",
+"EXTERNAL_SERVICE_SUFIX": "Service",
+"EXTERNAL_SERVICE_INTERFACE_SUFIX": "",
+
+"controllerArtifactId": "apidef-{{model.shortCode}}-{{lowerCase model.name}}",
+"projects": [
+{
+"name": "controller",
+"projectName": "apidef-{{model.shortCode}}-{{lowerCase model.name}}",
+"artifactId": "apidef-{{model.shortCode}}-{{lowerCase model.name}}"
+},
+{
+"name": "domain",
+"projectName": "ms-{{model.shortCode}}-{{lowerCase model.name}}",
+"artifactId": "ms-{{model.shortCode}}-{{lowerCase model.name}}"
+}
+],
+"base_package_path": "com.bankinter.base.amc.amcor.api.common",
+"exclusions": [
+{
+"name": "ProcessConfiguration.json",
+"appliesTo": [
+"Process"
+]
+}
+],
+"service": {
+"_type": "service",
+"include": true,
+"includeTest": true,
+"project": "domain",
+"path": "application.business",
+"lib": "lib/services/",
+"promptLib": "lib/aiPrompts",
+"promptTemplate": "refineClass.hbs",
+"template": "model_service.hbs",
+"testTemplate": "model_test_service.hbs"
+},
+"serviceExternal": {
+"_type": "serviceExternal",
+"include": true,
+"includeTest": true,
+"project": "domain",
+"path": "api",
+"promptLib": "lib/aiPrompts",
+"lib": "lib/services/",
+"template": "model_service_external.hbs",
+"testTemplate": "model_test_service_external.hbs"
+},
+"serviceInterface": {
+"include": true,
+"includeTest": true,
+"project": "domain",
+"path": "application",
+"lib": "lib/service_interfaces/",
+"template": "model_service_interface.hbs",
+"testTemplate": "model_test_service_interface.hbs"
+},
+"serviceExternalInterface": {
+"include": true,
+"includeTest": true,
+"project": "controller",
+"path": "api",
+"lib": "lib/service_interfaces/",
+"template": "model_service_external_interface.hbs",
+"testTemplate": "model_test_service_external_interface.hbs"
+},
+"adaptor": {
+"_type": "adaptor",
+"include": true,
+"includeTest": true,
+"project": "domain",
+"path": "infrastructure.adaptor",
+"lib": "lib/adaptors/",
+"promptLib": "lib/aiPrompts",
+"template": "model_adaptor.hbs",
+"testTemplate": "model_test_adaptor.hbs"
+},
+"adaptorInterface": {
+"include": true,
+"includeTest": true,
+"project": "domain",
+"path": "infrastructure.adaptor",
+"lib": "lib/adaptor_interfaces/",
+"template": "model_adaptor_interface.hbs",
+"testTemplate": "model_test_adaptor_interface.hbs"
+},
+"adaptorConsumer": {
+"include": true,
+"includeTest": true,
+"project": "domain",
+"path": "infrastructure.consumer",
+"lib": "lib/adaptors/",
+"template": "model_adaptor_consumer.hbs",
+"testTemplate": "model_test_adaptor_consumer.hbs"
+},
+"entity": {
+"include": true,
+"includeTest": true,
+"project": "domain",
+"path": "domain.model",
+"lib": "lib/entities/",
+"template": "model_entity.hbs",
+"testTemplate": "model_test_entity.hbs",
+"abstractEntityTemplate": "model_entity_abstract.hbs",
+"dataEntityTemplate": "model_entity_data.hbs"
+},
+"queryEntity": {
+"include": true,
+"includeTest": true,
+"project": "domain",
+"path": "domain.model",
+"lib": "lib/entities/",
+"template": "model_query_entity.hbs",
+"testTemplate": "model_test_entity.hbs"
+},
+"enumeration": {
+"include": true,
+"includeTest": true,
+"project": "controller",
+"lib": "lib/schemas/",
+"path": "api.dto",
+"template": "model_enumeration.hbs",
+"testTemplate": "model_test_enumeration.hbs"
+},
+"command": {
+"include": true,
+"includeTest": true,
+"project": "domain",
+"path": "application.command",
+"lib": "lib/commands/",
+"template": "model_command.hbs",
+"testTemplate": "model_test_command.hbs"
+},
+"commandInterface": {
+"include": true,
+"includeTest": true,
+"project": "domain",
+"path": "application",
+"lib": "lib/command_interfaces/",
+"template": "model_command_interface.hbs",
+"testTemplate": "model_test_command_interface.hbs"
+},
+"mapper": {
+"include": true,
+"includeTest": true,
+"project": "domain",
+"path": "application.business.mapper",
+"lib": "lib/mappers/",
+"template": "model_mapper.hbs",
+"testTemplate": "model_test_mapper.hbs"
+},
+"repository": {
+"include": true,
+"includeTest": true,
+"project": "domain",
+"path": "infrastructure.repository",
+"lib": "lib/repositories/",
+"template": "model_repository.hbs",
+"testTemplate": "model_test_repository.hbs"
+},
+"query": {
+"include": true,
+"includeTest": true,
+"project": "domain",
+"path": "application.repository",
+"lib": "lib/repositories/",
+"template": "model_query.hbs",
+"testTemplate": "model_test_query.hbs"
+},
+"controller": {
+"include": true,
+"includeTest": true,
+"project": "controller",
+"path": "api.controller",
+"lib": "lib/controllers/",
+"template": "model_controller.hbs",
+"testTemplate": "model_test_controller.hbs"
+},
+"schema": {
+"include": true,
+"includeTest": true,
+"project": "controller",
+"lib": "lib/schemas/",
+"path": "api.dto",
+"template": "model_schema.hbs",
+"testTemplate": "model_test_schema.hbs"
+},
+"appConfig": {
+"include": true,
+"includeTest": true,
+"project": "domain",
+"path": "configuration",
+"lib": "lib/common/",
+"template": "AppConfig.hbs",
+"testTemplate": "AppConfig_Test.hbs"
+},
+"templatePartials": [
+{
+"name": "dependency",
+"file": "/lib/handlebarPartials/dependency.txt"
+},
+{
+"name": "ImportsDomainServices",
+"file": "/lib/handlebarPartials/imports_domain_service.txt"
+},
+{
+"name": "ImportsEntities",
+"file": "/lib/handlebarPartials/imports_entities.txt"
+},
+{
+"name": "ImportsTest",
+"file": "/lib/handlebarPartials/imports_test.txt"
+},
+{
+"name": "standardPost",
+"file": "/lib/handlebarPartials/standard_post.txt"
+},
+{
+"name": "standardDelete",
+"file": "/lib/handlebarPartials/standard_delete.txt"
+},
+{
+"name": "standardPut",
+"file": "/lib/handlebarPartials/standard_put.txt"
+},
+{
+"name": "standardRetrieve",
+"file": "/lib/handlebarPartials/standard_retrieve.txt"
+},
+{
+"name": "standardInitiate",
+"file": "/lib/handlebarPartials/standard_initiate.txt"
+},
+{
+"name": "standardExecute",
+"file": "/lib/handlebarPartials/standard_execute.txt"
+},
+{
+"name": "standardControl",
+"file": "/lib/handlebarPartials/standard_control.txt"
+},
+{
+"name": "evenPublish",
+"file": "/lib/handlebarPartials/evenPublish.txt"
+},
+{
+"name": "attributeType",
+"file": "/lib/handlebarPartials/attribute_type.txt"
+},
+{
+"name": "attributeTypeDef",
+"file": "/lib/handlebarPartials/attribute_type_def.txt"
+},
+{
+"name": "attributeTypeDefDTO",
+"file": "/lib/handlebarPartials/attribute_type_def_dto.txt"
+}
+]
+}

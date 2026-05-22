@@ -1,0 +1,22 @@
+@startuml
+'https://plantuml.com/component-diagram
+title {{label}}
+header Data Model Diagram
+left to right direction
+
+{{#each entities}}
+
+Json "<b> {{label }}" as {{name}} {{#if (isRoot this)}} #LightPink {{/if}} {
+    
+{{#each properties}}
+"{{name}}": "{{#if documentation}}{{documentation}} {{/if}}{{type}}{{#if object}} {{object}}{{/if}} {{#if enumValues}}{{enumValues}}{{/if}}"{{#if @last}}{{else}},{{/if}} 
+{{/each}}
+} 
+{{/each}}
+
+
+{{#each (getDependencies entities)}}
+{{#if (equals type 'extends')}} {{source}} --|> {{target}}{{/if}}
+{{#if (equals type 'requires')}} {{source}} *- {{target}}{{/if}}
+{{/each}}
+@enduml

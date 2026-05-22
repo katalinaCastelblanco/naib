@@ -1,0 +1,32 @@
+# Validation Report for {{model}}
+
+- pattern {{pattern}}
+
+- Number of Errors: {{stats.errors}}
+- Number of Incidences: {{stats.incidences}}
+- Number of Warnings: {{stats.warnings}}
+
+**The technical design can not be generated due to errors founds in the service model or in the functional pattern**
+
+
+## Errors: 
+
+{{#each errors}}
+{{{this}}}
+{{/each}}
+
+
+## Incidences: 
+
+{{#each incidences}}
+{{{this}}}
+{{/each}}
+
+
+## Errors: 
+
+{{#each warnings}}
+{{{this}}}
+{{/each}}
+
+

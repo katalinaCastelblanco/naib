@@ -1,0 +1,17 @@
+package {{config.package}}.{{config.mapper.path}};
+
+import {{config.package}}.{{config.schema.path}}.{{dtoName 'ControlRecord'}};
+import {{config.package}}.{{config.schema.path}}.{{dtoName model.behaviorQualifierType}};
+import {{config.package}}.{{config.entity.path}}.{{entityName 'ControlRecord'}};
+import {{config.package}}.{{config.entity.path}}.{{entityName model.behaviorQualifierType}};
+import {{config.base_package_path}}.common.mapper.DtoDomainMapper;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.factory.Mappers;   
+
+import java.util.List;
+
+@Mapper(componentModel = "spring", uses = { {{javaName model.behaviorQualifierType}}Mapper.class})
+public interface ControlRecordMapper extends DtoDomainMapper<{{javaName model.map.schema}}, {{javaName model.map.entity}}> {
+
+}

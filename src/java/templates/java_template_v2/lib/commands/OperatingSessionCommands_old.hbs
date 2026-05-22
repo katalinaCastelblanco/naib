@@ -1,0 +1,139 @@
+// this is class generated from a class specific template. Only this class is affected if the template is changed. the name of the template is the same of the name of the class
+
+package {{config.package}}.{{config.command.path}};
+
+{{> ImportsDomainServices}}
+
+import {{config.package}}.{{config.serviceInterface.path}}.{{javaName model.name}};
+import {{config.package}}.{{config.entity.path}}.ControlRecordEnt;
+import {{config.package}}.{{config.repository.path}}.ControlRecordRepository;
+import {{config.package}}.{{config.schema.path}}.ControlRecordStatusENUM;
+import {{config.base_package_path}}.common.exception.model.AmcorErrorType;
+import {{config.base_package_path}}.common.exception.model.ErrorData;
+import {{config.package}}.{{config.adaptorInterface.path}}.ControlRecordStateChangeEventEmiter;
+{{#each model.dependencies}}
+import {{../config.package}}.{{../config.adaptorInterface.path}}.{{javaName this}};
+{{/each}}
+
+public class OperatingSessionCommandsImpl implements OperatingSessionCommands {
+
+    Logger logger = LoggerFactory.getLogger(OperatingSessionCommandsImpl.class);
+
+    private final ControlRecordRepository controlRecordRepository;
+    private final ControlRecordStateChangeEventEmiter controlRecordStateChangeEventEmiter;
+    {{#each model.dependencies}}
+    private final {{javaName this}} {{camelCase this}};
+    {{/each}}
+
+    public OperatingSessionCommandsImpl(ControlRecordRepository controlRecordRepository, ControlRecordStateChangeEventEmiter controlRecordStateChangeEventEmiter{{#each model.dependencies}}, {{javaName this}} {{camelCase this}}{{#unless @last}}, {{/unless}}{{/each}}) {
+        this.controlRecordRepository = controlRecordRepository;
+        this.controlRecordStateChangeEventEmiter = controlRecordStateChangeEventEmiter;
+        {{#each model.dependencies}}
+        this.{{camelCase this}} = {{camelCase this}};
+        {{/each}}
+    }
+
+    public ControlRecordEnt createOperatingSession(ControlRecordEnt controlRecord) {
+        String controlRecordId = controlRecord.getControlRecordId();
+        logger.debug("createOperatingSession() for id: {}", controlRecordId);
+        
+        try {            
+            // Save the new record
+            ControlRecordEnt savedRecord = controlRecordRepository.save(controlRecord);
+            logger.debug("Successfully created operatingSession with id: {}", savedRecord.getControlRecordId());
+            return savedRecord;
+        } catch (Exception e) {
+            if (!(e instanceof BusinessException)) {
+                List<ErrorData> errors = new ArrayList<>();
+                errors.add(ErrorData.fromCodeAndMessage("COD-001", "Error creating operatingSession with id " + controlRecordId + ". Error: " + e.getMessage()));
+                logger.error("Error creating operatingSession with id {}", controlRecordId, e);
+                throw new BusinessException(AmcorErrorType.DATA, errors, "Error during creation", null);
+            }
+            throw e;
+        }
+    }
+
+    public Optional<ControlRecordEnt> findOperatingSessionById(String controlRecordId) {
+        logger.debug("findOperatingSessionById() for id: {}", controlRecordId);
+        
+        try {
+            Optional<ControlRecordEnt> result = controlRecordRepository.findById(controlRecordId);
+            
+            if (result.isPresent()) {
+                logger.debug("Found operatingSession with id: {}", controlRecordId);
+            } else {
+                logger.debug("No operatingSession found with id: {}", controlRecordId);
+            }
+            
+            return result;
+        } catch (Exception e) {
+            logger.error("Error retrieving operatingSession with id: {}", controlRecordId, e);
+            List<ErrorData> errors = new ArrayList<>();
+            errors.add(ErrorData.fromCodeAndMessage("COD-003", "Error retrieving operatingSession with id " + controlRecordId + ". Error: " + e.getMessage()));
+            throw new BusinessException(AmcorErrorType.HOST, errors, "Error during retrieval", null);
+        }
+    }
+
+    public ControlRecordEnt updateOperatingSession(ControlRecordEnt controlRecord) {
+        logger.debug("updateOperatingSession() for id: {}", controlRecord.getControlRecordId());
+        try {
+            // Fetch the existing ControlRecord from the database
+            String controlRecordId = controlRecord.getControlRecordId();
+            Optional<ControlRecordEnt> existingControlRecordOptional = controlRecordRepository.findById(controlRecordId);
+
+            if (existingControlRecordOptional.isPresent()) {
+                ControlRecordEnt existingRecord = existingControlRecordOptional.get();
+                
+                // Update only the fields that should be updated
+                existingRecord.setControlRecordStatus(controlRecord.getControlRecordStatus());   
+                
+                // Save the updated entity
+                ControlRecordEnt savedRecord = controlRecordRepository.save(existingRecord);
+                logger.debug("Successfully updated operatingSession with id: {}", controlRecordId);
+                return savedRecord;
+            } else {
+                List<ErrorData> errors = new ArrayList<>();
+                errors.add(ErrorData.fromCodeAndMessage("COD-001", "operatingSession with id " + controlRecordId + " not found"));
+                logger.error("operatingSession with id {} not found", controlRecordId);
+                throw new BusinessException(AmcorErrorType.DATA, errors, "ControlRecord not found", null);
+            }
+        } catch (Exception e) {
+            if (!(e instanceof BusinessException)) {
+                List<ErrorData> errors = new ArrayList<>();
+                errors.add(ErrorData.fromCodeAndMessage("COD-002", "Error updating operatingSession with id " + controlRecord.getControlRecordId() + ". Error: " + e.getMessage()));
+                logger.error("Error updating operatingSession with id {}", controlRecord.getControlRecordId(), e);
+                throw new BusinessException(AmcorErrorType.HOST, errors, "Error during update", null);
+            }
+            throw e;
+        }
+    }
+
+    public ControlRecordEnt deleteOperatingSessionById(String controlRecordId) {
+        logger.debug("deleteOperatingSession()");
+        try {
+            // Check if the record exists before attempting to delete
+            Optional<ControlRecordEnt> existingControlRecord = controlRecordRepository.findById(controlRecordId);
+            
+            if (existingControlRecord.isPresent()) {
+                // Delete the ControlRecord from the database
+                controlRecordRepository.deleteById(controlRecordId);
+                logger.debug("Successfully deleted operatingSession with id: {}", controlRecordId);
+                return existingControlRecord.get();
+            } else {
+                // If the record does not exist, throw an exception
+                List<ErrorData> errors = new ArrayList<>();
+                errors.add(ErrorData.fromCodeAndMessage("COD-001", "operatingSession with id " + controlRecordId + " not found for deletion"));
+                logger.error("operatingSession with id {} not found for deletion", controlRecordId);
+                throw new BusinessException(AmcorErrorType.DATA, errors, "ControlRecord not found", null);
+            }
+        } catch (Exception e) {
+            if (!(e instanceof BusinessException)) {
+                List<ErrorData> errors = new ArrayList<>();
+                errors.add(ErrorData.fromCodeAndMessage("COD-002", "Error deleting operatingSession with id " + controlRecordId + ". Error: " + e.getMessage()));
+                logger.error("Error deleting operatingSession with id {}", controlRecordId, e);
+                throw new BusinessException(AmcorErrorType.HOST, errors, "Error during deletion", null);
+            }
+            throw e;
+        }
+    }
+}

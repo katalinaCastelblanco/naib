@@ -1,0 +1,31 @@
+package {{config.package}}.{{config.mapper.path}};
+
+import {{config.package}}.{{config.schema.path}}.ReferenceDataEntityDTO;
+import {{config.package}}.{{config.entity.path}}.ReferenceDataEntity;
+import {{config.package}}.{{config.schema.path}}.PaymentServicesConfigurationDTO;
+import {{config.package}}.{{config.entity.path}}.PaymentServicesConfiguration;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
+
+@Mapper(componentModel = "spring")
+public interface ReferenceDataEntityMapper {
+    ReferenceDataEntityMapper INSTANCE = Mappers.getMapper(ReferenceDataEntityMapper.class);
+
+    default ReferenceDataEntity toEntity(ReferenceDataEntityDTO dto) {
+        return switch (dto) {
+            case PaymentServicesConfigurationDTO paymentServicesConfigurationDTO -> toPaymentServicesConfiguration(paymentServicesConfigurationDTO);
+            default -> throw new IllegalArgumentException("Unknown ReferenceDataEntityDTO type: " + dto.getClass().getName());
+        };
+    }
+
+    PaymentServicesConfiguration toPaymentServicesConfiguration(PaymentServicesConfigurationDTO dto);
+
+    default ReferenceDataEntityDTO toDto(ReferenceDataEntity entity) {
+        return switch (entity) {
+            case PaymentServicesConfiguration paymentServicesConfiguration -> toPaymentServicesConfigurationDTO(paymentServicesConfiguration);
+            default -> throw new IllegalArgumentException("Unknown ReferenceDataEntity type: " + entity.getClass().getName());
+        };
+    }
+
+    PaymentServicesConfigurationDTO toPaymentServicesConfigurationDTO(PaymentServicesConfiguration entity);
+}

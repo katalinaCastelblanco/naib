@@ -1,0 +1,76 @@
+# {{model.label}}
+
+{{formatDescription model.documentation}}
+
+**Name:** {{model.name}}
+
+**Functional Pattern:** {{model.pattern.name}}
+
+{{#if diagram_paths.pythonCode}}
+[Example Python API]({{diagram_paths.pythonCode}})
+
+{{/if}}
+# Diagrams
+
+{{#if diagram_paths.system_context}}
+## System Context
+
+This diagram shows the service dependencies
+
+![System Context]({{diagram_paths.system_context}})
+
+{{/if}}
+{{#if diagram_paths.overview_diagram}}
+## Service Domain Overview
+
+This diagram shows the main Business Entities within the Service. This diagram is useful to understand the scope of the service to design or implement.  
+
+![Overview Diagram]({{diagram_paths.overview_diagram}})
+
+{{/if}}
+{{#if diagram_paths.overview_diagram}}
+## API model Diagram
+
+This diagram shows the main API Operations within the Service. T
+
+![API Diagram]({{diagram_paths.api_diagram}})
+
+{{/if}}
+
+{{#if diagram_paths.component_model}}
+## Component Model
+
+This diagram shows the main components in the Service. The components contains the business logic of the service.  
+
+![Component Model]({{diagram_paths.component_model}})
+{{/if}}
+
+{{#if diagram_paths.aggregate_model}}
+## Aggregate Model
+
+This diagram shows the Service described as a BOM. 
+
+![Aggregate Model]({{diagram_paths.aggregate_model}})
+
+{{/if}}
+## Data Model
+
+This diagram shows the full data model in the Service described as a BOM. This diagram is the basis to design or generate the datamodel of the Service.  
+
+{{#if diagram_paths.data_model_simple}}
+![Data Model]({{diagram_paths.data_model_simple}})
+
+{{/if}}
+{{#if diagram_paths.data_model}}
+![Data Model]({{diagram_paths.data_model}})
+
+{{/if}}
+{{#if diagram_paths.data_model_context}}
+![Context Data Model]({{diagram_paths.data_model_context}})
+
+{{/if}}
+{{#if diagram_paths.data_schema}}
+![Data Schema]({{diagram_paths.data_schema}})
+
+{{/if}}
+

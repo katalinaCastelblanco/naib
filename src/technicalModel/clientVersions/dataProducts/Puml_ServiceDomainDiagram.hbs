@@ -1,0 +1,59 @@
+@startuml
+'https://plantuml.com/component-diagram
+left to right direction
+hide methods
+title {{model.name}}
+header Component Diagram
+
+
+{{#each entities}}
+
+entity "{{label}}" as {{name}} {{#with type}} <<{{this}}>> {{/with}} {
+    
+{{#each properties}}
+{{name}}: {{getAttributeType this}}
+{{/each}}
+}
+{{/each}}
+
+
+{{#with model.roots.controlRecord}}
+assetType *- controlRecord
+controlRecord *-- {{behaviorQualifierType}}
+
+{{#each behaviorQualifiers}}
+{{../behaviorQualifierType}} <|-- {{this.entity}}
+{{/each}}
+{{/with}}
+
+{{#with model.roots.referenceData}}
+{{#each entities}}
+{{../root}} <|-- {{this.entity}}
+{{/each}}
+{{/with}}
+
+{{#with model.roots.configuration}}
+{{#each entities}}
+{{../root}} <|-- {{this.entity}}
+{{/each}}
+{{/with}}
+
+
+{{#each entities}}
+{{#each properties}}
+{{#if (attributeType 'object' this)}}
+    {{ prepareName object}} -- {{ prepareName ../name}}
+{{/if}}
+{{#if (attributeType 'array' this)}}
+    {{ prepareName object}} -- {{ prepareName ../name}}
+{{/if}}
+{{/each}}
+{{/each}}
+
+{{#each entities}}
+{{#each dependencies}}
+{{../name}} *-- {{this}}
+{{/each}}
+{{/each}}
+                    
+@enduml

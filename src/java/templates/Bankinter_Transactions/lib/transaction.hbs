@@ -1,0 +1,101 @@
+package {{config.package}}.{{config.transactionPath}};
+
+import com.bankinter.base.amc.amcor.pt.internal.cics.transaction.DataDirection;
+import com.bankinter.base.amc.amcor.pt.internal.cics.transaction.TransactionExecutor;
+import com.bankinter.base.amc.amcor.pt.internal.cics.transaction.annotations.DataFieldDefinition;
+import com.bankinter.base.amc.amcor.pt.internal.cics.transaction.annotations.Input;
+import com.bankinter.base.amc.amcor.pt.internal.cics.transaction.annotations.Output;
+import com.bankinter.base.amc.amcor.pt.internal.cics.transaction.annotations.Transaction;
+
+
+@SuppressWarnings("unused")
+@Transaction(id="{{getTransaction model.name}}", description = "{{model.description}}")
+public class Transaction{{getTransaction model.name}} extends TransactionExecutor {
+
+
+	{{#each model.input}}
+    {{#each fields}}
+	public static final {{getFieldType type}} USER_IN_{{name}} = "{{name}}";
+    {{/each}}
+    {{/each}}
+
+	{{#each model.output}}
+    {{#each fields}}
+	public static final {{getFieldType type}} USER_OUT_{{name}} = "{{name}}";
+    {{/each}}
+    {{/each}}
+//	public static final String USER_IN_CODCLIENTE = "CODCLIENTE";
+	
+//	public static final String USER_OUT_NOME = "NOME";	
+	
+	public {{getTransaction model.name}}() {
+		super(false);
+	}
+	public {{getTransaction model.name}}(boolean recursive) {
+		super(recursive);
+	}
+	
+	// INPUTS
+	//==============
+		
+	{{#each model.input}}
+	/**
+	 * {{#if description}}{{description}}{{else}}DESCRIPTION NOT PROVIDED{{/if}}
+	 */
+	@DataFieldDefinition(direction=DataDirection.INPUT, index={{id}}, recordSize={{lines}})
+    {{#each fields}}
+	@Input(index={{id}}, name={{getTransaction ../../model.name}}.USER_IN_{{name}}, size={{size}})
+	private {{getFieldType type}} in{{name}};
+    {{/each}}
+    {{/each}}
+	
+	// OUTPUTS
+	//==============
+
+	{{#each model.output}}
+	/**
+	 * {{#if description}}{{description}}{{else}}DESCRIPTION NOT PROVIDED{{/if}}
+	 */
+	@DataFieldDefinition(direction=DataDirection.OUTPUT, index={{id}}, recordSize={{lines}})
+	{{#each fields}}
+	@Input(index={{id}}, name={{getTransaction ../../model.name}}.USER_OUT_{{name}}, size={{size}})
+	private {{getFieldType type}} {{name}};
+    {{/each}}
+    {{/each}}
+	
+	
+	/**
+	 * Numero de cliente fornecedor
+	 *
+	@DataFieldDefinition(direction=DataDirection.OUTPUT, index=1, recordSize=1)
+	@Output(name=Transaction000.USER_OUT_NOME, size=60)
+	private String nome;
+	*/
+
+	{{#each model.input}}
+    {{#each fields}}
+	public {{getFieldType type}} getIn{{name}}() {
+		return in{{name}};
+	}
+
+	public void setIn{{name}}(String in{{name}}) {
+		this.in{{name}} = in{{name}};
+	}
+    {{/each}}
+    {{/each}}
+
+
+	{{#each model.output}}
+    {{#each fields}}
+	public {{getFieldType type}} get{{name}}() {
+		return {{name}};
+	}
+
+	public void set{{name}}(String {{name}}) {
+		this.{{name}} = {{name}};
+	}
+    {{/each}}
+    {{/each}}
+
+	}
+}

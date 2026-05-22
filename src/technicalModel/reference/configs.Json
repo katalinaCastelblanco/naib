@@ -1,0 +1,7 @@
+{
+    "exportMarkupFolder": "local/",
+    "debug": false,
+    "pumlFolder": "pumls/",
+    "javaTemplateFolder": "src/technicalModel/templates/java_application_GenAI_v1",
+    "clientVersionPath": "src/technicalModel/clientVersions/base"
+}

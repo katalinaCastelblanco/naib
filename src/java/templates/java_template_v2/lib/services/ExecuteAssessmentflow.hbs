@@ -1,0 +1,78 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// import entities
+import {{config.package}}.{{config.entity.path}}.{{entityName "Test"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "ControlRecord"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+import {{config.package}}.{{config.schema.path}}.ControlRecordStatusENUM;
+import {{config.package}}.{{config.schema.path}}.TestStatusENUM;
+import {{config.package}}.{{config.entity.path}}.{{entityName "EvaluateTestInput"}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName 'EvaluateTest'}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName 'ExecuteAssessmentFlow'}};
+
+// import services and commands
+import {{config.package}}.{{config.commandInterface.path}}.AssessmentCommand;
+
+ 
+public class {{domainServiceName model.name}} implements {{domainServiceInterfaceName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);
+
+	private final {{domainServiceInterfaceName 'EvaluateTest'}} evaluateTest;
+	private final AssessmentCommand assessmentCommand;
+
+	public {{domainServiceName model.name}}({{domainServiceInterfaceName 'EvaluateTest'}} evaluateTest, AssessmentCommand assessmentCommand) {
+		this.evaluateTest = evaluateTest;
+		this.assessmentCommand = assessmentCommand;
+	}
+
+	public {{entityName "ControlRecord"}}  execute({{entityName "ControlRecord"}} controlRecord) {
+		logger.debug("ExecuteAssessmentFlow.execute()");
+
+		boolean availableTests;
+
+		do {
+			if (controlRecord.getControlRecordStatus() == ControlRecordStatusENUM.IN_PROGRESS) {
+				controlRecord = processInProgress(controlRecord);
+			} 
+
+			availableTests = hasAvailableTests(controlRecord);
+		} while (availableTests);
+
+		return controlRecord;
+	}
+
+	private {{entityName "ControlRecord"}} processInProgress({{entityName "ControlRecord"}} controlRecord) {
+		for ({{entityName "Test"}} test : controlRecord.getTests()) {
+			if (test.getTestStatus() == TestStatusENUM.REQUESTED) {
+				{{entityName "EvaluateTestInput"}} evaluateTestInput = new {{entityName "EvaluateTestInput"}}(test, controlRecord.getContextData(), controlRecord.getAssetType());
+				
+				test = this.evaluateTest.execute(evaluateTestInput);
+
+				if (test.getTestStatus() == TestStatusENUM.FAILED && test.getStopOnFailing()) {
+					controlRecord.setControlRecordStatus(ControlRecordStatusENUM.FAILED);
+				}
+
+				this.assessmentCommand.update{{entityName "ControlRecord"}}(controlRecord);
+			}
+		}
+
+		controlRecord = this.assessmentCommand.recalculateAssessmentFlow(controlRecord);
+	
+		return controlRecord;
+	}
+
+	private boolean hasAvailableTests({{entityName "ControlRecord"}} controlRecord) {
+		return this.assessmentCommand.getTestIndexByStatus(controlRecord, TestStatusENUM.REQUESTED) >= 0;
+	}
+	
+	/* ------- Documentation Provided -------------
+	{{#with model}}    
+	Documentation: {{documentation}}
+	{{/with}}
+	*/
+
+}

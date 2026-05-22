@@ -1,0 +1,74 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// entities
+import {{config.package}}.{{config.entity.path}}.{{entityName "ControlRecord"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "State"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+
+
+// services
+import {{config.package}}.{{config.service.path}}.GetContextData;
+// command
+import {{config.package}}.{{config.command.path}}.CreateState;
+ 
+public class {{domainServiceName model.name}} implements {{domainServiceInterfaceName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);
+	
+	private final CreateState createState;
+	
+	private final GetContextData getContextData;
+	
+
+	// Constructor
+	public {{domainServiceName model.name}}(CreateState createState, GetContextData getContextData) {
+		this.createState =  createState;
+		this.getContextData =  getContextData;
+	}
+
+	public {{entityName "ControlRecord"}} execute({{entityName "AssetType"}} assetType) {
+
+		final boolean PROXY_MODE = true; 
+
+		// this services initiates a facility
+		
+		//    if the service is in proxy mode, this means it has to retrieve the data from the master systems
+		//         - call GetContextData to retrieve the configuration and the information from the master system
+		//         - create an instance of the control record : ControlRecord controlRecord = new ControlRecord()
+		//         - complete the structure of the control record adding the assetType and the Fulfillments
+		//         - Persist the instance of the control Record in the Control Record Repository using the CreateFacility Command
+		//         - Return the Control Record 
+		//    if the service is not proxy mode, THE LOGIC IS NOT IMPLEMENTED YET!!
+		//	
+
+	
+		{{entityName "ContextData"}} contextData = this.getContextData.execute(assetType);
+		{{entityName "State"}} state = new {{entityName "State"}}();
+		state.setAssetType(assetType);
+
+
+		/* Example of implementation..... Create Properties and add them to the control record from the info retreved in the ContextData service
+		for (state : contextData.getAltamiraCurrentAccount().getAccountTransactions()) {
+			BqFinancialTransaction financialTransaction = new BqFinancialTransaction();
+			financialTransaction.setTransactionDate(financialTransaction.getTransactionDate());
+			financialTransaction.setValueDate(financialTransaction.getValueDate());
+			... etc...
+
+
+			state.addIndicators(....get());
+		}
+
+	
+		*/
+
+		// we use the command to create and persist the directory entry
+		{{entityName "ControlRecord"}}  newControlRecord = this.createState.execute(state);
+
+		return newControlRecord;
+
+	}
+
+}

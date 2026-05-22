@@ -1,0 +1,63 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// entities
+import {{config.package}}.{{config.entity.path}}.{{entityName "ControlRecord"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+
+// services
+import {{config.package}}.{{config.serviceInterface.path}}.InitiateFacility;
+
+// repositories
+import {{config.package}}.{{config.repository.path}}.ControlRecordRepository;
+ 
+public class RetrieveFacilityImpl {
+
+	private static final Logger logger = LoggerFactory.getLogger(RetrieveFacilityImpl.class);
+
+	private final ControlRecordRepository controlRecordRepository;
+	private final InitiateFacility initiateFacility;
+
+	// Constructor
+	public RetrieveFacilityImpl(ControlRecordRepository controlRecordRepository, InitiateFacility initiateFacility) {
+		this.controlRecordRepository = controlRecordRepository;
+		this.initiateFacility = initiateFacility;
+	}
+
+	public {{entityName "ControlRecord"}} execute({{entityName "AssetType"}} assetType) {
+	
+		final boolean PROXY_MODE = true; 
+
+		// this services retrieves a Facility instance from the control record repository
+		// if the record exists, it is returned
+		// if the record does not exists:
+		//    if the service is in proxy mode, this means it has to retrieve the data from the master systems
+		//         - call InitiateFacility to retrieve the information from Masters and create the control record
+		//    if the service is not proxy mode, return null
+		//
+
+		// start update for this service query requirements
+		String controlRecordId = assetType.getAccountNumber();
+		Optional<{{entityName "ControlRecord"}}> controlRecord = controlRecordRepository.findById(controlRecordId);
+
+
+		if (controlRecord.isEmpty()) {
+			if (!PROXY_MODE) {
+				return null;
+			}
+		} else {
+			return controlRecord.get();
+		};
+
+
+		// logic that will happen if the Service is in Proxy Model. We call 
+
+		// ControlRecord newControlRecord = this.initiateFacility.execute(assetType);
+		{{entityName "ControlRecord"}} newControlRecord = new {{entityName "ControlRecord"}}();
+
+		return newControlRecord;
+
+	}
+
+}

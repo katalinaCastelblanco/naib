@@ -1,0 +1,79 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// entities
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "ControlRecord"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "Facility"}};
+import {{config.package}}.{{config.repository.path}}.ControlRecordRepository;
+
+//commands
+import {{config.package}}.{{config.command.path}}.CreateFacility;
+
+// services
+import {{config.package}}.{{config.serviceInterface.path}}.GetContextData;
+import {{config.package}}.{{config.serviceInterface.path}}.InitiateFacility;
+
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName model.name}};
+
+public class {{domainServiceName model.name}} implements {{domainServiceInterfaceName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);
+	
+	private final ControlRecordRepository controlRecordRepository;
+	private final CreateFacility createFacility;	
+	private final GetContextData getContextData;
+	
+
+	// Constructor
+	public {{domainServiceName model.name}}(ControlRecordRepository controlRecordRepository, CreateFacility createFacility, GetContextData getContextData) {
+		this.controlRecordRepository = controlRecordRepository;
+		this.createFacility =  createFacility;
+		this.getContextData =  getContextData;
+	}
+
+	public {{entityName "ControlRecord"}} execute({{entityName "AssetType"}} assetType) {
+		logger.debug("InitiateFacility.execute()");
+		final boolean PROXY_MODE = true; 
+
+		// this services initiates a facility
+		
+		//    if the service is in proxy mode, this means it has to retrieve the data from the master systems
+		//         - call GetContextData to retrieve the configuration and the information from the master system
+		//         - create an instance of the control record : ControlRecord controlRecord = new ControlRecord()
+		//         - complete the structure of the control record adding the assetType and the Fulfillments
+		//         - Persist the instance of the control Record in the Control Record Repository using the CreateFacility Command
+		//         - Return the Control Record 
+		//    if the service is not proxy mode, THE LOGIC IS NOT IMPLEMENTED YET!!
+		//	
+
+	
+		{{entityName "ContextData"}} contextData = this.getContextData.execute(assetType);
+		{{entityName "Facility"}} facility = new {{entityName "Facility"}}();
+
+
+		/* Example of implementation..... Create Properties and add them to the control record from the info retreved in the ContextData service
+		for (financialTransaction : contextData.getAltamiraCurrentAccount().getAccountTransactions()) {
+			BqFinancialTransaction financialTransaction = new BqFinancialTransaction();
+			financialTransaction.setTransactionDate(financialTransaction.getTransactionDate());
+			financialTransaction.setValueDate(financialTransaction.getValueDate());
+			... etc...
+
+
+			facility.addFulfillment(financialTransaction.get());
+		}
+
+		
+		*/
+
+		// we use the command to create and persist the directory entry
+		// ControlRecord newControlRecord = this.createFacility.execute(facility.get());
+		{{entityName "ControlRecord"}} newControlRecord = new {{entityName "ControlRecord"}}();
+
+		return newControlRecord;
+
+	}
+
+}

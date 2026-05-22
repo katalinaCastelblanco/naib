@@ -1,0 +1,46 @@
+@Operation(
+    description = "{{documentation}}",
+    tags = { {{#each tags}}"{{name}}"{{#unless @last}}, {{/unless}}{{/each}} }
+)
+@GetMapping("/{{path.path}}")
+{{#if outSchema}}
+public ResponseEntity<{{javaName outSchema}}> {{camelCase operationId}}(
+    {{#each filter}}
+    {{#if (isQueryParamRequired ../path.allQueryParams this)}}
+    @RequestParam(value = "{{this}}") @NotNull(message = "{{this}} cannot be null") final {{getParamType this}} {{this}}{{#unless @last}},{{/unless}}
+    {{else}}
+    @RequestParam(value = "{{this}}", required = false) final {{getParamType this}} {{this}}{{#unless @last}},{{/unless}}
+    {{/if}}
+    {{/each}}
+    {{#if path.crPathParam}}
+    , @PathVariable("{{path.crPathParam}}") @NotBlank(message = "{{path.crPathParam}} must not be blank") @NotNull(message = "{{path.crPathParam}} cannot be null") final String {{path.crPathParam}}{{#if path.bqPathParam}},{{/if}}
+    {{/if}}
+    {{#if path.bqPathParam}}
+    @PathVariable("{{path.bqPathParam}}") @NotBlank(message = "{{path.bqPathParam}} must not be blank") @NotNull(message = "{{path.bqPathParam}} cannot be null") final String {{path.bqPathParam}}{{#if filter}},{{/if}}
+    {{/if}}
+) {
+    logger.debug("{{javaName service.name}}Controller");
+    
+    {{javaName inSchema}} {{camelCase inSchema}} = new {{javaName inSchema}}({{#each path.allQueryParams}}{{#if (includes ../filter this.name)}}{{this.name}}{{else}}null{{/if}}{{#unless @last}}, {{/unless}}{{/each}});
+
+    return ResponseEntity.ok(this.{{service.name}}.execute({{camelCase inSchema}}{{#if path.crPathParam}},{{path.crPathParam}}{{/if}}{{#if path.bqPathParam}}, {{path.bqPathParam}}{{/if}}));
+}
+{{/if}}
+
+{{#if outSchemaList}}
+public ResponseEntity<List<{{javaName outSchemaList}}>> {{camelCase operationId}}(
+    {{#each filter}}
+    {{#if (isQueryParamRequired ../path.allQueryParams this)}}
+    @RequestParam(value = "{{this}}") @NotNull(message = "{{this}} cannot be null") final {{getParamType this}} {{this}}{{#unless @last}},{{/unless}}
+    {{else}}
+    @RequestParam(value = "{{this}}", required = false) final {{getParamType this}} {{this}}{{#unless @last}},{{/unless}}
+    {{/if}}
+    {{/each}}
+) {
+    logger.debug("{{javaName service.name}}Controller");
+
+    {{javaName inSchema}} {{camelCase inSchema}} = new {{javaName inSchema}}({{#each path.allQueryParams}}{{#if (includes ../filter this.name)}}{{this.name}}{{else}}null{{/if}}{{#unless @last}}, {{/unless}}{{/each}});
+
+    return ResponseEntity.ok(this.{{service.name}}.execute({{camelCase inSchema}}{{#if path.crPathParam}},{{path.crPathParam}}{{/if}}{{#if path.bqPathParam}}, {{path.bqPathParam}}{{/if}}));
+}
+{{/if}}

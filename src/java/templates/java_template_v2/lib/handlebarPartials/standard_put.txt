@@ -1,0 +1,17 @@
+@Operation(
+    description = "{{documentation}}",
+    tags = { {{#each tags}}"{{name}}"{{#unless @last}}, {{/unless}}{{/each}} }
+    )
+@PutMapping("/{{path.path}}")
+public ResponseEntity<{{javaName outSchema}}> {{camelCase operationId}}(
+    @Valid @RequestBody final {{javaName inSchema}} {{camelCase inSchema}}{{#if path.crPathParam}},{{/if}}
+    {{#if path.crPathParam}}
+    @PathVariable("{{path.crPathParam}}") @NotBlank(message = "{{path.crPathParam}} must not be blank") @NotNull(message = "{{path.crPathParam}} cannot be null") final String {{path.crPathParam}}    {{/if}}{{#if path.bqPathParam}},{{/if}}
+    {{#if path.bqPathParam}}
+    @PathVariable("{{path.bqPathParam}}") @NotBlank(message = "{{path.bqPathParam}} must not be blank") @NotNull(message = "{{path.bqPathParam}} cannot be null") final String {{path.bqPathParam}}
+    {{/if}}
+    ) {
+    logger.debug("{{javaName service.name}}Controller");    
+
+    return ResponseEntity.ok(this.{{service.name}}.execute({{camelCase inSchema}}{{#if path.crPathParam}}, {{path.crPathParam}}{{/if}}{{#if path.bqPathParam}}, {{path.bqPathParam}}{{/if}}));
+}

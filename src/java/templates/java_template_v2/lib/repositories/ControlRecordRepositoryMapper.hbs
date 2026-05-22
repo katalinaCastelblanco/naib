@@ -1,0 +1,23 @@
+package {{config.package}}.{{config.repositoryMapper.path}};
+
+import org.mapstruct.Mapper;
+import {{config.package}}.{{config.queryEntity.path}}.{{model.queryEntity}};
+import {{config.package}}.{{config.entity.path}}.{{model.entity}};
+import {{config.base_package_path}}.common.data.mapper.EntityDomainMapper;
+import {{config.package}}.{{config.queryEntity.path}}.{{queryEntityName 'ControlRecord'}};
+{{#if (isEqual model.root.technicalPattern 'SpringbootSQL')}}import {{config.package}}.{{config.queryEntity.path}}.{{queryEntityName model.root.behaviorQualifierType}};{{/if}}
+import {{config.package}}.{{config.entity.path}}.{{entityName 'ControlRecord'}};
+{{#if (isEqual model.root.technicalPattern 'SpringbootSQL')}}import {{config.package}}.{{config.entity.path}}.{{entityName model.root.behaviorQualifierType}};{{/if}}
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.factory.Mappers;   
+import java.util.List;
+
+{{#if (isEqual model.root.technicalPattern 'SpringbootSQL')}}
+@Mapper(componentModel = "spring", uses = { {{repositoryMapperName model.root.behaviorQualifierType}}.class})
+{{else}}
+@Mapper(componentModel = "spring")
+{{/if}}
+public interface {{model.mapper}} extends EntityDomainMapper<{{model.entity}}, {{model.queryEntity}}> {
+
+}

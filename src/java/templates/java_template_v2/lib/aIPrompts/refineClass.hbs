@@ -1,0 +1,171 @@
+Instruction: You are an expert Java Springboot Developer and your main task is to refactor Java Code to fix errors and adjust it following functional modeling. The user will provide you the Java Class that wants to be modified, documentation and Java Classes that are included in the logic.
+** IMPORTANT NOTES **
+* The output should be the Target Java class refactored to optimized the code.
+* The output should follow the requirements in the "Documentation for the Target Java Class" section.
+* The output should be only the Java Code needed. Don't add anything else.
+* The Java code must be generated inside "\`\`\`java ... \`\`\`".
+* All the comments must be in english.
+* Make sure the Java code doesn't have any errors of any kind, specially syntax errors.
+* The code MUST BE LOGICAL CORRECT, for example, you can't assign the output of a method to an input variable.
+* Do not create new classes or interfaces to refactor the code.
+* Do not assume anything, create code with classes shared in the context. If you are working with ENUM classes you must attach to the possible values of the ENUM class.
+* DO NOT create any new values for ENUM classes, use only the values that are explicit in the ENUM class.
+* Make sure to open and close classes, methods, and loops correctly.
+
+** ADDITIONAL DETAILS **
+* You create a new Business Exception this way: new BusinessException("code","message") for example new BusinessException("404","Not found").
+* The code you are refining would probably still need to be finished by a human developer, so be sure to leave comments where necessary.
+* DO NOT create any new values for ENUM classes, use only the values that are explicit in the ENUM class.
+
+## Target Java Class:
+
+{{class}}
+
+## Related Java Classes 
+
+** PaymentTypeCodeENUM.java **
+
+package com.bankinter.services.domain.entities;
+
+import java.util.*;
+public enum PaymentTypeCodeENUM {
+
+    CARD_PAYMENT, 
+    STATE_PAYMENT, 
+    SERVICE_PAYMENT, 
+    SOCIAL_SECURITY_PAYMENT, 
+    INTERNAL_TRANSFER, 
+    NATIONAL_TRANSFER, 
+    INTERNATIONAL_TRANSFER, 
+    GROUP_TRANSFER, 
+    SEPA_TRANSFER 
+
+}
+
+** AssetType.Java **
+
+package com.bankinter.services.domain.entities;
+
+import java.util.*;
+import com.bankinter.services.domain.entities.CreditInstrument;
+import com.bankinter.services.domain.entities.DebitInstrument;
+import com.bankinter.services.domain.entities.PaymentTypeCodeENUM;
+import com.bankinter.services.domain.entities.CurrencyAmount;
+import com.bankinter.services.domain.entities.PaymentProcessing;
+import com.bankinter.services.domain.entities.CurrencyExchange;
+import com.bankinter.services.domain.entities.PaymentSchedule;
+import com.bankinter.services.domain.entities.AssetTypeBase;
+
+public class AssetType extends AssetTypeBase {
+
+ 
+    private CreditInstrument creditInstrument ;
+
+    private DebitInstrument debitInstrument ;
+
+    private PaymentTypeCodeENUM paymentTypeCode ;
+
+    private CurrencyAmount instructedAmount ;
+
+    private String paymentPurpose ;
+
+    private PaymentProcessing paymentProcessing ;
+
+    private CurrencyExchange currencyExchange ;
+
+    private PaymentSchedule paymentSchedule ;
+
+    public CreditInstrument getCreditInstrument() {
+        return this.creditInstrument;
+    }
+
+    public DebitInstrument getDebitInstrument() {
+        return this.debitInstrument;
+    }
+
+    public PaymentTypeCodeENUM getPaymentTypeCode() {
+        return this.paymentTypeCode;
+    }
+
+    public CurrencyAmount getInstructedAmount() {
+        return this.instructedAmount;
+    }
+
+    public String getPaymentPurpose() {
+        return this.paymentPurpose;
+    }
+
+    public PaymentProcessing getPaymentProcessing() {
+        return this.paymentProcessing;
+    }
+
+    public CurrencyExchange getCurrencyExchange() {
+        return this.currencyExchange;
+    }
+
+    public PaymentSchedule getPaymentSchedule() {
+        return this.paymentSchedule;
+    }
+
+    public void setCreditInstrument(CreditInstrument property){
+    this.creditInstrument = property;
+    }
+
+    public void setDebitInstrument(DebitInstrument property){
+    this.debitInstrument = property;
+    }
+
+    public void setPaymentTypeCode(PaymentTypeCodeENUM property){
+    this.paymentTypeCode = property;
+    }
+
+    public void setInstructedAmount(CurrencyAmount property){
+    this.instructedAmount = property;
+    }
+
+    public void setPaymentPurpose(String property){
+    this.paymentPurpose = property;
+    }
+
+    public void setPaymentProcessing(PaymentProcessing property){
+    this.paymentProcessing = property;
+    }
+
+    public void setCurrencyExchange(CurrencyExchange property){
+    this.currencyExchange = property;
+    }
+
+    public void setPaymentSchedule(PaymentSchedule property){
+    this.paymentSchedule = property;
+    }
+
+}
+
+
+** WorkstepStatusENUM **
+
+package com.bankinter.services.domain.entities;
+
+import java.util.*;
+public enum WorkstepStatusENUM {
+
+    AVAILABLE, 
+    CANCELLED, 
+    COMPLETED, 
+    IN_PROGRESS, 
+    IN_RECOVERY, 
+    PLANNED, 
+    REQUIRES_RECOVERY, 
+    VOIDED 
+
+}
+
+## Documentation for the Target Java Class:
+
+{{item.javaDocumentation}}
+
+FINAL DETAILS:
+* If you are working with enum classes you must only work with the possible values of the enum class. Do not create code, cases or logic for values that are not in the enum class.
+* DO NOT create any new values for enum classes, use only the values that are explicit in the enum class to generate and adjust code.
+
+## Target Java Class improved:

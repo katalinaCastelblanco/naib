@@ -1,0 +1,2373 @@
+{
+   "Catalog": {
+      "documentation": "Capture and maintain reference information about some type of entity.",
+      "controlRecord": {
+         "genericArtifact": "directoryEntry",
+         "commands": [
+            {
+               "name": "controlRecordCommand",
+               "label": "Control Record Commands",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "controlRecord"
+            }
+         ]
+      },
+      "behaviorQualifierType": "property",
+      "assetType": "assetType",
+      "configurations": [
+         "catalogConfigurations",
+         "classification"
+      ],
+      "domainServices": [],
+      "actionTerms": {
+         "Control": {
+            "service": "controlDirectoryEntry",
+            "inSchema": "controlDirectoryEntryRequest",
+            "outSchema": "controlRecord"
+         },
+         "Exchange": {
+            "service": "exchangeDirectoryEntry",
+            "inSchema": "exchangeDirectoryEntryRequest",
+            "outSchema": "controlRecord"
+         },
+         "Execute": {
+            "service": "executeDirectoryEntry",
+            "inSchema": "executeDirectoryEntryRequest",
+            "outSchema": "controlRecord"
+         },
+         "Register": {
+            "service": "registerDirectoryEntry",
+            "inSchema": "directoryEntryInput",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestDirectoryEntry",
+            "inSchema": "directoryEntryRequest",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveDirectoryEntry",
+            "outSchema": "controlRecord"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllDirectoryEntries",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "directoryEntryItem"
+         },
+         "Update": {
+            "service": "updateDirectoryEntry",
+            "inSchema": "directoryEntryInput",
+            "outSchema": "controlRecord"
+         }
+      },
+      "actionTermsForBq": {
+         "Control": {
+            "service": "controlProperty",
+            "inSchema": "controlPropertyRequest",
+            "outSchema": "property"
+         },
+         "Exchange": {
+            "service": "exchangeProperty",
+            "inSchema": "exchangePropertyRequest",
+            "outSchema": "property"
+         },
+         "Execute": {
+            "service": "executeProperty",
+            "inSchema": "executePropertyRequest",
+            "outSchema": "property"
+         },
+         "Register": {
+            "service": "registerProperty",
+            "inSchema": "registerPropertyRequest",
+            "outSchema": "property"
+         },
+         "Update": {
+            "service": "updateProperty",
+            "inSchema": "property",
+            "outSchema": "property"
+         },
+         "Request": {
+            "service": "requestProperty",
+            "inSchema": "propertyRequest",
+            "outSchema": "property"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllProperties",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "property"
+         },
+         "Retrieve": {
+            "service": "retrieveProperty",
+            "outSchema": "property"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Assess": {
+      "documentation": "To test or assess an entity, possibly against some formal qualification or certification requirement. Examples: Perform regulatory tests on a proposed financial transaction and check a new offer conforms to an existing contractual agreement. ",
+      "controlRecord": {
+         "genericArtifact": "assessment",
+         "commands": [
+            {
+               "name": "assessmentCommand",
+               "label": "AssessmentCommand",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "controlRecord"
+            }
+         ]
+      },
+      "behaviorQualifierType": "test",
+      "assetType": "assetType",
+      "configurations": [
+         "assessmentConfigurations",
+         "classification"
+      ],
+      "domainServices": [
+         "aggregateTestResults",
+         "evaluateTest",
+         "createAssessmentStructure",
+         "executeAssessment"
+      ],
+      "actionTerms": {
+         "Execute": {
+            "service": "executeAssessment",
+            "inSchema": "executeAssessmentRequest",
+            "outSchema": "controlRecord"
+         },
+         "Evaluate": {
+            "service": "evaluateAssessment",
+            "inSchema": "assetType",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveAssessment",
+            "outSchema": "controlRecord"
+           
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllAssessments",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "assessmentItem"
+         },
+         "Update": {
+            "service": "updateAssessment",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         },
+         "Exchange": {
+            "service": "exchangeAssessment",
+            "inSchema": "exchangeAssessmentRequest",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestAssessment",
+            "inSchema": "assessmentRequest",
+            "outSchema": "controlRecord"
+         },
+         "Grant": {
+            "service": "grantAssessment",
+            "inSchema": "grantAssessmentRequest",
+            "outSchema": "controlRecord"
+         }
+      },
+      "actionTermsForBq": {
+         "Retrieve": {
+            "service": "retrieveTest",
+            "outSchema": "test"
+         },
+         "Request": {
+            "service": "requestTest",
+            "inSchema": "testRequest",
+            "outSchema": "test"
+         },
+         "Grant": {
+            "service": "grantTest",
+            "inSchema": "grantTestRequest",
+            "outSchema": "test"
+         },
+         "Update": {
+            "service": "updateTest",
+            "inSchema": "test",
+            "outSchema": "test"
+         },
+         "Exchange": {
+            "service": "exchangeTest",
+            "inSchema": "exchangeTestRequest",
+            "outSchema": "test"
+         },
+         "Execute": {
+            "service": "executeTest",
+            "inSchema": "executeTestRequest",
+            "outSchema": "test"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Analyze": {
+      "documentation": "Analyze the performance or behavior of some on-going activity or entity. Examples: Provide behavioral insights and analysis into customer behavior and analyze financial market activity in order to identify opportunities, define pricing and evaluate risks. Analyze the performance or behavior of some on-going activity or entity. Examples: Provide behavioral insights and analysis into customer behavior and analyze financial market activity in order to identify opportunities, define pricing and evaluate risks. ",
+      "controlRecord": {
+         "genericArtifact": "analysis",
+         "commands": [
+            {
+               "name": "createAnalysis",
+               "label": "Create Analysis Control Record",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "analysis"
+            }
+         ]
+      },
+      "behaviorQualifierType": "algorithm",
+      "assetType": "assetType",
+      "configurations": [
+         "analysisConfigurations",
+         "classification"
+      ],
+      "domainServices": [],
+      "actionTerms": {
+         "Evaluate": {
+            "service": "evaluateAnalysis",
+            "inSchema": "assetType",
+            "outSchema": "controlRecord"
+         },
+         "Update": {
+            "service": "updateAnalysis",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         },
+         "Execute": {
+            "service": "executeAnalysis",
+            "inSchema": "executeAnalysisRequest",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestAnalysis",
+            "inSchema": "analysisRequest",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveAnalysis",
+            "outSchema": "controlRecord"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllAnalysiss",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "analysisItem"
+         }
+      },
+      "actionTermsForBq": {
+         "Update": {
+            "service": "updateAlgorithm",
+            "inSchema": "algorithm",
+            "outSchema": "algorithm"
+         },
+         "Execute": {
+            "service": "executeAlgorithm",
+            "inSchema": "executeAlgorithmRequest",
+            "outSchema": "algorithm"
+         },
+         "Request": {
+            "service": "requestAlgorithm",
+            "inSchema": "algorithmRequest",
+            "outSchema": "algorithm"
+         },
+         "Retrieve": {
+            "service": "retrieveAlgorithm",
+            "outSchema": "algorithm"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllAlgorithms",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "algorithm"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Process": {
+      "documentation": "Complete work tasks following a defined procedure in support of general office activities and product and service delivery. Example: Process the evaluation and completion of customer offers.",
+      "controlRecord": {
+         "genericArtifact": "procedure",
+         "commands": [
+            {
+               "name": "procedureCommand",
+               "label": "procedureCommand",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "controlRecord"
+            }
+         ]
+      },
+      "behaviorQualifierType": "workstep",
+      "assetType": "assetType",
+      "contextDataService": "getContextDataProcess",
+      "configurations": [
+         "processConfigurations",
+         "classification"
+      ],
+      "domainServices": [
+         "createProcedureStructure",
+         "executeWorkFlow",
+         "executeRecoveryFlow",
+         "executeWorkstep",
+   
+         "getContextDataProcess"
+      ],
+      "actionTerms": {
+         "Exchange": {
+            "service": "exchangeProcedure",
+            "inSchema": "exchangeProcedureRequest",
+            "outSchema": "controlRecord"
+         },
+         "Initiate": {
+            "service": "initiateProcedure",
+            "inSchema": "initiateProcedureRequest",
+            "outSchema": "controlRecord"
+         },
+         "Update": {
+            "service": "updateProcedure",
+            "inSchema": "procedureInput",
+            "outSchema": "controlRecord"
+         },
+         "Execute": {
+            "service": "executeProcedure",
+            "inSchema": "executeProcedureRequest",
+            "outSchema": "controlRecord"
+         },
+         "Control": {
+            "service": "controlProcedure",
+            "inSchema": "controlProcedureRequest",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveProcedure",
+            "outSchema": "controlRecord"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllProcedures",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "procedureItem"
+         },
+         "Request": {
+            "service": "requestProcedure",
+            "inSchema": "procedureRequest",
+            "outSchema": "controlRecord"
+         }
+      },
+      "actionTermsForBq": {
+         "Update": {
+            "service": "updateWorkstep",
+            "inSchema": "workstep",
+            "outSchema": "workstep"
+         },
+         "Control": {
+            "service": "controlWorkstep",
+            "inSchema": "controlWorkstepRequest",
+            "outSchema": "workstep"
+         },
+         "Retrieve": {
+            "service": "retrieveWorkstep",
+            "outSchema": "workstep"
+         },
+         "Exchange": {
+            "service": "exchangeWorkstep",
+            "inSchema": "exchangeWorkstepRequest",
+            "outSchema": "workstep"
+         },
+         "Execute": {
+            "service": "executeWorkstep",
+            "inSchema": "executeWorkstepInput",
+            "outSchema": "workstep"
+         },
+         "Request": {
+            "service": "requestWorkstep",
+            "inSchema": "workstepRequest",
+            "outSchema": "workstep"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Fulfill": {
+      "documentation": "Fulfill any scheduled and ad-hoc obligations under a service arrangement,within a Service Domains. For example, perform the scheduled (e.g. statements, standing orders) and ad-hoc/requested (e.g. balance inquiries, fund transfers) fulfillment tasks for a customer current account facility. ",
+      "controlRecord": {
+         "genericArtifact": "facility",
+         "commands": [
+            {
+               "name": "controlRecordCommand",
+               "label": "Control Record Commands",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "controlRecord"
+            }
+         ]
+      },
+      "behaviorQualifierType": "fulfillment",
+      "assetType": "assetType",
+      "domainServices": [],
+      "configurations": [],
+      "actionTerms": {
+         "Control": {
+            "service": "controlFacility",
+            "inSchema": "controlFacilityRequest",
+            "outSchema": "controlRecord"
+         },
+         "Initiate": {
+            "service": "initiateFacility",
+            "inSchema": "initiateFacilityRequest",
+            "outSchema": "controlRecord"
+         },
+         "Execute": {
+            "service": "executeFacility",
+            "inSchema": "executeFacilityRequest",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestFacility",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveFacility",
+            "outSchema": "controlRecord"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllFacilities",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "facilityItem"
+         },
+         "Update": {
+            "service": "updateFacility",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         },
+         "Exchange": {
+            "service": "exchangeFacility",
+            "inSchema": "exchangeFacilityRequest",
+            "outSchema": "controlRecord"
+         }
+      },
+      "actionTermsForBq": {
+         "Control": {
+            "service": "controlFulfillment",
+            "inSchema": "controlFulfillmentRequest",
+            "outSchema": "fulfillment"
+         },
+         "Execute": {
+            "service": "executeFulfillment",
+            "inSchema": "fulfillmentRequest",
+            "outSchema": "fulfillment"
+         },
+         "Request": {
+            "service": "requestFulfillment",
+            "inSchema": "fulfillmentRequest",
+            "outSchema": "fulfillment"
+         },
+         "Retrieve": {
+            "service": "retrieveFulfillment",
+            "outSchema": "fulfillment"
+         },
+         "Update": {
+            "service": "updateFulfillment",
+            "inSchema": "fulfillment",
+            "outSchema": "fulfillment"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllFulfillments",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "fulfillment"
+         },
+         "Exchange": {
+            "service": "exchangeFulfillment",
+            "inSchema": "exchangeFulfillmentRequest",
+            "outSchema": "fulfillment"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Transact": {
+      "documentation": "Execute a well-bounded financial transaction/task, typically involving largely automated/structured fulfillment processing. Example: Execute a payment transaction. ",
+      "controlRecord": {
+         "genericArtifact": "transaction",
+         "commands": [
+            {
+               "name": "createTransaction",
+               "label": "Create Transaction",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "transaction"
+            },
+            {
+               "name": "transactionCommands",
+               "label": "Transaction Commands",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "transaction"
+            }
+         ]
+      },
+      "behaviorQualifierType": "task",
+      "assetType": "assetType",
+      "configurations": [
+         "transactionConfigurations",
+         "classification"
+      ],
+      "domainServices": [
+         "executeTransactionFlow",
+         "executeTransactionRecoveryFlow",
+         "executeTask"
+      ],
+      "actionTerms": {
+         "Control": {
+            "service": "controlTransaction",
+            "inSchema": "controlTransactionRequest",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveTransaction",
+            "outSchema": "controlRecord"
+         },
+         "Initiate": {
+            "service": "initiateTransaction",
+            "inSchema": "initiateTransactionRequest",
+            "outSchema": "controlRecord"
+         },
+         "Update": {
+            "service": "updateTransaction",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         },
+         "Exchange": {
+            "service": "exchangeTransaction",
+            "inSchema": "exchangeTransactionRequest",
+            "outSchema": "controlRecord"
+         },
+         "Execute": {
+            "service": "executeTransaction",
+            "inSchema": "executeTransactionRequest",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestTransaction",
+            "inSchema": "transactionRequest",
+            "outSchema": "controlRecord"
+         }
+      },
+      "actionTermsForBq": {
+         "Update": {
+            "service": "updateTask",
+            "inSchema": "task",
+            "outSchema": "task"
+         },
+         "Control": {
+            "service": "controlTask",
+            "inSchema": "controlTaskRequest",
+            "outSchema": "task"
+         },
+         "Exchange": {
+            "service": "exchangeTask",
+            "inSchema": "exchangeTaskRequest",
+            "outSchema": "task"
+         },
+         "Execute": {
+            "service": "executeTask",
+            "inSchema": "executeTaskRequest",
+            "outSchema": "task"
+         },
+         "Request": {
+            "service": "requestTask",
+            "inSchema": "taskRequest",
+            "outSchema": "task"
+         },
+         "Retrieve": {
+            "service": "retrieveTask",
+            "outSchema": "task"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "AgreeTerms": {
+      "documentation": "Maintain the terms and conditions that apply to a commercial relationship. Example: Define and maintain the terms govering the contratcual relationship with a customer.",
+      "controlRecord": {
+         "genericArtifact": "agreement",
+         "commands": [
+            {
+               "name": "controlRecordCommand",
+               "label": "Control Record Commands",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "controlRecord"
+            }
+         ]
+      },
+      "behaviorQualifierType": "term",
+      "acceptDependencies": false,
+      "assetType": "assetType",
+      "configurations": [
+         "agreementConfigurations",
+         "classification"
+      ],
+      "domainServices": [],
+      "actionTerms": {
+         "Evaluate": {
+            "service": "evaluateAgreement",
+            "inSchema": "assetType",
+            "outSchema": "controlRecord"
+         },
+         "Update": {
+            "service": "updateAgreement",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         },
+         "Control": {
+            "service": "controlAgreement",
+            "inSchema": "controlAgreementRequest",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveAgreement",
+            "outSchema": "controlRecord"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllAgreements",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "agreementItem"
+         },
+         "Capture": {
+            "service": "captureAgreement",
+            "inSchema": "assetType",
+            "outSchema": "controlRecord"
+         },
+         "Exchange": {
+            "service": "exchangeAgreement",
+            "inSchema": "exchangeAgreementRequest",
+            "outSchema": "controlRecord"
+         },
+         "Execute": {
+            "service": "executeAgreement",
+            "inSchema": "executeAgreementRequest",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestAgreement",
+            "inSchema": "agreementRequest",
+            "outSchema": "controlRecord"
+         },
+         "Grant": {
+            "service": "grantAgreement",
+            "inSchema": "grantAgreementRequest",
+            "outSchema": "controlRecord"
+         }
+      },
+      "actionTermsForBq": {
+         "Retrieve": {
+            "service": "retrieveTerm",
+            "outSchema": "term"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllTerms",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "term"
+         },
+         "Update": {
+            "service": "updateTerm",
+            "inSchema": "term",
+            "outSchema": "term"
+         },
+         "Control": {
+            "service": "controlTerm",
+            "inSchema": "controlTermRequest",
+            "outSchema": "term"
+         },
+         "Exchange": {
+            "service": "exchangeTerm",
+            "inSchema": "exchangeTermRequest",
+            "outSchema": "term"
+         },
+         "Capture": {
+            "service": "captureTerm",
+            "inSchema": "term",
+            "outSchema": "term"
+         },
+         "Execute": {
+            "service": "executeTerm",
+            "inSchema": "executeTermRequest",
+            "outSchema": "term"
+         },
+         "Request": {
+            "service": "requestTerm",
+            "inSchema": "termRequest",
+            "outSchema": "term"
+         },
+         "Grant": {
+            "service": "grantTerm",
+            "inSchema": "grantTermRequest",
+            "outSchema": "term"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Track": {
+      "documentation": "Maintain a log of transactions or activity, typically a financial account/journal or a log of activity to support behavioral analysis",
+      "controlRecord": {
+         "genericArtifact": "log",
+         "properties": [
+            {
+               "name": "Control Record Status",
+               "type": "list",
+               "values": "{ACTIVE, INACTIVE, CLOSED}"
+            }
+         ],
+         "commands": [
+            {
+               "name": "controlRecordCommand",
+               "label": "Control Record Commands",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "controlRecord"
+            }
+         ]
+      },
+      "behaviorQualifierType": "logEvent",
+      "assetType": "assetType",
+      "configurations": [
+         "classification"
+      ],
+      "domainServices": [],
+      "actionTerms": {
+         "Control": {
+            "service": "controlLog",
+            "inSchema": "controlLogRequest",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveLog",
+            "outSchema": "controlRecord"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllLogs",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "logItem"
+         },
+         "Capture": {
+            "service": "captureLog",
+            "inSchema": "assetType",
+            "outSchema": "controlRecord"
+         },
+         "Initiate": {
+            "service": "initiateLog",
+            "inSchema": "initiateLogRequest",
+            "outSchema": "controlRecord"
+         },
+         "Update": {
+            "service": "updateLog",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         }
+      },
+      "actionTermsForBq": {
+         "RetrieveAll": {
+            "service": "retrieveAllLogEvents",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "logEvent"
+         },
+         "Retrieve": {
+            "service": "retrieveLogEvent",
+            "outSchema": "logEvent"
+         },
+         "Update": {
+            "service": "updateLogEvent",
+            "inSchema": "logEvent",
+            "outSchema": "logEvent"
+         },
+         "Capture": {
+            "service": "captureLogEvent",
+            "inSchema": "logEvent",
+            "outSchema": "logEvent"
+         },
+         "Control": {
+            "service": "controlLogEvent",
+            "inSchema": "controlLogEventRequest",
+            "outSchema": "logEvent"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Operate": {
+      "documentation": "Operate equipment and/or a largely automated facility. Example: Operate the bank's internal intranet facility",
+      "controlRecord": {
+         "genericArtifact": "operatingSession",
+         "commands": [
+            {
+               "name": "controlRecordCommand",
+               "label": "Control Record Commands",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "controlRecord"
+            }
+         ]
+      },
+      "behaviorQualifierType": "function",
+      "assetType": "assetType",
+      "configurations": [
+         "classification"
+      ],
+      "domainServices": [],
+      "actionTerms": {
+         "Control": {
+            "service": "controlOperatingSession",
+            "inSchema": "controlOperatingSessionRequest",
+            "outSchema": "controlRecord"
+         },
+         "Execute": {
+            "service": "executeOperatingSession",
+            "inSchema": "executeOperatingSessionRequest",
+            "outSchema": "controlRecord"
+         },
+         "Initiate": {
+            "service": "initiateOperatingSession",
+            "inSchema": "assetType",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveOperatingSession",
+            "outSchema": "controlRecord"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllOperatingSessions",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "operatingSessionItem"
+         },
+         "Update": {
+            "service": "updateOperatingSession",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         },
+         "Exchange": {
+            "service": "exchangeOperatingSession",
+            "inSchema": "exchangeOperatingSessionRequest",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestOperatingSession",
+            "inSchema": "operatingSessionRequest",
+            "outSchema": "controlRecord"
+         }
+      },
+      "actionTermsForBq": {
+         "Execute": {
+            "service": "executeFunction",
+            "inSchema": "function",
+            "outSchema": "function"
+         },
+         "Control": {
+            "service": "controlFunction",
+            "inSchema": "controlFunctionRequest",
+            "outSchema": "function"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllFunctions",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "function"
+         },
+         "Update": {
+            "service": "updateFunction",
+            "inSchema": "function",
+            "outSchema": "function"
+         },
+         "Exchange": {
+            "service": "exchangeFunction",
+            "inSchema": "exchangeFunctionRequest",
+            "outSchema": "function"
+         },
+         "Request": {
+            "service": "requestFunction",
+            "inSchema": "functionRequest",
+            "outSchema": "function"
+         },
+         "Retrieve": {
+             "service": "retrieveFunction",
+            "outSchema": "function"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Monitor": {
+      "documentation": "Monitor and define the status/rating of some entity. Examples: Monitor the status and key indicators of a customer to influence on-line interactions and track the status of issued cards for security and access control.",
+      "controlRecord": {
+         "genericArtifact": "state",
+         "commands": [
+            {
+               "name": "controlRecordCommand",
+               "label": "Control Record Commands",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "controlRecord"
+            }
+         ]
+      },
+      "behaviorQualifierType": "indicator",
+      "assetType": "assetType",
+      "configurations": [
+         "indicatorConfigurations",
+         "classification"
+      ],
+      "domainServices": [],
+      "actionTerms": {
+         "Control": {
+            "service": "controlState",
+            "inSchema": "controlStateRequest",
+            "outSchema": "controlRecord"
+         },
+         "Initiate": {
+            "service": "initiateState",
+            "inSchema": "initiateStateRequest",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveState",
+            "outSchema": "controlRecord"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllStates",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "stateItem"
+         },
+         "Update": {
+            "service": "updateState",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         },
+         "Exchange": {
+            "service": "exchangeState",
+            "inSchema": "exchangeStateRequest",
+            "outSchema": "controlRecord"
+         },
+         "Capture": {
+            "service": "captureState",
+            "inSchema": "state",
+            "outSchema": "controlRecord"
+         },
+         "Execute": {
+            "service": "executeState",
+            "inSchema": "executeStateRequest",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestState",
+            "inSchema": "stateRequest",
+            "outSchema": "controlRecord"
+         }
+      },
+      "actionTermsForBq": {
+         "RetrieveAll": {
+            "service": "retrieveAllIndicators",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "indicator"
+         },
+         "Update": {
+            "service": "updateIndicator",
+            "inSchema": "indicator",
+            "outSchema": "indicator"
+         },
+         "Control": {
+            "service": "controlIndicator",
+            "inSchema": "controlIndicatorRequest",
+            "outSchema": "indicator"
+         },
+         "Capture": {
+            "service": "captureIndicator",
+            "inSchema": "indicator",
+            "outSchema": "indicator"
+         },
+         "Retrieve": {
+            "service": "retrieveIndicator",
+            "outSchema": "indicator"
+         },
+         "Exchange": {
+            "service": "exchangeIndicator",
+            "inSchema": "exchangeIndicatorRequest",
+            "outSchema": "indicator"
+         },
+         "Execute": {
+            "service": "executeIndicator",
+            "inSchema": "executeIndicatorRequest",
+            "outSchema": "indicator"
+         },
+         "Request": {
+            "service": "requestIndicator",
+            "inSchema": "indicatorRequest",
+            "outSchema": "indicator"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Administer": {
+      "documentation": "Administer Pattern",
+      "controlRecord": {
+         "genericArtifact": "adminPlan",
+         "commands": [
+            {
+               "name": "createAdminPlan",
+               "label": "Create Admin Plan",
+               "aiGen": "prebuilt",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "input": "adminPlan"
+            },
+            {
+               "name": "executeRoutineCommand",
+               "label": "Execute Routine",
+               "events": [],
+               "aiGen": "prebuilt",
+               "input": "routine"
+            }
+         ]
+      },
+      "behaviorQualifierType": "routine",
+      "assetType": "assetType",
+      "configurations": [
+         "classification"
+      ],
+      "domainServices": [],
+      "actionTerms": {
+         "Create": {
+            "service": "createAdminPlan",
+            "inSchema": "assetType",
+            "outSchema": "controlRecord"
+         },
+         "Update": {
+            "service": "updateAdminPlan",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         },
+         "Control": {
+            "service": "controlAdminPlan",
+            "inSchema": "controlAdminPlanRequest",
+            "outSchema": "controlRecord"
+         },
+         "Exchange": {
+            "service": "exchangeAdminPlan",
+            "inSchema": "exchangeAdminPlanRequest",
+            "outSchema": "controlRecord"
+         },
+         "Capture": {
+            "service": "captureAdminPlan",
+            "inSchema": "adminPlan",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestAdminPlan",
+            "inSchema": "adminPlanRequest",
+            "outSchema": "controlRecord"
+         },
+         "Grant": {
+            "service": "grantAdminPlan",
+            "inSchema": "grantAdminPlanRequest",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveAdminPlan",
+            "outSchema": "controlRecord"
+         }
+      },
+      "actionTermsForBq": {
+         "Create": {
+            "service": "createRoutine",
+            "inSchema": "createRoutineRequest",
+            "outSchema": "routine"
+         },
+         "Update": {
+            "service": "updateRoutine",
+            "inSchema": "routine",
+            "outSchema": "routine"
+         },
+         "Control": {
+            "service": "controlRoutine",
+            "inSchema": "controlRoutineRequest",
+            "outSchema": "routine"
+         },
+         "Exchange": {
+            "service": "exchangeRoutine",
+            "inSchema": "exchangeRoutineRequest",
+            "outSchema": "routine"
+         },
+         "Capture": {
+            "service": "captureRoutine",
+            "inSchema": "routine",
+            "outSchema": "routine"
+         },
+         "Request": {
+            "service": "requestRoutine",
+            "inSchema": "routineRequest",
+            "outSchema": "routine"
+         },
+         "Grant": {
+            "service": "grantRoutine",
+            "inSchema": "grantRoutineRequest",
+            "outSchema": "routine"
+         },
+         "Retrieve": {
+            "service": "retrieveRoutine",
+            "outSchema": "routine"
+         }
+      }
+   },
+   "actionTermsForBq": {
+      "Control": {
+         "service": "controlAction",
+         "inSchema": "controlRequest"
+      },
+      "Grant": {
+         "service": "grantRoutine",
+         "outSchema": "routine"
+      }
+   },
+   "actionTermsForConfiguration": {
+      "Retrieve": {
+         "service": "retrieveConfiguration",
+         "outSchema": "configuration"
+      },
+      "RetrieveAll": {
+         "service": "retrieveAllConfigurations",
+         "inSchema": "retrieveAllQuery",
+         "outSchemaList": "configuration"
+      },
+      "Update": {
+         "service": "updateConfiguration",
+         "inSchema": "configuration",
+         "outSchema": "configuration"
+      },
+      "Create": {
+         "service": "createConfiguration",
+         "inSchema": "configuration",
+         "outSchema": "configuration"
+      },
+      "Delete": {
+         "service": "deleteConfiguration"
+      }
+   },
+   "Allocate": {
+      "documentation": "Maintain an inventory or holding of some resource and make assignments/allocations as requested. Example: Track the inventory and administer the distribution of central cash holdings throughout the branch & ATM network.. ",
+      "controlRecord": {
+         "genericArtifact": "allocation",
+         "commands": [
+            {
+               "name": "createAllocation",
+               "label": "Create Allocation",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "allocation",
+               "dependencies": [
+                  "controlRecordRepository"
+               ]
+            },
+            {
+               "name": "updateCriteriaCmd",
+               "label": "Update Criteria",
+               "events": [
+                  "allocationCriteriaChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "criteria",
+               "dependencies": [
+                  "controlRecordRepository"
+               ]
+            }
+         ]
+      },
+      "behaviorQualifierType": "criteria",
+      "assetType": "assetType",
+      "domainServices": [],
+      "configurations": [],
+      "actionTerms": {
+         "Control": {
+            "service": "controlAllocation",
+            "inSchema": "controlAllocationRequest",
+            "outSchema": "controlRecord"
+         },
+         "Capture": {
+            "service": "captureAllocation",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveAllocation",
+            "outSchema": "controlRecord"
+         },
+         "Provide": {
+            "service": "provideAllocation",
+            "inSchema": "assetType",
+            "outSchema": "controlRecord"
+         },
+         "Update": {
+            "service": "updateAllocation",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         },
+         "Exchange": {
+            "service": "exchangeAllocation",
+            "inSchema": "exchangeAllocationRequest",
+            "outSchema": "controlRecord"
+         }
+      },
+      "actionTermsForBq": {
+         "Control": {
+            "service": "controlCriteria",
+            "inSchema": "controlCriteriaRequest",
+            "outSchema": "criteria"
+         },
+         "Capture": {
+            "service": "captureCriteria",
+            "outSchema": "criteria"
+         },
+         "Retrieve": {
+            "service": "retrieveCriteria",
+            "outSchema": "criteria"
+         },
+         "Update": {
+            "service": "updateCriteria",
+            "inSchema": "criteria",
+            "outSchema": "criteria"
+         },
+         "Exchange": {
+            "service": "exchangeCriteria",
+            "inSchema": "exchangeCriteriaRequest",
+            "outSchema": "criteria"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Design": {
+      "documentation": "Maintain an inventory or holding of some resource and make assignments/allocations as requested. Example: Track the inventory and administer the distribution of central cash holdings throughout the branch & ATM network.. ",
+      "controlRecord": {
+         "genericArtifact": "specification",
+         "commands": []
+      },
+      "behaviorQualifierType": "aspect",
+      "assetType": "assetType",
+      "domainServices": [
+         "getContextData"
+      ],
+      "configurations": [],
+      "actionTerms": {
+         "Create": {
+            "service": "createSpecification",
+            "inSchema": "assetType",
+            "outSchema": "controlRecord"
+         },
+         "Update": {
+            "service": "updateSpecification",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         },
+         "Control": {
+            "service": "controlSpecification",
+            "inSchema": "controlSpecificationRequest",
+            "outSchema": "controlRecord"
+         },
+         "Exchange": {
+            "service": "exchangeSpecification",
+            "inSchema": "exchangeSpecificationRequest",
+            "outSchema": "controlRecord"
+         },
+         "Capture": {
+            "service": "captureSpecification",
+            "inSchema": "specification",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestSpecification",
+            "inSchema": "specificationRequest",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveSpecification",
+            "outSchema": "controlRecord"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllSpecifications",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "specificationItem"
+         }
+      },
+      "actionTermsForBq": {
+         "Create": {
+            "service": "createAspect",
+            "inSchema": "createAspectRequest",
+            "outSchema": "aspect"
+         },
+         "Update": {
+            "service": "updateAspect",
+            "inSchema": "aspect",
+            "outSchema": "aspect"
+         },
+         "Control": {
+            "service": "controlAspect",
+            "inSchema": "controlAspectRequest",
+            "outSchema": "aspect"
+         },
+         "Exchange": {
+            "service": "exchangeAspect",
+            "inSchema": "exchangeAspectRequest",
+            "outSchema": "aspect"
+         },
+         "Capture": {
+            "service": "captureAspect",
+            "inSchema": "aspect",
+            "outSchema": "aspect"
+         },
+         "Request": {
+            "service": "requestAspect",
+            "inSchema": "aspectRequest",
+            "outSchema": "aspect"
+         },
+         "Retrieve": {
+            "service": "retrieveAspect",
+            "outSchema": "aspect"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllAspects",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "aspect"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Direct": {
+      "documentation": "Provide strategic direction and oversight for a business area. Direct covers strategy formulation, goal setting, and performance tracking to ensure alignment with organizational objectives.",
+      "controlRecord": {
+         "genericArtifact": "strategy",
+         "commands": [
+            {
+               "name": "controlRecordCommand",
+               "label": "Control Record Commands",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "controlRecord"
+            }
+         ]
+      },
+      "behaviorQualifierType": "goal",
+      "assetType": "assetType",
+      "domainServices": [],
+      "configurations": [],
+      "actionTerms": {
+         "Create": {
+            "service": "createStrategy",
+            "inSchema": "assetType",
+            "outSchema": "controlRecord"
+         },
+         "Exchange": {
+            "service": "exchangeStrategy",
+            "inSchema": "exchangeStrategyRequest",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestStrategy",
+            "inSchema": "strategyRequest",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveStrategy",
+            "outSchema": "controlRecord"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllStrategys",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "strategyItem"
+         },
+         "Capture": {
+            "service": "captureStrategy",
+            "inSchema": "strategy",
+            "outSchema": "controlRecord"
+         },
+         "Grant": {
+            "service": "grantStrategy",
+            "inSchema": "grantStrategyRequest",
+            "outSchema": "controlRecord"
+         }
+      },
+      "actionTermsForBq": {
+         "Create": {
+            "service": "createGoal",
+            "inSchema": "createGoalRequest",
+            "outSchema": "goal"
+         },
+         "Exchange": {
+            "service": "exchangeGoal",
+            "inSchema": "exchangeGoalRequest",
+            "outSchema": "goal"
+         },
+         "Request": {
+            "service": "requestGoal",
+            "inSchema": "goalRequest",
+            "outSchema": "goal"
+         },
+         "Retrieve": {
+            "service": "retrieveGoal",
+            "outSchema": "goal"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllGoals",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "goal"
+         },
+         "Capture": {
+            "service": "captureGoal",
+            "inSchema": "goal",
+            "outSchema": "goal"
+         },
+         "Grant": {
+            "service": "grantGoal",
+            "inSchema": "grantGoalRequest",
+            "outSchema": "goal"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Manage": {
+      "documentation": "Oversee and manage operational activities within a business area. Manage covers planning, resource allocation, duty assignment, and performance management to ensure efficient operations.",
+      "controlRecord": {
+         "genericArtifact": "managementPlan",
+         "commands": [
+            {
+               "name": "controlRecordCommand",
+               "label": "Control Record Commands",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "controlRecord"
+            }
+         ]
+      },
+      "behaviorQualifierType": "duty",
+      "assetType": "assetType",
+      "domainServices": [],
+      "configurations": [],
+      "actionTerms": {
+         "Create": {
+            "service": "createManagementPlan",
+            "inSchema": "createManagementPlanRequest",
+            "outSchema": "controlRecord"
+         },
+         "Update": {
+            "service": "updateManagementPlan",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         },
+         "Control": {
+            "service": "controlManagementPlan",
+            "inSchema": "controlManagementPlanRequest",
+            "outSchema": "controlRecord"
+         },
+         "Exchange": {
+            "service": "exchangeManagementPlan",
+            "inSchema": "exchangeManagementPlanRequest",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestManagementPlan",
+            "inSchema": "managementPlanRequest",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveManagementPlan",
+            "outSchema": "controlRecord"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllManagementPlans",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "managementPlanItem"
+         },
+         "Capture": {
+            "service": "captureManagementPlan",
+            "inSchema": "managementPlan",
+            "outSchema": "controlRecord"
+         },
+         "Grant": {
+            "service": "grantManagementPlan",
+            "inSchema": "grantManagementPlanRequest",
+            "outSchema": "controlRecord"
+         }
+      },
+      "actionTermsForBq": {
+         "Create": {
+            "service": "createDuty",
+            "inSchema": "createDutyRequest",
+            "outSchema": "duty"
+         },
+         "Update": {
+            "service": "updateDuty",
+            "inSchema": "duty",
+            "outSchema": "duty"
+         },
+         "Control": {
+            "service": "controlDuty",
+            "inSchema": "controlDutyRequest",
+            "outSchema": "duty"
+         },
+         "Exchange": {
+            "service": "exchangeDuty",
+            "inSchema": "exchangeDutyRequest",
+            "outSchema": "duty"
+         },
+         "Request": {
+            "service": "requestDuty",
+            "inSchema": "dutyRequest",
+            "outSchema": "duty"
+         },
+         "Retrieve": {
+            "service": "retrieveDuty",
+            "outSchema": "duty"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllDutys",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "duty"
+         },
+         "Capture": {
+            "service": "captureDuty",
+            "inSchema": "duty",
+            "outSchema": "duty"
+         },
+         "Grant": {
+            "service": "grantDuty",
+            "inSchema": "grantDutyRequest",
+            "outSchema": "duty"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Develop": {
+      "documentation": "Develop new products, services, or solutions. Develop covers requirements analysis, design, build, testing, and delivery of new or enhanced capabilities.",
+      "controlRecord": {
+         "genericArtifact": "development",
+         "commands": [
+            {
+               "name": "controlRecordCommand",
+               "label": "Control Record Commands",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "controlRecord"
+            }
+         ]
+      },
+      "behaviorQualifierType": "deliverable",
+      "assetType": "assetType",
+      "domainServices": [],
+      "configurations": [],
+      "actionTerms": {
+         "Create": {
+            "service": "createDevelopment",
+            "inSchema": "createDevelopmentRequest",
+            "outSchema": "controlRecord"
+         },
+         "Update": {
+            "service": "updateDevelopment",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         },
+         "Control": {
+            "service": "controlDevelopment",
+            "inSchema": "controlDevelopmentRequest",
+            "outSchema": "controlRecord"
+         },
+         "Exchange": {
+            "service": "exchangeDevelopment",
+            "inSchema": "exchangeDevelopmentRequest",
+            "outSchema": "controlRecord"
+         },
+         "Capture": {
+            "service": "captureDevelopment",
+            "inSchema": "development",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestDevelopment",
+            "inSchema": "developmentRequest",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveDevelopment",
+            "outSchema": "controlRecord"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllDevelopments",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "developmentItem"
+         }
+      },
+      "actionTermsForBq": {
+         "Create": {
+            "service": "createDeliverable",
+            "inSchema": "createDeliverableRequest",
+            "outSchema": "deliverable"
+         },
+         "Update": {
+            "service": "updateDeliverable",
+            "inSchema": "deliverable",
+            "outSchema": "deliverable"
+         },
+         "Control": {
+            "service": "controlDeliverable",
+            "inSchema": "controlDeliverableRequest",
+            "outSchema": "deliverable"
+         },
+         "Exchange": {
+            "service": "exchangeDeliverable",
+            "inSchema": "exchangeDeliverableRequest",
+            "outSchema": "deliverable"
+         },
+         "Capture": {
+            "service": "captureDeliverable",
+            "inSchema": "deliverable",
+            "outSchema": "deliverable"
+         },
+         "Request": {
+            "service": "requestDeliverable",
+            "inSchema": "deliverableRequest",
+            "outSchema": "deliverable"
+         },
+         "Retrieve": {
+            "service": "retrieveDeliverable",
+            "outSchema": "deliverable"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllDeliverables",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "deliverable"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Maintain": {
+      "documentation": "Maintain and service existing facilities, equipment, or arrangements. Maintain covers scheduled and unscheduled maintenance activities to ensure continued operational readiness.",
+      "controlRecord": {
+         "genericArtifact": "maintenanceArrangement",
+         "commands": [
+            {
+               "name": "controlRecordCommand",
+               "label": "Control Record Commands",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "controlRecord"
+            }
+         ]
+      },
+      "behaviorQualifierType": "task",
+      "assetType": "assetType",
+      "domainServices": [],
+      "configurations": [],
+      "actionTerms": {
+         "Initiate": {
+            "service": "initiateMaintenanceArrangement",
+            "inSchema": "assetType",
+            "outSchema": "controlRecord"
+         },
+         "Update": {
+            "service": "updateMaintenanceArrangement",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         },
+         "Control": {
+            "service": "controlMaintenanceArrangement",
+            "inSchema": "controlMaintenanceArrangementRequest",
+            "outSchema": "controlRecord"
+         },
+         "Execute": {
+            "service": "executeMaintenanceArrangement",
+            "inSchema": "executeMaintenanceArrangementRequest",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestMaintenanceArrangement",
+            "inSchema": "maintenanceArrangementRequest",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveMaintenanceArrangement",
+            "outSchema": "controlRecord"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllMaintenanceArrangements",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "maintenanceArrangementItem"
+         }
+      },
+      "actionTermsForBq": {
+         "Update": {
+            "service": "updateTask",
+            "inSchema": "task",
+            "outSchema": "task"
+         },
+         "Control": {
+            "service": "controlTask",
+            "inSchema": "controlTaskRequest",
+            "outSchema": "task"
+         },
+         "Execute": {
+            "service": "executeTask",
+            "inSchema": "executeTaskRequest",
+            "outSchema": "task"
+         },
+         "Request": {
+            "service": "requestTask",
+            "inSchema": "taskRequest",
+            "outSchema": "task"
+         },
+         "Retrieve": {
+            "service": "retrieveTask",
+            "outSchema": "task"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllTasks",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "task"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Advise": {
+      "documentation": "Provide expert advice and guidance on specific topics. Advise covers consultation, recommendation, and advisory services across various business domains.",
+      "controlRecord": {
+         "genericArtifact": "advice",
+         "commands": [
+            {
+               "name": "controlRecordCommand",
+               "label": "Control Record Commands",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "controlRecord"
+            }
+         ]
+      },
+      "behaviorQualifierType": "topic",
+      "assetType": "assetType",
+      "domainServices": [],
+      "configurations": [],
+      "actionTerms": {
+         "Initiate": {
+            "service": "initiateAdvice",
+            "inSchema": "assetType",
+            "outSchema": "controlRecord"
+         },
+         "Update": {
+            "service": "updateAdvice",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         },
+         "Control": {
+            "service": "controlAdvice",
+            "inSchema": "controlAdviceRequest",
+            "outSchema": "controlRecord"
+         },
+         "Exchange": {
+            "service": "exchangeAdvice",
+            "inSchema": "exchangeAdviceRequest",
+            "outSchema": "controlRecord"
+         },
+         "Execute": {
+            "service": "executeAdvice",
+            "inSchema": "executeAdviceRequest",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestAdvice",
+            "inSchema": "adviceRequest",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveAdvice",
+            "outSchema": "controlRecord"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllAdvices",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "adviceItem"
+         }
+      },
+      "actionTermsForBq": {
+         "Update": {
+            "service": "updateTopic",
+            "inSchema": "topic",
+            "outSchema": "topic"
+         },
+         "Control": {
+            "service": "controlTopic",
+            "inSchema": "controlTopicRequest",
+            "outSchema": "topic"
+         },
+         "Exchange": {
+            "service": "exchangeTopic",
+            "inSchema": "exchangeTopicRequest",
+            "outSchema": "topic"
+         },
+         "Execute": {
+            "service": "executeTopic",
+            "inSchema": "executeTopicRequest",
+            "outSchema": "topic"
+         },
+         "Request": {
+            "service": "requestTopic",
+            "inSchema": "topicRequest",
+            "outSchema": "topic"
+         },
+         "Retrieve": {
+            "service": "retrieveTopic",
+            "outSchema": "topic"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllTopics",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "topic"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   },
+   "Enroll": {
+      "documentation": "Manage membership and enrollment processes. Enroll covers registration, qualification, membership management, and participation tracking.",
+      "controlRecord": {
+         "genericArtifact": "membership",
+         "commands": [
+            {
+               "name": "controlRecordCommand",
+               "label": "Control Record Commands",
+               "events": [
+                  "controlRecordStateChangeEvent"
+               ],
+               "aiGen": "prebuilt",
+               "input": "controlRecord"
+            }
+         ]
+      },
+      "behaviorQualifierType": "clause",
+      "assetType": "assetType",
+      "domainServices": [],
+      "configurations": [],
+      "actionTerms": {
+         "Register": {
+            "service": "registerMembership",
+            "inSchema": "assetType",
+            "outSchema": "controlRecord"
+         },
+         "Update": {
+            "service": "updateMembership",
+            "inSchema": "controlRecord",
+            "outSchema": "controlRecord"
+         },
+         "Control": {
+            "service": "controlMembership",
+            "inSchema": "controlMembershipRequest",
+            "outSchema": "controlRecord"
+         },
+         "Exchange": {
+            "service": "exchangeMembership",
+            "inSchema": "exchangeMembershipRequest",
+            "outSchema": "controlRecord"
+         },
+         "Request": {
+            "service": "requestMembership",
+            "inSchema": "membershipRequest",
+            "outSchema": "controlRecord"
+         },
+         "Retrieve": {
+            "service": "retrieveMembership",
+            "outSchema": "controlRecord"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllMemberships",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "membershipItem"
+         },
+         "Grant": {
+            "service": "grantMembership",
+            "inSchema": "grantMembershipRequest",
+            "outSchema": "controlRecord"
+         }
+      },
+      "actionTermsForBq": {
+         "Update": {
+            "service": "updateClause",
+            "inSchema": "clause",
+            "outSchema": "clause"
+         },
+         "Control": {
+            "service": "controlClause",
+            "inSchema": "controlClauseRequest",
+            "outSchema": "clause"
+         },
+         "Exchange": {
+            "service": "exchangeClause",
+            "inSchema": "exchangeClauseRequest",
+            "outSchema": "clause"
+         },
+         "Request": {
+            "service": "requestClause",
+            "inSchema": "clauseRequest",
+            "outSchema": "clause"
+         },
+         "Retrieve": {
+            "service": "retrieveClause",
+            "outSchema": "clause"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllClauses",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "clause"
+         },
+         "Grant": {
+            "service": "grantClause",
+            "inSchema": "grantClauseRequest",
+            "outSchema": "clause"
+         }
+      },
+      "actionTermsForConfiguration": {
+         "Retrieve": {
+            "service": "retrieveConfiguration",
+            "outSchema": "configuration"
+         },
+         "RetrieveAll": {
+            "service": "retrieveAllConfigurations",
+            "inSchema": "retrieveAllQuery",
+            "outSchemaList": "configuration"
+         },
+         "Update": {
+            "service": "updateConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Create": {
+            "service": "createConfiguration",
+            "inSchema": "configuration",
+            "outSchema": "configuration"
+         },
+         "Delete": {
+            "service": "deleteConfiguration"
+         }
+      }
+   }
+}

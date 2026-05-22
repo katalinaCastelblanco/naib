@@ -1,0 +1,34 @@
+package {{config.package}}.{{config.schema.path}};
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonValue;
+
+public enum {{javaName model.name}}ENUM {
+
+{{#each (getEnumValues model.enumValues)}}
+    @JsonProperty("{{this}}")
+    {{capitalize this}}("{{this}}"){{#if @last}};{{else}},{{/if}} 
+
+{{/each}}
+    private final String value;
+
+    {{javaName model.name}}ENUM(String value) {
+        this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+        return value;
+    }
+
+    @JsonCreator
+    public static {{javaName model.name}}ENUM fromValue(String value) {
+        for ({{javaName model.name}}ENUM status : values()) {
+            if (status.value.equals(value)) {
+                return status;
+            }
+        }
+        throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+}

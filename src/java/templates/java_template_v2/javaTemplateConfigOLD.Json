@@ -1,0 +1,227 @@
+{
+    "package": "com.bankinter.services.xxx.paymentinitiation.amcor.pt",
+    "domainPath": "domain",
+    "controllerPath": "api",
+    "infrastructurePath": "infrastructure",
+    "projects": [
+        {
+        "name": "controller",
+         "projectName": "controller"
+        },
+        {
+            "name": "domain",
+            "projectName": "domain"
+        }
+
+    ],
+ 
+    "base_package_path": "com.bankinter.base.amc.amcor.api.common",
+    "exclusions": [
+        {
+            "name": "ProcessConfiguration.json",
+            "appliesTo": [
+                "Process"
+            ]
+        }
+    ],
+    "service": {
+        "include": true,
+        "includeTest": true,
+        "project": "domain",
+        "path": "domain.services",
+        "lib": "lib/services/",
+        "template": "model_service.hbs",
+        "testTemplate": "model_test_service.hbs"
+    },
+    "serviceExternal": {
+        "include": true,
+        "includeTest": true,
+        "project": "domain",
+        "path": "domain.services",
+        "lib": "lib/services/",
+        "template": "model_service_external.hbs",
+        "testTemplate": "model_test_service_external.hbs"
+    },
+    "serviceInterface": {
+        "include": true,
+        "includeTest": true,
+        "project": "domain",
+        "path": "domain.interfaces",
+        "lib": "lib/service_interfaces/",
+        "template": "model_service_interface.hbs",
+        "testTemplate": "model_test_service_interface.hbs"
+    },
+    "serviceExternalInterface": {
+        "include": true,
+        "includeTest": true,
+        "project": "controller",
+        "path": "api.interfaces",
+        "lib": "lib/service_interfaces/",
+        "template": "model_service_external_interface.hbs",
+        "testTemplate": "model_test_service_external_interface.hbs"
+    },
+    "adaptor": {
+        "include": true,
+        "includeTest": true,
+        "project": "domain",
+        "path": "infrastructure.adaptors",
+        "lib": "lib/adaptors/",
+        "template": "model_adaptor.hbs",
+        "testTemplate": "model_test_adaptor.hbs"
+    },
+    "adaptorInterface": {
+        "include": true,
+        "includeTest": true,
+        "project": "domain",
+        "path": "infrastructure.interfaces",
+        "lib": "lib/adaptor_interfaces/",
+        "template": "model_adaptor_interface.hbs",
+        "testTemplate": "model_test_adaptor_interface.hbs"
+    },
+    "adaptorConsumer": {
+        "include": true,
+        "includeTest": true,
+        "project": "domain",
+        "path": "infrastructure.consumers",
+        "lib": "lib/adaptors/",
+        "template": "model_adaptor_consumer.hbs",
+        "testTemplate": "model_test_adaptor_consumer.hbs"
+    },
+    "entity": {
+        "include": true,
+        "includeTest": true,
+        "project": "domain",
+        "path": "domain.entities",
+        "lib": "lib/entities/",
+        "template": "model_entity.hbs",
+        "testTemplate": "model_test_entity.hbs",
+        "abstractEntityTemplate": "model_entity_abstract.hbs",
+        "dataEntityTemplate": "model_entity_data.hbs"
+    },
+    "enumeration": {
+        "include": true,
+        "includeTest": true,
+        "project": "controller",
+        "lib": "lib/schemas/",
+        "path": "api.schemas",
+        "template": "model_enumeration.hbs",
+        "testTemplate": "model_test_enumeration.hbs"
+    },
+    "command": {
+        "include": true,
+        "includeTest": true,
+        "project": "domain",
+        "path": "domain.commands",
+        "lib": "lib/commands/",
+        "template": "model_command.hbs",
+        "testTemplate": "model_test_command.hbs"
+    },
+    "mapper": {
+        "include": true,
+        "includeTest": true,
+        "project": "domain",
+        "path": "domain.mappers",
+        "lib": "lib/mappers/",
+        "template": "model_mapper.hbs",
+        "testTemplate": "model_test_mapper.hbs"
+    },
+    "repository": {
+        "include": true,
+        "includeTest": true,
+        "project": "domain",
+        "path": "domain.repository",
+        "lib": "lib/repositories/",
+        "template": "model_repository.hbs",
+        "testTemplate": "model_test_repository.hbs"
+    },
+    "query": {
+        "include": true,
+        "includeTest": true,
+        "project": "domain",
+        "path": "domain.repository",
+        "lib": "lib/repositories/",
+        "template": "model_query.hbs",
+        "testTemplate": "model_test_query.hbs"
+    },
+    "controller": {
+        "include": true,
+        "includeTest": true,
+        "project": "controller",
+        "path": "api.controllers",
+        "lib": "lib/controllers/",
+        "template": "model_controller.hbs",
+        "testTemplate": "model_test_controller.hbs"
+    },
+    "schema": {
+        "include": true,
+        "includeTest": true,
+        "project": "controller",
+        "lib": "lib/schemas/",
+        "path": "api.schemas",
+        "template": "model_schema.hbs",
+        "testTemplate": "model_test_schema.hbs"
+    },
+    "appConfig": {
+        "include": true,
+        "includeTest": true,
+        "project": "domain",
+        "path": "configuration",
+        "lib": "lib/common/",
+        "template": "AppConfig.hbs",
+        "testTemplate": "AppConfig_Test.hbs"
+    },
+    "templatePartials": [
+        {
+            "name": "dependency",
+            "file": "/lib/handlebarPartials/dependency.txt"
+        },
+        {
+            "name": "ImportsDomainServices",
+            "file": "/lib/handlebarPartials/imports_domain_service.txt"
+        },
+        {
+            "name": "ImportsEntities",
+            "file": "/lib/handlebarPartials/imports_entities.txt"
+        },
+        {
+            "name": "ImportsTest",
+            "file": "/lib/handlebarPartials/imports_test.txt"
+        },
+        {
+            "name": "standardPost",
+            "file": "/lib/handlebarPartials/standard_post.txt"
+        },
+        {
+            "name": "standardRetrieve",
+            "file": "/lib/handlebarPartials/standard_retrieve.txt"
+        },
+        {
+            "name": "standardInitiate",
+            "file": "/lib/handlebarPartials/standard_initiate.txt"
+        },
+        {
+            "name": "standardExecute",
+            "file": "/lib/handlebarPartials/standard_execute.txt"
+        },
+        {
+            "name": "standardControl",
+            "file": "/lib/handlebarPartials/standard_control.txt"
+        },
+        {
+            "name": "evenPublish",
+            "file": "/lib/handlebarPartials/evenPublish.txt"
+        },
+        {
+            "name": "attributeType",
+            "file": "/lib/handlebarPartials/attribute_type.txt"
+        },
+        {
+            "name": "attributeTypeDef",
+            "file": "/lib/handlebarPartials/attribute_type_def.txt"
+        },
+        {
+            "name": "attributeTypeDefDTO",
+            "file": "/lib/handlebarPartials/attribute_type_def_dto.txt"
+        }
+    ]
+}

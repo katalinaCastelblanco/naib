@@ -1,0 +1,23 @@
+package {{config.package}}.{{config.adaptorInterface.path}};
+
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+
+{{#each model.imports.services}}
+import {{../config.package}}.{{../config.service.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.adaptos}}
+import {{../config.package}}.{{../config.adaptor.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.commands}}
+import {{../config.package}}.{{../config.command.path}}.{{javaName this}};
+{{/each}}
+ 
+public interface {{javaName model.name}} {
+    {{#if model.input.name}}
+    public {{javaName model.output.name}} execute(final {{javaName model.input.name}} inputClass);
+    {{else}}
+    public void execute();
+    {{/if}}    
+}

@@ -1,0 +1,12 @@
+{
+    "package": "com.bankinter.services.cmd.payment.amcor.pt",
+    "proxyServicePath": "api.service",
+    "controllerPath": "api.controller",
+    "requestDtoPath": "api.dto.request",
+    "responseDtoPath": "api.dto.response",
+    "mapperPath": "api.mapper",
+    "configurationPath": "config",
+    "transactionPath": "api.application.business.transaction"
+
+
+}

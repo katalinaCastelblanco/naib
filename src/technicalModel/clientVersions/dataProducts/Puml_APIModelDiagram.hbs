@@ -1,0 +1,34 @@
+@startuml
+'https://plantuml.com/component-diagram
+title {{label}}
+header API Model Diagram
+left to right direction
+
+{{#with apis.coreApi}}
+
+{{#each schemas}}
+Json "<b> {{label}} ({{name}})" as {{name}} {
+{{#each properties}}
+"{{name}}": "{{prepareType this}}"{{#unless @last}},{{/unless}} 
+{{/each}}
+}
+{{/each}}
+{{#each schemas}}
+{{#each (distinctsDependencies properties)}}
+{{../name}} {{this}}
+{{/each}}
+{{#each  subTypes}}
+{{../name}} <|-- {{this}}
+{{/each}}
+{{/each}}
+
+{{#each (getObjects actionTerms) }}
+interface {{service}}
+{{#if outSchema}}{{service}} -- {{outSchema}} : response{{/if}}
+{{#if outSchemaList}}{{service}} -- {{outSchemaList}} : response{{/if}}
+{{#if inSchema}}{{service}} -- {{inSchema}} : request{{/if}}
+
+{{/each}}
+{{/with}}
+
+@enduml

@@ -1,0 +1,44 @@
+package {{config.package}}.{{config.adaptor.path}};
+
+{{> ImportsJavaUtils}}
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import {{config.base_package_path}}.common.exception.BusinessException; 
+import {{config.package}}.{{config.adaptorInterface.path}}.{{javaName model.name}}; 
+import {{config.package}}.{{config.adaptorConsumer.path}}.{{javaName model.name}}Consumer; 
+
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+
+// Structure pregenerated for on a API Adaptor
+
+// pending add the dependencies with API call library
+ 
+public class {{javaName model.name}}Impl implements {{javaName model.name}} {
+	private static final Logger logger = LoggerFactory.getLogger({{javaName model.name}}Impl.class);
+	
+	private final {{javaName model.name}}Consumer {{camelCase model.name}}Consumer;
+
+	public {{javaName model.name}}Impl({{javaName model.name}}Consumer {{camelCase model.name}}Consumer) {
+		this.{{camelCase model.name}}Consumer = {{camelCase model.name}}Consumer;
+	}
+
+	public {{javaName model.output.name}} execute(final {{javaName model.input.name}} inputClass){
+	logger.debug("{{javaName model.name}}.execute()");
+	// This service will call an API and retrieve / update information the services
+
+	
+	{{javaName model.output.name}} {{model.output.name}}Output = new {{javaName model.output.name}}();
+
+
+	// implement the integration logic here
+
+	{{#each model.output.properties}}
+	// {{../model.output.name}}.set{{javaName name}}(...)
+	{{/each}}
+
+	return {{model.output.name}}Output;
+
+	}
+}

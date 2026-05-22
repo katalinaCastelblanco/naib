@@ -1,0 +1,105 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// import entities
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+import {{config.package}}.{{config.schema.path}}.WorkstepStatusENUM;
+import {{config.package}}.{{config.schema.path}}.ControlRecordStatusENUM;
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}..{{entityName "FlowCondition"}};
+import {{config.package}}.{{config.serviceInterface.path}}.CreateProcedureStructure;
+import {{config.package}}.{{config.serviceInterface.path}}.GetContextDataProcess;
+
+
+// import specific libraries
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.InputStream;
+ 
+public class CreateProcedureStructureImpl implements CreateProcedureStructure{
+	private static final Logger logger = LoggerFactory.getLogger({{javaName model.name}}Impl.class);	
+	private final GetContextDataProcess getContextDataProcess;
+	private static final String WORKSTEP_STATUS_STRING = "WorkstepStatus";
+
+	public CreateProcedureStructureImpl(GetContextDataProcess getContextDataProcess) {
+        this.getContextDataProcess = getContextDataProcess;
+    }
+
+	// This method will create the structure of the control record 
+	public ControlRecord execute(AssetType assetType) {		
+		logger.debug("CreateProcedureStructureImpl .execute()");
+
+		ContextData contextData = this.getContextDataProcess.execute(assetType);
+
+		ControlRecord controlRecord = new ControlRecord();
+		controlRecord.setControlRecordStatus(ControlRecordStatusENUM.IN_PROGRESS);
+		controlRecord.setControlRecordId(UUID.randomUUID().toString());
+		controlRecord.setAssetType(assetType);
+		controlRecord.setContextData(contextData);
+
+		
+		try (InputStream is = CreateProcedureStructureImpl.class.getClassLoader().getResourceAsStream("ProcessConfiguration.json")) {
+			if (is == null) {
+				throw new BusinessException("500", "Process Configuration file not found");
+			}
+
+			ObjectMapper objectMapper = new ObjectMapper();
+			JsonNode jsonNode = objectMapper.readTree(is);
+
+			// JsonNode structure = jsonNode.get(controlRecord.getAssetType().getPaymentTypeCode().toString());
+			JsonNode structure = jsonNode.get("TRANSFER_PUNCTUAL"); // Remove and add the business logic to get the correct structure based on the assetType
+
+			if (structure != null && structure.has("worksteps")) {
+				JsonNode worksteps = structure.get("worksteps");
+				worksteps.forEach(workstep -> {
+					if (workstep.has("preconditions") && workstep.has("postconditions")) {
+						JsonNode preconditions = workstep.get("preconditions");
+						List<FlowCondition> preconditionsList = new ArrayList<>();
+						preconditions.forEach(flowCondition -> {
+							FlowCondition flowConditionAux = FlowCondition.builder()
+																.label(flowCondition.asText())
+																.build();
+							preconditionsList.add(flowConditionAux);
+						});
+
+						JsonNode postconditions = workstep.get("postconditions");
+						List<FlowCondition> postconditionsList = new ArrayList<>();
+						postconditions.forEach(flowCondition -> {
+							FlowCondition flowConditionAux = FlowCondition.builder()
+																.label(flowCondition.asText())
+																.build();
+							postconditionsList.add(flowConditionAux);
+						});
+
+						String workstepName = workstep.get("name").asText();
+						switch (workstepName) {							
+							{{#each model.structure}}
+							case "{{javaName this}}":
+								{{javaName this}} {{camelCase this}} = {{javaName this}}.builder()
+																			.workstepStatus(WorkstepStatusENUM.valueOf(workstep.get(WORKSTEP_STATUS_STRING).asText()))
+																			.preconditions(preconditionsList)
+																			.postconditions(postconditionsList)
+																			.executionTimestamp(new Date())
+																			.executionPartyReference("Reference")
+																			.build();
+								controlRecord.addWorksteps({{camelCase this}});
+								break;
+
+							{{/each}}
+							default:
+								break;
+						}
+
+					}
+				});
+			}
+		} catch (Exception e) {
+			throw new BusinessException("500", "Error: " + e.getMessage());
+		}
+
+		return controlRecord;
+	}
+}

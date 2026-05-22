@@ -1,0 +1,30 @@
+package {{config.package}}.{{config.schema.path}};
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@DisplayName("Unit tests for {{javaName model.name}}Enum")
+class {{javaName model.name}}EnumTest {
+
+  @Test
+  @DisplayName("Should contain all expected enum values")
+  void shouldContainAllExpectedValues() {
+    {{#each model.enumValues}}
+    assertThat({{javaName ../model.name}}Enum.valueOf("{{this}}"))
+        .isNotNull();
+    {{/each}}
+  }
+
+  @Test
+  @DisplayName("Should return correct name for each enum value")
+  void shouldReturnCorrectNameForEachValue() {
+    for ({{javaName model.name}}Enum value : {{javaName model.name}}Enum.values()) {
+      assertThat(value.name()).isIn(
+        {{#each model.enumValues}}"{{this}}"{{#unless @last}}, {{/unless}}{{/each}}
+      );
+    }
+  }
+
+}

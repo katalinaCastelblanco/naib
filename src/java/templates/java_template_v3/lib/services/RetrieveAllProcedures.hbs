@@ -1,0 +1,42 @@
+// this is class generated from a class specific template. Only this class is affected if the template is changed. the name of the template is the same of the name of the class
+
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// entities
+import {{config.package}}.{{config.entity.path}}.{{entityName "ProcedureItem"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "RetrieveQuery"}};
+import {{config.package}}.{{config.schema.path}}.{{dtoName "ProcedureItem"}};
+import {{config.package}}.{{config.schema.path}}.{{dtoName "RetrieveQuery"}};
+import {{config.package}}.{{config.serviceExternalInterface.path}}.RetrieveAllProcedures;
+import {{config.package}}.{{config.mapper.path}}.{{mapperName "RetrieveQuery"}};
+import {{config.package}}.{{config.mapper.path}}.{{mapperName "ProcedureItem"}};
+
+// repositories
+import {{config.package}}.{{config.command.path}}.procedureCommand;
+ 
+public class RetrieveAllProceduresImpl implements RetrieveAllProcedures {
+
+	private static final Logger logger = LoggerFactory.getLogger(RetrieveProcedureImpl.class);
+	
+	private final ProcedureItemMapper {{mapperName "ProcedureItem"}}ProcedureItem;
+	private final RetrieveQueryMapper {{mapperName "RetrieveQuery"}}retrieveQuery;
+	private final procedureCommand procedureCommand;
+
+	// Constructor
+	public RetrieveAllProceduresImpl({{mapperName "RetrieveQuery"}} retrieveQueryMapper , {{mapperName "ProcedureItem"}} procedureItemMapper, procedureCommand procedureCommand) {
+		this.retrieveQueryMapper = retrieveQueryMapper;
+		this.ProcedureItemMapper = ProcedureItemMapper;
+		this.procedureCommand = procedureCommand;
+	}
+
+	public List<{{dtoName "ProcedureItem"}}> execute({{dtoName "retrieveQuery"}} retrieveQueryDTO){
+		logger.debug("RetrieveProcedure.execute()");
+		
+		List<{{dtoName "ProcedureItemMapper"}}> procedureItems = new ArrayList<>();
+
+		return procedureItems;
+	}
+
+}

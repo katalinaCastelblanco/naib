@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <artifactId>amc-amcor-pt-microservice-parent</artifactId>
+    <groupId>com.bankinter.base.amc.amcor.pt</groupId>
+    <version>0.0.5-SNAPSHOT</version>
+  </parent>
+
+  <groupId>{{config.groupId}}</groupId>
+  {{#each config.projects}}
+  {{#if (isEqual this.name 'domain')}}
+  <artifactId>{{this.artifactId}}</artifactId>
+  {{/if}}
+  {{/each }}
+  <version>0.0.1-SNAPSHOT</version>
+  <description>Microservice for {{model.name}}</description>
+
+  <dependencies>
+    <!-- Controller -->
+    {{#each config.projects}}
+    {{#unless (isEqual this.name 'domain')}}  
+    <dependency>
+      <groupId>{{../config.groupId}}</groupId>
+      <artifactId>{{this.artifactId}}</artifactId>
+      <version>0.0.1-SNAPSHOT</version>      
+    </dependency>
+      {{/unless}}
+      {{/each }}
+    <!-- Controller -->
+    <dependency>
+      <groupId>com.bankinter.base.amc.amcor.pt</groupId>
+      <artifactId>amc-amcor-pt-starter-web</artifactId>
+    </dependency>
+    {{#if (isEqual model.technicalPattern 'MongoDB')}}
+    <dependency>
+      <groupId>com.bankinter.base.amc.amcor.pt</groupId>
+      <artifactId>amc-amcor-pt-starter-mongodb</artifactId>
+    </dependency>
+    {{else if (isEqual model.technicalPattern 'SpringbootSQL')}}
+    <dependency>
+      <groupId>com.bankinter.base.amc.amcor.pt</groupId>
+      <artifactId>amc-amcor-pt-starter-jpa</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.microsoft.sqlserver</groupId>
+      <artifactId>mssql-jdbc</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.querydsl</groupId>
+      <artifactId>querydsl-apt</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    {{/if}}
+<dependency>
+      <groupId>com.bankinter.base.amc.amcor.pt</groupId>
+      <artifactId>amc-amcor-pt-starter-restclient</artifactId>
+    </dependency>    
+    <dependency>
+      <groupId>com.bankinter.base.amc.amcor.pt</groupId>
+      <artifactId>amc-amcor-pt-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.bankinter.base.amc.amcor</groupId>
+      <artifactId>amc-amcor-actuator</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.micrometer</groupId>
+      <artifactId>micrometer-registry-prometheus</artifactId>
+    </dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.bsc.maven</groupId>
+        <artifactId>maven-processor-plugin</artifactId>
+        <version>3.3.3</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>process</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <processors>
+            <processor>com.querydsl.apt.QuerydslAnnotationProcessor</processor>
+          </processors>
+        </configuration>
+      </plugin>
+    </plugins>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.jacoco</groupId>
+          <artifactId>jacoco-maven-plugin</artifactId>
+          <executions>
+            <execution>
+              <id>jacoco-check</id>
+              <goals>
+                <goal>check</goal>
+              </goals>
+              <configuration>
+                <excludes>
+                  <exclude>com/bankinter/base/amc/amcor/**/*</exclude>
+                </excludes>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>  
+</project>

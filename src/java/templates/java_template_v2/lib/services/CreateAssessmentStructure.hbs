@@ -1,0 +1,79 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+import org.bson.types.ObjectId;
+
+// import entities
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+import {{config.package}}.{{config.schema.path}}.{{enumName 'testStatus'}};
+import {{config.package}}.{{config.schema.path}}.{{enumName 'ControlRecordStatus'}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName 'CreateAssessmentStructure'}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName 'GetContextData'}};
+
+// Import specific libraries for this service
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.InputStream;
+ 
+public class {{domainServiceName model.name}} implements {{domainServiceInterfaceName model.name}}{
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);	
+	private final {{domainServiceInterfaceName 'GetContextData'}} getContextData;
+
+	public {{domainServiceName model.name}}({{domainServiceInterfaceName 'GetContextData'}} getContextData) {
+        this.getContextData = getContextData;
+    }
+
+	// This method will create the structure of the control record 
+	public {{entityName "ControlRecord"}} execute({{entityName "AssetType"}} assetType) {		
+		logger.debug("CreateAssessmentStructureImpl .execute()");
+
+		{{entityName "ContextData"}} contextData = this.getContextData.execute(assetType);
+
+		{{entityName "ControlRecord"}} controlRecord = new {{entityName "ControlRecord"}}();
+		controlRecord.setControlRecordStatus(ControlRecordStatusENUM.REQUESTED);
+		controlRecord.setAssetType(assetType);
+		controlRecord.setContextData(contextData);
+		controlRecord.setTests(new ArrayList<>());
+		
+		try (InputStream is = {{domainServiceName model.name}}.class.getClassLoader().getResourceAsStream("AssessmentConfiguration.json")) {
+			if (is == null) {
+				throw new BusinessException("500", "Assessment Configuration file not found");
+			}
+
+			ObjectMapper objectMapper = new ObjectMapper();
+			JsonNode jsonNode = objectMapper.readTree(is);
+
+			JsonNode types = jsonNode.get(controlRecord.getAssetType().getProtectedResourceName());
+			JsonNode structure = types.get(controlRecord.getAssetType().getProtectedResourceType().toString().toLowerCase());
+
+			if (structure != null) {
+				structure.forEach(test -> {
+					String testName = test.get("name").asText();
+					switch (testName) {
+						{{#each model.structure}}
+						case "{{javaName this}}":
+							{{javaName this}} {{camelCase this}} = new {{javaName this}}();
+							{{camelCase this}}.setOrder(test.get("order").asLong());
+							{{camelCase this}}.setTestStatus(TestStatusENUM.valueOf(test.get("testStatus").asText().toUpperCase()));
+							{{camelCase this}}.setStopOnFailing(test.get("stopOnFailing").asBoolean());
+							{{camelCase this}}.setId(new ObjectId().toString());
+							controlRecord.addTests({{camelCase this}});
+							break;
+
+						{{/each}}
+						default:
+							break;
+					}
+
+				});
+			}
+
+		} catch (Exception e) {
+			throw new BusinessException("500", "Error: " + e.getMessage());
+		}	
+		return controlRecord;
+	}
+}

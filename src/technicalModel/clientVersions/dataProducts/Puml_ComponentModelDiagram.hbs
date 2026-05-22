@@ -1,0 +1,97 @@
+@startuml
+'https://plantuml.com/component-diagram
+
+hide empty members
+title {{label}}
+header Component Diagram
+left to right direction
+
+Rectangle "API Space" {
+
+{{#each (itemsIn apis)}}
+
+Interface "{{name}}" as {{name}} <<api>> {
+    {{#if object.actionTerms}} 
+    {{#each (itemsIn object.actionTerms)}}
+    {{name}}
+    {{/each}}
+    {{/if}}
+    }
+{{/each}}
+    
+
+}
+
+        Rectangle "Core Domain" as core {
+        {{#with roots.controlRecord }}
+            interface "Control Record" as controlRecordRepository <<repo>> 
+        {{#each commands}}
+            class "{{label}}" as {{name}} <<command>> {
+                {{#if input}}(input) {{input}} {{/if}}
+                {{#if output}} (output) {{output}}{{/if}} 
+            }
+            {{#each exposedThrough}}
+                
+            {{/each}}
+        {{/each}}
+        {{/with}}
+
+        {{#with roots.configuration }}    interface "Configuration" as configurationRepository <<repo>> {{/with}}
+        {{#with roots.referenceData }}    interface "Reference Data" as referenceDataRepository <<repo>> {{/with}}
+            
+        {{#each domainServices}}
+            class "{{label}}" as {{name}} <<service>> {{#if extends}} #lightblue {{/if}} {
+                {{#if input}}(input) {{input}} {{/if}}
+                {{#if input}} (output) {{output}}{{/if}}
+            } 
+            {{#each exposedThrough}}
+                
+            {{/each}}
+        {{/each}}
+
+        }
+
+        Rectangle "Integration Space" as integration {
+            {{#each integrationAdapters}}
+            class "{{label}}" as {{name}} <<{{extends}}>> {{#if extends}} #lightblue {{/if}} {
+                    {{#if input}}(input) {{input}} {{/if}}
+                    {{#if output}} (output) {{output}}{{/if}}
+                    }
+            {{/each}}
+        }
+
+        {{#each externalDependencies}}
+            interface "{{label}}" as {{name}} <<{{type}}>>
+        {{/each}}
+
+        {{#with roots.controlRecord }}
+            {{#each commands}}
+            {{#each dependencies}}
+            {{this}} -- {{../name}}
+            {{/each}}
+            {{/each}}
+        {{/with}}
+
+        {{#each domainServices}}
+        {{#each dependencies}}
+        {{../name}} -- {{this}}
+        {{/each}}
+        {{/each}}
+
+        {{#each integrationAdapters}}
+            {{#each dependencies}}
+            {{../name}} -- {{this}}
+            {{/each}}
+        {{/each}}
+
+
+{{#each (itemsIn apis)}}
+    {{#if object.actionTerms}} 
+    {{#each (itemsIn object.actionTerms)}}
+    {{../name}} -- {{object.service}}: {{name}}
+    {{/each}}
+    {{/if}}
+{{/each}}
+
+
+@enduml

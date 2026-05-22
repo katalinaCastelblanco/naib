@@ -1,0 +1,14 @@
+.DS_Store
+/uploads/*
+!/uploads/.gitkeep
+/java/
+/test-snapshot/
+/static/diagrams/
+/static/downloads/
+.vscode
+.idea
+/local/
+.javaassets
+node_modules/
+node_modules
+.env

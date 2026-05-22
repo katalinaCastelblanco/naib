@@ -1,0 +1,47 @@
+package {{config.package}}.{{config.schema.path}};
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@DisplayName("Unit tests for {{javaName model.name}}DTO")
+class {{javaName model.name}}DTOTest {
+
+  private {{javaName model.name}}DTO dto;
+
+  @BeforeEach
+  void setUp() {
+    dto = new {{javaName model.name}}DTO();
+    // Set fields with sample data
+    // dto.setId("123");
+    // ...
+  }
+
+  @Test
+  @DisplayName("Should set and get all fields correctly")
+  void shouldSetAndGetFields() {
+    // dto.setId("123");
+    // assertThat(dto.getId()).isEqualTo("123");
+    // ... (add assertions for all fields)
+  }
+
+  @Test
+  @DisplayName("Should implement equals and hashCode correctly")
+  void shouldImplementEqualsAndHashCode() {
+    {{javaName model.name}}DTO dto2 = new {{javaName model.name}}DTO();
+    // Set fields with same sample data as dto
+    // dto2.setId("123");
+    // ...
+    assertThat(dto).isEqualTo(dto2);
+    assertThat(dto.hashCode()).isEqualTo(dto2.hashCode());
+  }
+
+  @Test
+  @DisplayName("Should implement toString correctly")
+  void shouldImplementToString() {
+    String str = dto.toString();
+    assertThat(str).contains("{{javaName model.name}}DTO");
+  }
+}

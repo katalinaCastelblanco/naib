@@ -1,0 +1,11 @@
+package {{config.package}}.{{config.commandInterface.path}};
+
+import java.util.Optional;
+import {{config.package}}.{{config.entity.path}}.ControlRecordEnt;
+ 
+public interface {{javaName model.name}} {
+    ControlRecordEnt create{{javaName model.controlRecord}}(ControlRecordEnt controlRecord);  
+    Optional<ControlRecordEnt> find{{javaName model.controlRecord}}ById(String controlRecordId);  
+    ControlRecordEnt update{{javaName model.controlRecord}}(ControlRecordEnt controlRecord);
+    ControlRecordEnt delete{{javaName model.controlRecord}}ById(String controlRecordId);  
+}

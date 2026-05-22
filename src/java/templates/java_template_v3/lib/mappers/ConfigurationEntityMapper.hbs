@@ -1,0 +1,46 @@
+package {{config.package}}.{{config.mapper.path}};
+
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
+import {{config.package}}.{{config.schema.path}}.ConfigurationEntityDTO;
+import {{config.package}}.{{config.entity.path}}.ConfigurationEntity;
+
+{{#each model.subTypes}}
+import {{../config.package}}.{{../config.schema.path}}.{{javaName schema}};
+import {{../config.package}}.{{../config.entity.path}}.{{javaName entity}};
+{{/each}}
+
+
+@Mapper(componentModel = "spring")
+public interface ConfigurationEntityMapper {
+    ConfigurationEntityMapper INSTANCE = Mappers.getMapper(ConfigurationEntityMapper.class);
+
+    default ConfigurationEntity toEntity(ConfigurationEntityDTO dto) {
+        return switch (dto) {
+            {{#each model.subTypes}}
+            case {{javaName schema}} {{camelCase schema}} -> to{{javaName entity}}({{camelCase schema}});
+            {{/each}}
+        
+            default -> throw new IllegalArgumentException("Unknown ConfigurationEntityDTO type: " + dto.getClass().getName());
+        };
+    }
+
+    {{#each model.subTypes}}
+    {{javaName entity}} to{{javaName entity}}({{javaName schema}} dto);
+    {{/each}}
+
+
+    default ConfigurationEntityDTO toDto(ConfigurationEntity entity) {
+        return switch (entity) {
+            {{#each model.subTypes}}
+            case {{javaName entity}} {{camelCase entity}} -> to{{javaName schema}}({{camelCase entity}});
+            {{/each}}
+            
+            default -> throw new IllegalArgumentException("Unknown ConfigurationEntity type: " + entity.getClass().getName());
+        };
+    }
+    
+    {{#each model.subTypes}}
+    {{javaName schema}} to{{javaName schema}}({{javaName entity}} entity);
+    {{/each}}
+}

@@ -1,0 +1,6 @@
+{{javaName input}} {{camelCase input}}Input = new {{javaName input}}();
+// map data to input entity before calling the adaptor
+{{#each input.properties}}
+// {{../input}}Input.set{{javaName name}}(...);
+{{/each}}
+{{javaName output}} {{camelCase output}}Output = this.{{name}}.execute({{camelCase input}}Input);

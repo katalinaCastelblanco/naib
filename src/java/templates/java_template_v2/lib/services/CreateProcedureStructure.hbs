@@ -1,0 +1,100 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+
+// import entities
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+import {{config.package}}.{{config.schema.path}}.{{enumName 'WorkstepStatus'}};
+import {{config.package}}.{{config.schema.path}}.{{enumName 'ControlRecordStatus'}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "FlowCondition"}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName 'CreateProcedureStructure'}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName 'GetContextDataProcess'}};
+
+// Import specific libraries for this service
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.InputStream;
+ 
+public class {{domainServiceName model.name}} implements {{domainServiceInterfaceName model.name}}{
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);	
+	private final {{domainServiceInterfaceName 'GetContextDataProcess'}} getContextDataProcess;
+	private static final String WORKSTEP_STATUS_STRING = "WorkstepStatus";
+
+	public {{domainServiceName model.name}}({{domainServiceInterfaceName 'GetContextDataProcess'}} getContextDataProcess) {
+        this.getContextDataProcess = getContextDataProcess;
+    }
+
+	// This method will create the structure of the control record 
+	public {{entityName "ControlRecord"}} execute({{entityName "AssetType"}} assetType) {		
+		logger.debug("CreateProcedureStructureImpl .execute()");
+
+		{{entityName "ContextData"}} contextData = this.getContextDataProcess.execute(assetType);
+
+		{{entityName "ControlRecord"}} controlRecord = new {{entityName "ControlRecord"}}();
+		controlRecord.setControlRecordStatus(ControlRecordStatusENUM.IN_PROGRESS);
+		controlRecord.setAssetType(assetType);
+		controlRecord.setContextData(contextData);
+		controlRecord.setWorksteps(new ArrayList<>());
+		controlRecord.setFlowConditions(new ArrayList<>());
+		
+		try (InputStream is = {{domainServiceName model.name}}.class.getClassLoader().getResourceAsStream("ProcessConfiguration.json")) {
+			if (is == null) {
+				throw new BusinessException("500", "Process Configuration file not found");
+			}
+
+			ObjectMapper objectMapper = new ObjectMapper();
+			JsonNode jsonNode = objectMapper.readTree(is);
+
+			JsonNode structure = jsonNode.get(controlRecord.getAssetType().getTypeCode().toString());
+
+			if (structure != null && structure.has("worksteps")) {
+				JsonNode worksteps = structure.get("worksteps");
+				worksteps.forEach(workstep -> {
+					if (workstep.has("preconditions") && workstep.has("postconditions")) {
+						JsonNode preconditions = workstep.get("preconditions");
+						List<{{entityName "FlowCondition"}}> preconditionsList = new ArrayList<>();
+						preconditions.forEach(flowCondition -> {
+							{{entityName "FlowCondition"}} flowConditionAux = new {{entityName "FlowCondition"}}();
+							flowConditionAux.setLabel(flowCondition.asText());
+							preconditionsList.add(flowConditionAux);
+						});
+
+						JsonNode postconditions = workstep.get("postconditions");
+						List<{{entityName "FlowCondition"}}> postconditionsList = new ArrayList<>();
+						postconditions.forEach(flowCondition -> {
+							{{entityName "FlowCondition"}} flowConditionAux = new {{entityName "FlowCondition"}}();
+							flowConditionAux.setLabel(flowCondition.asText());
+							postconditionsList.add(flowConditionAux);
+						});
+
+						String workstepName = workstep.get("name").asText();
+						switch (workstepName) {							
+							{{#each model.structure}}
+							case "{{javaName this}}":
+								{{javaName this}} {{camelCase this}} = new {{javaName this}}();
+								{{camelCase this}}.setWorkstepStatus(WorkstepStatusENUM.valueOf(workstep.get(WORKSTEP_STATUS_STRING).asText()));
+								{{camelCase this}}.setPreconditions(preconditionsList);
+								{{camelCase this}}.setPostconditions(postconditionsList);
+								{{camelCase this}}.setExecutionPartyReference("Reference");
+								controlRecord.addWorksteps({{camelCase this}});
+								break;
+
+							{{/each}}
+							default:
+								break;
+						}
+
+					}
+				});
+			}
+		} catch (Exception e) {
+			throw new BusinessException("500", "Error: " + e.getMessage());
+		}
+
+		return controlRecord;
+	}
+}

@@ -1,0 +1,57 @@
+package {{config.package}}.{{config.repository.path}};
+
+import {{config.package}}.{{config.entity.path}}.{{javaName model.name}};
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+
+import java.util.Optional;
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@DataJpaTest
+@DisplayName("Integration tests for {{javaName model.name}}Repository")
+class {{javaName model.name}}RepositoryTest {
+
+  @Autowired
+  private {{javaName model.name}}Repository repository;
+
+  private {{javaName model.name}} sampleEntity;
+
+  @BeforeEach
+  void setUp() {
+    sampleEntity = new {{javaName model.name}}();
+    // Set sampleEntity fields with sample data
+    // sampleEntity.setId("123");
+    // ...
+  }
+
+  @Test
+  @DisplayName("Should save and retrieve entity successfully")
+  void givenEntity_whenSaveAndFindById_thenEntityFound() {
+    repository.save(sampleEntity);
+    Optional<{{javaName model.name}}> result = repository.findById(sampleEntity.getId());
+    assertThat(result).isPresent();
+    assertThat(result.get()).isEqualTo(sampleEntity);
+  }
+
+  @Test
+  @DisplayName("Should return all entities")
+  void whenFindAll_thenReturnEntityList() {
+    repository.save(sampleEntity);
+    List<{{javaName model.name}}> result = repository.findAll();
+    assertThat(result).contains(sampleEntity);
+  }
+
+  @Test
+  @DisplayName("Should delete entity by ID")
+  void givenId_whenDeleteById_thenEntityDeleted() {
+    repository.save(sampleEntity);
+    repository.deleteById(sampleEntity.getId());
+    Optional<{{javaName model.name}}> result = repository.findById(sampleEntity.getId());
+    assertThat(result).isNotPresent();
+  }
+}

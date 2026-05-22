@@ -1,0 +1,62 @@
+from typing import List, Optional
+from enum import Enum
+from datetime import date
+from datetime import datetime
+from fastapi import FastAPI
+from pydantic import BaseModel
+ 
+
+app = FastAPI()
+
+# Pydantic schema
+class ObjectReference(BaseModel):
+    """ object use to reference to external objects """
+    objectType: str
+    objectId: str
+
+{{#each entities}}
+{{#each properties}}
+{{#if enumValues}}
+class {{javaName name}}Enum (str, Enum):
+    """ {{documentation}} """
+    {{#each (string2Array enumValues ' ')}}
+    {{lowerCase this}} = "{{this}}"
+    {{/each}}
+
+{{/if}}
+{{/each}}
+{{/each}}
+
+{{#each entities}}
+class {{javaName name}}{{#if extends}}({{javaName extends}}){{else}}(BaseModel){{/if}}:
+    """ {{documentation}} """
+    {{#if (isEqual properties.length 0)}}
+    pass
+    {{/if}}
+    {{#each properties}}
+    {{#if (isEqual this.type 'array')}}
+    {{camelCase name}}: List[{{translatePropertyType this}}] = []
+    {{else}}
+    {{#if enumValues}}
+    {{camelCase name}}: {{javaName name}}Enum
+    {{else}}
+    {{camelCase name}}: {{translatePropertyType this}}
+    {{/if}}
+    {{/if}}
+    {{/each}}
+
+{{/each}}  
+# Root endpoint
+@app.get("/")
+def read_root():
+    return {"message": "FastAPI is running!"}
+
+# Path + query example
+@app.get("/items/{item_id}")
+def read_item(item_id: int, q: str = None):
+    return {"item_id": item_id, "q": q}
+
+# POST endpoint with data validation
+@app.post("/items/")
+def create_item(item: AssetType):
+    return {"received_item": item}

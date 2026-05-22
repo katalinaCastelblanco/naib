@@ -1,0 +1,12 @@
+{
+  "Payments": "This service will process payments",
+  "PaymentInitiation": "This service will initiate and manage payments",
+  "LimitsConfiguration": "These endpoints will manage the limits configuration",
+  "ResourceGroupsConfiguration": "These endpoints will manage the resource groups configuration",
+  "FinancialTransaction": "Endpoints to retrieve financial transactions",
+  "SPINSubscriptors": "Endpoints to access third party for SPIN Subscriptors",
+  "PhonePayment": "Endpoints to access third party for Phone Payments Service",
+  "IBANverificationRecord": "Endpoints to access third party for IBAN Verification Records",
+  "QuestionnaireEnquireRecord": "Endpoints to access third party for Questionnaire Enquire Records",
+  "QuestionnaireSaveRecord": "Endpoints to access third party for Questionnaire Save Records"
+}

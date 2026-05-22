@@ -1,0 +1,66 @@
+# Node modules (will be installed in container)
+node_modules
+npm-debug.log
+
+# Git files
+.git
+.gitignore
+.gitattributes
+
+# IDE files
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Documentation (not needed in container)
+*.md
+!SETUP_INSTRUCTIONS.md
+
+# Test files
+test/
+*.test.js
+*.spec.js
+
+# Development files
+.env.example
+.env.local
+.env.development
+
+# Build artifacts
+dist/
+build/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Logs
+logs/
+*.log
+
+# Local development directories
+local/
+test-snapshot/
+
+# Generated files that will be created at runtime
+uploads/*
+!uploads/.gitkeep
+java/
+static/diagrams/*
+static/downloads/*
+
+# CI/CD files
+.github/
+.gitlab-ci.yml
+.travis.yml
+
+# Docker files
+Dockerfile.dev
+docker-compose*.yml

@@ -1,0 +1,70 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// import entities
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+
+// import services and commands
+{{#each model.imports.services}}
+import {{../config.package}}.{{../config.serviceInterface.path}}.{{domainServiceInterfaceName this}};
+{{/each}}
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName 'ExecuteWorkstep'}};
+{{#each model.imports.adaptors}}
+import {{../config.package}}.{{../config.adaptor.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.commands}}
+import {{../config.package}}.{{../config.command.path}}.{{javaName this}};
+{{/each}}
+{{#each model.imports.repos}}
+import {{../config.package}}.{{../config.repository.path}}.{{javaName this}};
+{{/each}}
+{{#each model.dependencies}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName input}};
+{{/each}}
+
+// ATTENTION, YOU'LL HAVE TO ADD SOME IMPORTS HERE
+ 
+public class {{domainServiceName model.name}} implements {{domainServiceInterfaceName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);
+
+	{{#each model.dependencies}}
+	private final {{domainServiceInterfaceName name}} {{camelCase name}};
+	{{/each}}
+	
+	// Constructor
+	public {{domainServiceName model.name}}(
+		{{#each model.dependencies}}
+		{{domainServiceInterfaceName name}} {{camelCase name}}{{#unless @last}},{{else}}) { {{/unless}}
+		{{/each}} 		
+				
+		{{#each model.dependencies}}
+			this.{{camelCase name}} = {{camelCase name}};
+		{{/each}}
+		}
+
+	public {{entityName "Workstep"}} execute({{entityName "ExecuteWorkstepInput"}} executeWorkstepInput) {
+
+		// depending of the type of workstep and specific resolution service is called
+		{{#each model.dependencies}}
+		if (executeWorkstepInput.getWorkstep() instanceof {{javaName input}}) {
+			return this.{{camelCase name}}.execute(({{javaName input}}) executeWorkstepInput.getWorkstep(), executeWorkstepInput.getContextData(), executeWorkstepInput.getAssetType());
+		}
+		{{/each}}	
+
+		throw new BusinessException("400", "Workstep type not supported: " + executeWorkstepInput.getWorkstep().getClass().getName());
+	}
+	
+	/* ------- Documentation Provided -------------
+    
+	Documentation: 
+
+
+	*/
+
+}

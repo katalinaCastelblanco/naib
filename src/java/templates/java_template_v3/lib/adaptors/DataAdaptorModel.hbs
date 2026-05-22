@@ -1,0 +1,67 @@
+package {{config.package}}.{{config.adaptor.path}};
+
+import java.util.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import {{config.base_package_path}}.exception.BusinessException; 
+import {{config.package}}.{{config.adaptorInterface.path}}.{{javaName model.name}}; 
+import {{config.package}}.{{config.adaptorConsumer.path}}.{{javaName model.name}}Consumer; 
+{{#each model.imports.entities}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/each}}
+
+// Structure pregenerated for on a Data Adaptor
+// pending add the dependencies with Database access technical services
+ 
+public class {{javaName model.name}}Impl implements {{javaName model.name}}{
+
+	private static final Logger logger = LoggerFactory.getLogger({{javaName model.name}}.class);
+	private final {{javaName model.name}}Consumer {{camelCase model.name}}Consumer;
+
+	public {{javaName model.name}}Impl({{javaName model.name}}Consumer {{camelCase model.name}}Consumer) {
+		this.{{camelCase model.name}}Consumer = {{camelCase model.name}}Consumer;
+	}
+
+	public {{javaName model.output.name}} execute({{javaName model.input.name}} inputClass){
+
+		// this service will access an external database and retrieve / update information 
+
+	
+	{{javaName model.output.name}} {{model.output.name}}Output = {{javaName model.output.name}}.builder().build();
+
+
+	// implement the integration logic here
+
+	{{#each model.output.properties}}
+		// {{../model.output.name}}Input.set{{javaName name}}(...)
+	{{/each}}
+
+	return {{model.output.name}}Output;
+
+	}
+	
+	/* ------- Documentation Provided -------------
+	
+	{{#with model}}
+
+	name: {{name}}
+    input class: {{input}}
+	output class: {{output}}
+	Events to generate: 
+	{{#each events}}
+	- {{this}}
+	{{/each}}
+	Dependencies:
+	{{#each dependencies}}
+		- type: {{type}}
+		- label: {{label}}
+		- uri: {{uri}}
+		- service: {{service}}
+		- provider: {{provider}}
+		- documentation: {{documentation}}
+	{{/each}}
+    
+	Documentation: {{documentation}}
+
+	{{/with}}
+	*/

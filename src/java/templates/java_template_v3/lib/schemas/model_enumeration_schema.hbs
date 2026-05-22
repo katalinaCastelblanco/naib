@@ -1,0 +1,11 @@
+package {{config.package}}.{{config.schema.path}};
+
+import java.util.*;
+
+public enum {{javaName model.name}}ENUMDTO {
+
+{{#each (getEnumValues model.enumValues)}}
+    {{this}}{{#if @last}}{{else}},{{/if}} 
+{{/each}}
+
+}

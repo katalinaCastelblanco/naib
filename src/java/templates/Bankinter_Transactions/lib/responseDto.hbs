@@ -1,0 +1,18 @@
+package {{config.package}}.{{config.responseDtoPath}};
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.io.Serial;
+import java.io.Serializable;
+
+public record {{getResponseDTO model.name}}(
+    {{#each model.input}}
+    {{#each fields}}
+        @JsonProperty("{{name}}")
+        String {{name}},
+    {{/each}}
+    {{/each}}
+) implements Serializable {
+    @Serial
+    private static final long serialVersionUID = -8015919180385466455L;
+}

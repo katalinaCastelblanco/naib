@@ -1,0 +1,80 @@
+package {{config.package}}.{{config.entity.path}};
+
+{{> ImportsJavaUtils}}
+import java.io.Serial;
+import java.io.Serializable;
+{{#each model.imports.entities}}
+{{#if (endsWith this "ENUM")}} 
+import {{../config.package}}.{{../config.schema.path}}.{{javaName this}};
+{{else}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this}};
+{{/if}}
+{{/each}}
+{{!-- {{#if model.extends}}
+{{#each model.superProperties}}
+{{#if (endsWith this.name "ENUM")}} 
+import {{../config.package}}.{{../config.schema.path}}.{{javaName this.name}}ENUM;
+{{else}}
+import {{../config.package}}.{{../config.entity.path}}.{{javaName this.name}};
+{{/if}}
+{{/each}}
+{{/if}} --}}
+
+public class {{javaName model.name}}{{#if model.extends}} extends {{javaName model.extends}} {{/if}} implements Serializable {
+    {{#each model.properties}}    
+    private {{> attributeType}};
+    {{/each}}
+
+    @Serial
+    private static final long serialVersionUID = {{generateSerial}};
+
+    public {{javaName model.name}}(){}
+
+    {{#if (or (hasElements model.properties) (hasElements model.superProperties))}}
+    public {{javaName model.name}}({{#if model.extends}}{{#each model.superProperties}}{{> attributeType}}{{#unless @last}}, {{/unless}}{{/each}}{{/if}}{{#if model.extends}}{{#if model.properties}},{{/if}}{{/if}}{{#each model.properties}}{{> attributeType}}{{#unless @last}}, {{/unless}}{{/each}}){
+        {{#if model.extends}}
+        super({{#each model.superProperties}}{{this.name}}{{#unless @last}}, {{/unless}}{{/each}});
+        {{/if}}
+        {{#each model.properties}}
+        this.{{camelCase this.name}} = {{camelCase this.name}};
+        {{/each}}
+    }
+
+    {{/if}}
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    public List<{{javaName this.object}}> get{{javaName this.name}}() {
+        return {{camelCase this.name}};
+    }
+    {{else}}
+    public {{translatePropertyType this}} get{{javaName this.name}}() {
+        return {{camelCase this.name}};
+    }
+    {{/if}}
+
+    {{/each}} 
+    {{!-- Setters --}}
+    {{#each model.properties}}
+    {{#if (isObjectArray this.type)}}
+    public void set{{javaName this.name}}(List<{{javaName this.object}}> {{camelCase this.name}}) {
+        this.{{camelCase this.name}} = {{camelCase this.name}};
+    }
+    public void add{{javaName this.name}}({{javaName this.object}} {{camelCase this.name}}) {
+        this.{{camelCase this.name}}.add({{camelCase this.name}});
+    }
+    {{else}}
+    public void set{{javaName this.name}}({{translatePropertyType this}} {{camelCase this.name}}){
+        this.{{camelCase this.name}} = {{camelCase this.name}};
+    }
+    {{/if}}
+
+    {{/each}} 
+    @Override
+    public String toString() {
+        return "{{javaName model.name}}{" +
+            {{#each model.properties}}
+            "{{camelCase this.name}} = " + {{camelCase this.name}} +
+            {{/each}}
+            '}';
+    }
+}

@@ -1,0 +1,2385 @@
+[
+    {
+        "pattern": "BASE",
+        "controlRecord": {
+            "commands": [
+                {
+                    "name": "createControlRecord",
+                    "label": "Create Control Record",
+                    "events": [
+                        "#/components/events/ControlRecordStateChangeEvent"
+                    ],
+                    "input": "#/components/entities/CreateControlRecord_Input"
+                }
+            ]
+        },
+        "entities": [
+            {
+                "name": "CreateControlRecordService_Input",
+                "label": "CreateControlRecord Service Input",
+                "properties": [
+                    {
+                        "name": "classifiedBy",
+                        "type": "array",
+                        "values": "#/components/entities/Classification"
+                    },
+                    {
+                        "name": "hasRoles",
+                        "type": "array",
+                        "values": "#/components/entities/RolePlayer"
+                    },
+                    {
+                        "name": "involvedIn",
+                        "type": "array",
+                        "values": "#/components/entities/BusinessObjectReference"
+                    },
+                    {
+                        "name": "contextData",
+                        "type": "object",
+                        "values": "#/components/entities/ContextData"
+                    },
+                    {
+                        "name": "behaviorQualifiers",
+                        "type": "array",
+                        "values": "#/components/entities/BehaviorQualifierType"
+                    }
+                ]
+            },
+            {
+                "name": "ControlRecord",
+                "label": "Control Record",
+                "properties": [
+                    {
+                        "name": "classifiedBy",
+                        "type": "array",
+                        "values": "#/components/entities/Classification"
+                    },
+                    {
+                        "name": "assessedBy",
+                        "type": "array",
+                        "values": "#/components/entities/Assessment"
+                    },
+                    {
+                        "name": "hasRoles",
+                        "type": "array",
+                        "values": "#/components/entities/RolePlayer"
+                    },
+                    {
+                        "name": "changedByEvents",
+                        "type": "array",
+                        "values": "#/components/entities/ChangeEvent"
+                    },
+                    {
+                        "name": "involvedIn",
+                        "type": "array",
+                        "values": "#/components/entities/BusinessObjectReference"
+                    }
+                ]
+            },
+            {
+                "name": "GetContextDataService_Input",
+                "label": "Reference Data"
+            },
+            {
+                "name": "createControlRecordStructureService_Input",
+                "label": "createControlRecordStructureService_Input"
+            },
+            {
+                "name": "BehaviorQualifierList",
+                "label": "BehaviorQualifierList",
+                "properties": [
+                    {
+                        "name": "behaviorQualifiers",
+                        "type": "array",
+                        "object": "#/entities/behaviorQualifierTypes/BehaviorQualifierType"
+                    }
+                ]
+            },
+            {
+                "name": "CreateControlRecord_Input",
+                "label": "CreateControlRecord_Input",
+                "properties": [
+                    {
+                        "name": "classifiedBy",
+                        "type": "array",
+                        "values": "#/components/entities/Classification"
+                    },
+                    {
+                        "name": "assessedBy",
+                        "type": "array",
+                        "values": "#/components/entities/Assessment"
+                    },
+                    {
+                        "name": "hasRoles",
+                        "type": "array",
+                        "values": "#/components/entities/RolePlayer"
+                    },
+                    {
+                        "name": "changedByEvents",
+                        "type": "array",
+                        "values": "#/components/entities/ChangeEvent"
+                    },
+                    {
+                        "name": "involvedIn",
+                        "type": "array",
+                        "values": "#/components/entities/BusinessObjectReference"
+                    },
+                    {
+                        "name": "contextData",
+                        "type": "object",
+                        "values": "#/components/entities/ContextData"
+                    },
+                    {
+                        "name": "behaviorQualifiers",
+                        "type": "array",
+                        "values": "#/components/entities/BehaviorQualifierType"
+                    }
+                ]
+            }
+        ],
+        "domainServices": [
+            {
+                "name": "CreateControlRecordService",
+                "label": "Create Procedure",
+                "events": [],
+                "annotations": [],
+                "dependencies": [],
+                "input": "CreateControlRecordService_Input",
+                "output": "Procedure"
+            },
+            {
+                "name": "createControlRecordStructure",
+                "label": "Create Control Record Structure",
+                "events": [],
+                "annotations": [],
+                "dependencies": [],
+                "input": "CreateControlRecordStructureService_Input",
+                "output": "BehaviorQualifierList"
+            }
+        ],
+        "apis": {
+            "coreApi": {
+                "apiSchemas": [
+                    {
+                        "name": "ResourceID",
+                        "required": [
+                            "resource_id"
+                        ],
+                        "type": "object",
+                        "properties": [
+                            {
+                                "name": "resource_id",
+                                "type": "string"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "GenericError",
+                        "required": [
+                            "code"
+                        ],
+                        "type": "object",
+                        "properties": [
+                            {
+                                "name": "code",
+                                "type": "string"
+                            },
+                            {
+                                "name": "description",
+                                "type": "string"
+                            },
+                            {
+                                "name": "message",
+                                "type": "string"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Currency_Amount",
+                        "required": [
+                            "amount",
+                            "currencyCode"
+                        ],
+                        "type": "object",
+                        "properties": [
+                            {
+                                "name": "amount",
+                                "title": "Amount",
+                                "type": "number",
+                                "format": "double"
+                            },
+                            {
+                                "name": "currencyCode",
+                                "title": "Currency Code",
+                                "type": "string"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "ControlRecord_list_item",
+                        "required": [
+                            "id",
+                            "type"
+                        ],
+                        "type": "object",
+                        "properties": [
+                            {
+                                "name": "id",
+                                "type": "string"
+                            },
+                            {
+                                "name": "type",
+                                "title": "type",
+                                "type": "string"
+                            },
+                            {
+                                "name": "status",
+                                "type": "string"
+                            },
+                            {
+                                "name": "externalReference",
+                                "type": "string"
+                            },
+                            {
+                                "name": "assetType",
+                                "type": "string"
+                            },
+                            {
+                                "name": "usageContexts",
+                                "title": "Usage Contexts",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/UsageContext"
+                                }
+                            },
+                            {
+                                "name": "timestampCreation",
+                                "title": "Timestamp of Creation",
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "name": "timestampUpdate",
+                                "title": "Timestamp of Update",
+                                "type": "string",
+                                "format": "date-time"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "ControlRecord_list",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ControlRecord_list_item"
+                        }
+                    },
+                    {
+                        "name": "BehaviorQualifier_List_Item",
+                        "required": [
+                            "id",
+                            "type"
+                        ],
+                        "type": "object",
+                        "properties": [
+                            {
+                                "name": "id",
+                                "type": "string"
+                            },
+                            {
+                                "name": "type",
+                                "type": "string"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "ControlRecord_Create",
+                        "required": [
+                            "externalReference"
+                        ],
+                        "type": "object",
+                        "properties": [
+                            {
+                                "name": "usageContexts",
+                                "title": "Usage Contexts",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/UsageContext"
+                                }
+                            },
+                            {
+                                "name": "externalReference",
+                                "type": "string"
+                            },
+                            {
+                                "name": "assetType",
+                                "$ref": "#/components/schemas/AssetType"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "UsageContext",
+                        "type": "object",
+                        "properties": [
+                            {
+                                "name": "contextType",
+                                "title": "Context Type",
+                                "type": "string"
+                            },
+                            {
+                                "name": "contextId",
+                                "title": "Context Id",
+                                "type": "string"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "EventReference",
+                        "type": "object",
+                        "properties": [
+                            {
+                                "name": "eventId",
+                                "title": "id",
+                                "type": "string"
+                            },
+                            {
+                                "name": "eventType",
+                                "title": "Event Type",
+                                "type": "string",
+                                "enum": [
+                                    "CREATION",
+                                    "ASSESSMENT"
+                                ]
+                            },
+                            {
+                                "name": "eventSource",
+                                "title": "Event Source",
+                                "type": "string",
+                                "enum": [
+                                    "INTERNAL",
+                                    "EXTERNAL_DEFAULT"
+                                ]
+                            },
+                            {
+                                "name": "eventTimestamp",
+                                "type": "string",
+                                "format": "date-time"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "ExternalReference",
+                        "required": [
+                            "externalId",
+                            "externalSource"
+                        ],
+                        "type": "object",
+                        "properties": [
+                            {
+                                "name": "externalId",
+                                "title": "External Id",
+                                "type": "string"
+                            },
+                            {
+                                "name": "externalSource",
+                                "type": "string"
+                            }
+                        ]
+                    }
+                ],
+                "apiResponses": [
+                    {
+                        "name": "ResourceCreated",
+                        "description": "Resource Created",
+                        "content": {
+                            "type": "application/json",
+                            "schema": {
+                                "$ref": "#/components/schemas/ResourceID"
+                            }
+                        }
+                    },
+                    {
+                        "name": "NotFound",
+                        "description": "Resource not found",
+                        "content": {
+                            "type": "application/json",
+                            "schema": {
+                                "$ref": "#/components/schemas/GenericError"
+                            }
+                        }
+                    },
+                    {
+                        "name": "BadRequest",
+                        "description": "Business Error Found",
+                        "content": {
+                            "type": "application/json",
+                            "schema": {
+                                "$ref": "#/components/schemas/GenericError"
+                            }
+                        }
+                    },
+                    {
+                        "name": "ResourceUpdated",
+                        "description": "Resource Updated",
+                        "content": {}
+                    },
+                    {
+                        "name": "UnexpectedError",
+                        "description": "Unexpected Error",
+                        "content": {
+                            "type": "application/json",
+                            "schema": {
+                                "$ref": "#/components/schemas/GenericError"
+                            }
+                        }
+                    },
+                    {
+                        "name": "ResourceDeleted",
+                        "description": "Resource is Deleted",
+                        "content": {}
+                    },
+                    {
+                        "name": "ControlRecordRetrieved",
+                        "description": "ControlRecord Details Retrieved",
+                        "content": {
+                            "type": "application/json",
+                            "schema": {
+                                "$ref": "#/components/schemas/ControlRecord_Details"
+                            }
+                        }
+                    },
+                    {
+                        "name": "ControlRecordListRetrieved",
+                        "description": "Control Record List Retrieved",
+                        "content": {
+                            "type": "application/json",
+                            "schema": {
+                                "$ref": "#/components/schemas/ControlRecord_list"
+                            }
+                        }
+                    },
+                    {
+                        "name": "QualifierRetrieved",
+                        "description": "ControlRecord Details Retrieved",
+                        "content": {
+                            "type": "application/json",
+                            "schema": {
+                                "$ref": "#/components/schemas/Qualifier_Details"
+                            }
+                        }
+                    },
+                    {
+                        "name": "QualifierListRetrieved",
+                        "description": "Control Record List Retrieved",
+                        "content": {
+                            "type": "application/json",
+                            "schema": {
+                                "$ref": "#/components/schemas/Qualifier_list"
+                            }
+                        }
+                    }
+                ],
+                "apiPaths": [
+                    {
+                        "name": "/control-records/{control_record_id}",
+                        "operations": [
+                            {
+                                "name": "get",
+                                "tags": [],
+                                "operationId": "GetControlRecord",
+                                "parameters": [
+                                    {
+                                        "name": "control_record_id",
+                                        "in": "path",
+                                        "required": true,
+                                        "style": "simple",
+                                        "explode": false,
+                                        "schema": {
+                                            "type": "string"
+                                        }
+                                    }
+                                ],
+                                "responses": [
+                                    {
+                                        "code": "200",
+                                        "$ref": "#/components/responses/ControlRecord_Details"
+                                    },
+                                    {
+                                        "code": "404",
+                                        "$ref": "#/components/responses/NotFound"
+                                    },
+                                    {
+                                        "code": "500",
+                                        "$ref": "#/components/responses/UnexpectedError"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "delete",
+                                "tags": [],
+                                "operationId": "DeleteControlRecord",
+                                "parameters": [
+                                    {
+                                        "name": "control_record_id",
+                                        "in": "path",
+                                        "required": true,
+                                        "style": "simple",
+                                        "explode": false,
+                                        "schema": {
+                                            "type": "string"
+                                        }
+                                    }
+                                ],
+                                "responses": [
+                                    {
+                                        "code": "206",
+                                        "$ref": "#/components/responses/ResourceDeleted"
+                                    },
+                                    {
+                                        "code": "404",
+                                        "$ref": "#/components/responses/NotFound"
+                                    },
+                                    {
+                                        "code": "400",
+                                        "$ref": "#/components/responses/BadRequest"
+                                    },
+                                    {
+                                        "code": "500",
+                                        "$ref": "#/components/responses/UnexpectedError"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "/control_records",
+                        "operations": [
+                            {
+                                "name": "get",
+                                "tags": [],
+                                "operationId": "GetAllControlRecords",
+                                "parameters": [],
+                                "responses": [
+                                    {
+                                        "code": "200",
+                                        "$ref": "#/components/responses/ControlRecord_Details"
+                                    },
+                                    {
+                                        "code": "500",
+                                        "$ref": "#/components/responses/UnexpectedError"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "post",
+                                "tags": [],
+                                "operationId": "CreateControlRecord",
+                                "parameters": [],
+                                "requestBody": {
+                                    "content": {
+                                        "application/json": {
+                                            "schema": {
+                                                "$ref": "#/components/schemas/ControlRecord_Create"
+                                            }
+                                        }
+                                    },
+                                    "required": true
+                                },
+                                "responses": [
+                                    {
+                                        "code": "201",
+                                        "$ref": "#/components/responses/ResourceCreated"
+                                    },
+                                    {
+                                        "code": "400",
+                                        "$ref": "#/components/responses/BadRequest"
+                                    },
+                                    {
+                                        "code": "500",
+                                        "$ref": "#/components/responses/UnexpectedError"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "/control-records/{control_record_id}/behavior-qualifiers",
+                        "operations": [
+                            {
+                                "name": "post",
+                                "tags": [],
+                                "summary": "Create Qualifier",
+                                "operationId": "CreateQualifier",
+                                "parameters": [
+                                    {
+                                        "name": "control_record_id",
+                                        "in": "path",
+                                        "required": true,
+                                        "style": "simple",
+                                        "explode": false,
+                                        "schema": {
+                                            "type": "string"
+                                        }
+                                    }
+                                ],
+                                "requestBody": {
+                                    "content": {
+                                        "application/json": {
+                                            "schema": {
+                                                "$ref": "#/components/schemas/ControlRecordCreate"
+                                            }
+                                        }
+                                    },
+                                    "required": true
+                                },
+                                "responses": [
+                                    {
+                                        "code": "201",
+                                        "$ref": "#/components/responses/ResourceCreated"
+                                    },
+                                    {
+                                        "code": "404",
+                                        "$ref": "#/components/responses/NotFound"
+                                    },
+                                    {
+                                        "code": "400",
+                                        "$ref": "#/components/responses/BadRequest"
+                                    },
+                                    {
+                                        "code": "500",
+                                        "$ref": "#/components/responses/UnexpectedError"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "get",
+                                "tags": [],
+                                "summary": "Get Qualifiers",
+                                "operationId": "GetQualifiers",
+                                "parameters": [
+                                    {
+                                        "name": "control_record_id",
+                                        "in": "path",
+                                        "required": true,
+                                        "style": "simple",
+                                        "explode": false,
+                                        "schema": {
+                                            "type": "string"
+                                        }
+                                    }
+                                ],
+                                "responses": [
+                                    {
+                                        "code": "200",
+                                        "$ref": "#/components/responses/QualifierList"
+                                    },
+                                    {
+                                        "code": "404",
+                                        "$ref": "#/components/responses/NotFound"
+                                    },
+                                    {
+                                        "code": "500",
+                                        "$ref": "#/components/responses/UnexpectedError"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    {
+        "pattern": "Catalog",
+        "controlRecord": {
+            "genericArtifact": "Directory Entry",
+            "properties": [
+                {
+                    "name": "Control Record Status",
+                    "type": "list",
+                    "values": "{PROVISIONAL, ACTIVE, REPLACED, CANCELLED}"
+                }
+            ],
+            "commands": [
+                {
+                    "name": "AddProperty",
+                    "label": "Add Property",
+                    "events": [],
+                    "input": "Property"
+                }
+            ]
+        },
+        "behaviorQualifierType": {
+            "name": "Property",
+            "acceptDependencies": false,
+            "properties": [
+                {
+                    "name": "Property Status",
+                    "type": "list",
+                    "values": "{PROVISIONAL, ACTIVE, REPLACED, CANCELLED}"
+                }
+            ]
+        },
+        "assetType": {
+            "properties": [
+                {
+                    "name": "Catalog Object Type",
+                    "type": "list",
+                    "values": " {}"
+                }
+            ]
+        },
+        "configurations": [
+            {
+                "name": "Catalog Configurations",
+                "properties": [
+                    {
+                        "name": "Catalog Object Type",
+                        "type": "list",
+                        "values": " {}"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    },
+                    {
+                        "name": "property",
+                        "type": "object",
+                        "object": "Test"
+                    }
+                ]
+            },
+            {
+                "name": "Classification",
+                "properties": [
+                    {
+                        "name": "type",
+                        "type": "string"
+                    },
+                    {
+                        "name": "value",
+                        "type": "string"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    }
+                ]
+            }
+        ],
+        "domainServices": [],
+        "entities": [],
+        "apiSchemas": [
+            {
+                "name": "ControlRecord_Details",
+                "required": [
+                    "asset"
+                ],
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "usageContexts",
+                        "title": "Usage Contexts",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/UsageContext"
+                        }
+                    },
+                    {
+                        "name": "asset",
+                        "$ref": "#/components/schemas/Asset"
+                    },
+                    {
+                        "name": "controlRecordStatus",
+                        "title": "Status",
+                        "type": "string",
+                        "enum": [
+                            "NOT DEFINED1",
+                            "NOT DEFINED2"
+                        ]
+                    },
+                    {
+                        "name": "properties",
+                        "title": "Properties",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Property"
+                        }
+                    },
+                    {
+                        "name": "externalReference",
+                        "type": "string"
+                    },
+                    {
+                        "name": "timestampCreation",
+                        "title": "Timestamp of Creation",
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    {
+                        "name": "timestampUpdate",
+                        "title": "Timestamp of Update",
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                ]
+            }
+        ],
+        "apiResponses": [],
+        "apiPaths": []
+    },
+    {
+        "pattern": "Assess",
+        "controlRecord": {
+            "genericArtifact": "Assessment",
+            "properties": [
+                {
+                    "name": "Control Record Status",
+                    "type": "list",
+                    "values": "{REQUESTED, IN_PROGRESS, COMPLETED, CANCELLED}"
+                },
+                {
+                    "name": "Assessment Result",
+                    "type": "list",
+                    "values": "{NOT_PASSED, PASSED}"
+                },
+                {
+                    "name": "Assessment Status Details",
+                    "type": "string"
+                }
+            ],
+            "commands": []
+        },
+        "behaviorQualifierType": {
+            "name": "Test",
+            "acceptDependencies": false,
+            "properties": [
+                {
+                    "name": "Test Status",
+                    "type": "list",
+                    "values": "{REQUESTED, ASSESSING, ASSESSED}"
+                },
+                {
+                    "name": "Test Result",
+                    "type": "list",
+                    "values": "{PASSED, NOT PASSED}"
+                },
+                {
+                    "name": "Test Message",
+                    "type": "string"
+                }
+            ]
+        },
+        "assetType": {
+            "properties": [
+                {
+                    "name": "Assessment Type",
+                    "type": "list",
+                    "values": " {}"
+                }
+            ]
+        },
+        "configurations": [
+            {
+                "name": "Assessment Configurations",
+                "properties": [
+                    {
+                        "name": "assessment type",
+                        "type": "string"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    },
+                    {
+                        "name": "tests",
+                        "type": "object",
+                        "object": "Test"
+                    }
+                ]
+            },
+            {
+                "name": "Classification",
+                "properties": [
+                    {
+                        "name": "type",
+                        "type": "string"
+                    },
+                    {
+                        "name": "value",
+                        "type": "string"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    }
+                ]
+            }
+        ],
+        "domainServices": [
+            {
+                "name": "ExecuteAssessment",
+                "label": "Execute Assessment",
+                "events": [],
+                "annotations": [],
+                "dependencies": [],
+                "input": "#/components/entities/Assessment",
+                "output": "#/components/entities/Assessment"
+            },
+            {
+                "name": "EvaluateTestModel",
+                "label": "Evaluate Test <Model>",
+                "events": [],
+                "annotations": [],
+                "dependencies": [],
+                "input": "#/components/entities/EvaluateTestInput",
+                "output": "#/components/entities/Test"
+            },
+            {
+                "name": "AggregateTestResults",
+                "label": "Aggregate Test Results",
+                "events": [],
+                "annotations": [],
+                "dependencies": [],
+                "input": "#/components/entities/Assessment"
+            },
+            {
+                "name": "EvaluateTest",
+                "label": "Evaluate Test",
+                "events": [],
+                "annotations": [],
+                "dependencies": [
+                    "eligibility_testEvaluateTest"
+                ],
+                "input": "#/components/entities/EvaluateTestInput",
+                "output": "#/components/entities/Test"
+            }
+        ],
+        "entities": [
+            {
+                "name": "Assessment",
+                "label": "Assessment",
+                "extends": "#/entities/genericArtifacts/ControlRecord",
+                "properties": [
+                    {
+                        "name": "controlRecordStatus",
+                        "type": "list",
+                        "values": "{REQUESTED, IN_PROGRESS, COMPLETED, CANCELLED}"
+                    },
+                    {
+                        "name": "Assessment Result",
+                        "type": "list",
+                        "values": "{NOT_PASSED, PASSED}"
+                    },
+                    {
+                        "name": "Assessment Status Details",
+                        "type": "string"
+                    },
+                    {
+                        "name": "tests",
+                        "type": "array",
+                        "values": "#/entities/behaviorQualifierTypes/Test"
+                    }
+                ]
+            },
+            {
+                "name": "Test",
+                "label": "Test",
+                "extends": "#/entities/behaviorQualifierTypes/BehaviorQualifierType",
+                "properties": [
+                    {
+                        "name": "Test Status",
+                        "type": "list",
+                        "values": "{REQUESTED, ASSESSING, ASSESSED}"
+                    },
+                    {
+                        "name": "Test Result",
+                        "type": "list",
+                        "values": "{PASSED, NOT PASSED}"
+                    },
+                    {
+                        "name": "Test Message",
+                        "type": "string"
+                    }
+                ]
+            },
+            {
+                "name": "EvaluateTestInput",
+                "label": "Reference Data",
+                "properties": [
+                    {
+                        "name": "test",
+                        "type": "array",
+                        "values": "#/components/entities/Test"
+                    },
+                    {
+                        "name": "contextData",
+                        "type": "object",
+                        "values": "#/components/entities/ContextData"
+                    },
+                    {
+                        "name": "assetType",
+                        "type": "array",
+                        "values": "#/components/entities/AssetType"
+                    }
+                ]
+            }
+        ],
+        "apiSchemas": [
+            {
+                "name": "BehaviorQualifier_Update",
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "description",
+                        "type": "string"
+                    }
+                ]
+            },
+            {
+                "name": "BehaviorQualifier_Create",
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "comments",
+                        "type": "string"
+                    }
+                ]
+            },
+            {
+                "name": "ControlRecord_Details",
+                "required": [
+                    "asset"
+                ],
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "usageContexts",
+                        "title": "Usage Contexts",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/UsageContext"
+                        }
+                    },
+                    {
+                        "name": "asset",
+                        "$ref": "#/components/schemas/Asset"
+                    },
+                    {
+                        "name": "controlRecordStatus",
+                        "title": "Status",
+                        "type": "string",
+                        "enum": [
+                            "ASSESSMENT_REQUESTED",
+                            "ASSESSMENT_COMPLETED",
+                            "ASSESSMENT_CANCELLED",
+                            "ASSESSMENT_IN_PROGRESS",
+                            "ASSESSMENT_PENDING_REVIEW"
+                        ]
+                    },
+                    {
+                        "name": "tests",
+                        "title": "Tests",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Test"
+                        }
+                    },
+                    {
+                        "name": "externalReference",
+                        "type": "string"
+                    },
+                    {
+                        "name": "timestampCreation",
+                        "title": "Timestamp of Creation",
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    {
+                        "name": "timestampUpdate",
+                        "title": "Timestamp of Update",
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                ]
+            },
+            {
+                "name": "AssessmentResult",
+                "title": "Assessment Result",
+                "type": "object",
+                "properties": []
+            },
+            {
+                "name": "TestResult",
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "result",
+                        "type": "string"
+                    }
+                ]
+            },
+            {
+                "name": "Test",
+                "type": "object",
+                "discriminator": {
+                    "propertyName": "testType"
+                },
+                "oneOf": [
+                    {
+                        "$ref": "#/components/schemas/ApplyReliabillityPolicies"
+                    },
+                    {
+                        "$ref": "#/components/schemas/CalculateIncome"
+                    },
+                    {
+                        "$ref": "#/components/schemas/OverrideTest"
+                    },
+                    {
+                        "$ref": "#/components/schemas/TestDetails"
+                    }
+                ]
+            },
+            {
+                "name": "TestDetails",
+                "title": "Test Details",
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "testStatus",
+                        "title": "Status",
+                        "type": "string",
+                        "enum": [
+                            "NOT_EVALUATED",
+                            "EVALUATED",
+                            "VOIDED"
+                        ]
+                    },
+                    {
+                        "name": "testResult",
+                        "$ref": "#/components/schemas/TestResult"
+                    },
+                    {
+                        "name": "id",
+                        "type": "string"
+                    },
+                    {
+                        "name": "testType",
+                        "type": "string"
+                    },
+                    {
+                        "name": "testEvents",
+                        "title": "Test Events",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/EventReference"
+                        }
+                    }
+                ]
+            }
+        ],
+        "apiResponses": [],
+        "apiPaths": []
+    },
+    {
+        "pattern": "Analyze",
+        "controlRecord": {
+            "genericArtifact": "Analysis",
+            "properties": [
+                {
+                    "name": "Control Record Status",
+                    "type": "list",
+                    "values": "{REQUESTED, IN_PROGRESS, COMPLETED, CANCELLED}"
+                },
+                {
+                    "name": "Analysis Result Summary",
+                    "type": "string"
+                }
+            ],
+            "commands": []
+        },
+        "behaviorQualifierType": {
+            "name": "Algorithm",
+            "acceptDependencies": false,
+            "properties": [
+                {
+                    "name": "Algorithm Status",
+                    "type": "list",
+                    "values": "{REQUESTED, CALCULATING, CALCULATED}"
+                }
+            ]
+        },
+        "assetType": {
+            "properties": [
+                {
+                    "name": "Analysis Type",
+                    "type": "list",
+                    "values": " {}"
+                }
+            ]
+        },
+        "configurations": [
+            {
+                "name": "Analysis Configurations",
+                "properties": [
+                    {
+                        "name": "analysis type",
+                        "type": "list",
+                        "values": " {}"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    },
+                    {
+                        "name": "tests",
+                        "type": "object",
+                        "object": "Test"
+                    }
+                ]
+            },
+            {
+                "name": "Classification",
+                "properties": [
+                    {
+                        "name": "type",
+                        "type": "string"
+                    },
+                    {
+                        "name": "value",
+                        "type": "string"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    }
+                ]
+            }
+        ],
+        "domainServices": [],
+        "entities": [],
+        "apiSchemas": [
+            {
+                "name": "BehaviorQualifier_List_Item",
+                "required": [
+                    "id",
+                    "type"
+                ],
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "id",
+                        "type": "string"
+                    },
+                    {
+                        "name": "type",
+                        "type": "string"
+                    }
+                ]
+            },
+            {
+                "name": "BehaviorQualifier_Create",
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "comments",
+                        "type": "string"
+                    }
+                ]
+            },
+            {
+                "name": "ControlRecord_Details",
+                "required": [
+                    "asset"
+                ],
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "usageContexts",
+                        "title": "Usage Contexts",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/UsageContext"
+                        }
+                    },
+                    {
+                        "name": "asset",
+                        "$ref": "#/components/schemas/Asset"
+                    },
+                    {
+                        "name": "controlRecordStatus",
+                        "title": "Control Record Status",
+                        "type": "string",
+                        "enum": [
+                            "ASSESSMENT_REQUESTED",
+                            "ASSESSMENT_COMPLETED",
+                            "ASSESSMENT_CANCELLED",
+                            "ASSESSMENT_IN_PROGRESS",
+                            "ASSESSMENT_PENDING_REVIEW"
+                        ]
+                    },
+                    {
+                        "name": "algorithms",
+                        "title": "Algorithms",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Algorithm"
+                        }
+                    },
+                    {
+                        "name": "externalReference",
+                        "type": "string"
+                    },
+                    {
+                        "name": "timestampCreation",
+                        "title": "Timestamp of Creation",
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    {
+                        "name": "timestampUpdate",
+                        "title": "Timestamp of Update",
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                ]
+            }
+        ],
+        "apiResponses": [],
+        "apiPaths": []
+    },
+    {
+        "pattern": "Process",
+        "controlRecord": {
+            "genericArtifact": "Procedure",
+            "properties": [
+                {
+                    "name": "Control Record Status",
+                    "type": "list",
+                    "values": " {ACTIVE, REQUESTED, INACTIVE, CLOSING, CLOSED, CANCELLED}"
+                }
+            ],
+            "commands": [
+                {
+                    "name": "RecalculateWorkflow",
+                    "label": "Recalculate Workflow",
+                    "events": []
+                }
+            ]
+        },
+        "behaviorQualifierType": {
+            "name": "Workstep",
+            "acceptDependencies": true,
+            "properties": [
+                {
+                    "name": "Workstep Status",
+                    "type": "list",
+                    "values": "{REQUESTED, PROCESSING, PROCESSED}"
+                },
+                {
+                    "name": "allowed",
+                    "type": "boolean"
+                },
+                {
+                    "name": "execution timestamp",
+                    "type": "Timestamp"
+                },
+                {
+                    "name": "value date",
+                    "type": "Date"
+                },
+                {
+                    "name": "execution party reference ",
+                    "type": "string"
+                }
+            ]
+        },
+        "assetType": {
+            "properties": [
+                {
+                    "name": "Process Type",
+                    "type": "list",
+                    "values": "{}"
+                }
+            ]
+        },
+        "configurations": [
+            {
+                "name": "Process Configurations",
+                "properties": [
+                    {
+                        "name": "process type",
+                        "type": "string"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    },
+                    {
+                        "name": "worksteps []",
+                        "type": "object",
+                        "object": "Workstep"
+                    }
+                ]
+            },
+            {
+                "name": "Classification",
+                "properties": [
+                    {
+                        "name": "type",
+                        "type": "string"
+                    },
+                    {
+                        "name": "value",
+                        "type": "string"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    }
+                ]
+            }
+        ],
+        "domainServices": [
+            {
+                "name": "ExecuteWorkFlow",
+                "label": "Execute Workflow",
+                "events": [],
+                "annotations": [],
+                "dependencies": [],
+                "input": "ControlRecord",
+                "output": "ControlRecord"
+            },
+            {
+                "name": "ExecuteWorkstepModel",
+                "label": "Execute Workstep <Model>",
+                "events": [],
+                "annotations": [],
+                "dependencies": [],
+                "input": "ExecuteWorkstepInput",
+                "output": "Workstep"
+            },
+            {
+                "name": "ExecuteRecoveryFlow",
+                "label": "Execute Recovery Workflow",
+                "events": [],
+                "annotations": [],
+                "dependencies": [],
+                "input": "ControlRecord"
+            },
+            {
+                "name": "ExecuteWorkstep",
+                "label": "Execute Workstep",
+                "events": [],
+                "annotations": [],
+                "dependencies": [],
+                "input": "ExecuteWorkstepInput",
+                "output": "Workstep"
+            }
+        ],
+        "entities": [
+            {
+                "name": "Procedure",
+                "label": "Procedure",
+                "extends": "#/entities/genericArtifacts/ControlRecord",
+                "properties": [
+                    {
+                        "name": "controlRecordStatus",
+                        "type": "list",
+                        "values": " {ACTIVE, REQUESTED, INACTIVE, CLOSING, CLOSED, CANCELLED}"
+                    },
+                    {
+                        "name": "worksteps",
+                        "type": "array",
+                        "values": "#/entities/behaviorQualifierTypes/Workstep"
+                    }
+                ]
+            },
+            {
+                "name": "Workstep",
+                "label": "Workstep",
+                "extends": "#/entities/behaviorQualifierTypes/BehaviorQualifierType",
+                "properties": [
+                    {
+                        "name": "Workstep Status",
+                        "type": "list",
+                        "values": "{REQUESTED, PROCESSING, PROCESSED}"
+                    },
+                    {
+                        "name": "allowed",
+                        "type": "boolean"
+                    },
+                    {
+                        "name": "execution timestamp",
+                        "type": "Timestamp"
+                    },
+                    {
+                        "name": "value date",
+                        "type": "Date"
+                    },
+                    {
+                        "name": "execution party reference ",
+                        "type": "string"
+                    }
+                ]
+            },
+            {
+                "name": "ProcessConfiguration",
+                "label": "Process Configurations",
+                "properties": [
+                    {
+                        "name": "process type",
+                        "type": "string"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    },
+                    {
+                        "name": "worksteps",
+                        "type": "array",
+                        "object": "Workstep"
+                    }
+                ],
+                "extensionToPattern": true
+            },
+            {
+                "name": "ExecuteWorkstepInput",
+                "label": "Execute Workstep Input",
+                "properties": [
+                    {
+                        "name": "workstep",
+                        "type": "array",
+                        "values": "#/components/entities/Workstep"
+                    },
+                    {
+                        "name": "contextData",
+                        "type": "object",
+                        "values": "#/components/entities/ContextData"
+                    },
+                    {
+                        "name": "assetType",
+                        "type": "array",
+                        "values": "#/components/entities/AssetType"
+                    }
+                ]
+            }
+        ],
+        "apiSchemas": [
+            {
+                "name": "ControlRecord_Details",
+                "required": [
+                    "asset"
+                ],
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "usageContexts",
+                        "title": "Usage Contexts",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/UsageContext"
+                        }
+                    },
+                    {
+                        "name": "asset",
+                        "$ref": "#/components/schemas/Asset"
+                    },
+                    {
+                        "name": "controlRecordStatus",
+                        "title": "Status",
+                        "type": "string",
+                        "enum": [
+                            "NOT DEFINED1",
+                            "NOT DEFINED2"
+                        ]
+                    },
+                    {
+                        "name": "worksteps",
+                        "title": "Worksteps",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Workstep"
+                        }
+                    },
+                    {
+                        "name": "externalReference",
+                        "type": "string"
+                    },
+                    {
+                        "name": "timestampCreation",
+                        "title": "Timestamp of Creation",
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    {
+                        "name": "timestampUpdate",
+                        "title": "Timestamp of Update",
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                ]
+            }
+        ],
+        "apiResponses": [],
+        "apiPaths": []
+    },
+    {
+        "pattern": "Fulfill",
+        "controlRecord": {
+            "genericArtifact": "Facility",
+            "properties": [
+                {
+                    "name": "Control Record Status",
+                    "type": "list",
+                    "values": "{REQUESTED, ACTIVE, CLOSING, CLOSED, INACTIVE}"
+                }
+            ],
+            "commands": []
+        },
+        "behaviorQualifierType": {
+            "name": "Fulfillment",
+            "acceptDependencies": true,
+            "properties": [
+                {
+                    "name": "Workstep Status",
+                    "type": "list",
+                    "values": "{REQUESTED, PROCESSING, PROCESSED}"
+                },
+                {
+                    "name": "allowed",
+                    "type": "boolean"
+                },
+                {
+                    "name": "execution timestamp",
+                    "type": "Timestamp"
+                },
+                {
+                    "name": "value date",
+                    "type": "Date"
+                },
+                {
+                    "name": "execution party reference ",
+                    "type": "string"
+                }
+            ]
+        },
+        "assetType": {
+            "properties": [
+                {
+                    "name": "product id",
+                    "type": "string"
+                },
+                {
+                    "name": "agreement id",
+                    "type": "string"
+                },
+                {
+                    "name": "account id",
+                    "type": "string"
+                },
+                {
+                    "name": "currency",
+                    "type": "array",
+                    "object": "currency"
+                }
+            ]
+        },
+        "domainServices": [],
+        "entities": [],
+        "configurations": [],
+        "apiSchemas": [
+            {
+                "name": "ControlRecord_Details",
+                "required": [
+                    "asset"
+                ],
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "usageContexts",
+                        "title": "Usage Contexts",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/UsageContext"
+                        }
+                    },
+                    {
+                        "name": "asset",
+                        "$ref": "#/components/schemas/Asset"
+                    },
+                    {
+                        "name": "controlRecordStatus",
+                        "title": "Status",
+                        "type": "string",
+                        "enum": [
+                            "NOT DEFINED1",
+                            "NOT DEFINED2"
+                        ]
+                    },
+                    {
+                        "name": "fulfillments",
+                        "title": "Fulfillments",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Fulfillment"
+                        }
+                    },
+                    {
+                        "name": "externalReference",
+                        "type": "string"
+                    },
+                    {
+                        "name": "timestampCreation",
+                        "title": "Timestamp of Creation",
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    {
+                        "name": "timestampUpdate",
+                        "title": "Timestamp of Update",
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                ]
+            }
+        ],
+        "apiResponses": [],
+        "apiPaths": []
+    },
+    {
+        "pattern": "Transact",
+        "controlRecord": {
+            "genericArtifact": "Transaction",
+            "properties": [
+                {
+                    "name": "Control Record Status",
+                    "type": "list",
+                    "values": "{IN_PROGRESS, COMPLETED, RECOVERED, IN RECOVERY}"
+                }
+            ],
+            "commands": []
+        },
+        "behaviorQualifierType": {
+            "name": "Task",
+            "acceptDependencies": true,
+            "properties": [
+                {
+                    "name": "Task Status",
+                    "type": "list",
+                    "values": "{UNAVAILABLE, PENDING/nCOMPLETED, VOIDED, IN_RECOVERY, RECOVERED}"
+                }
+            ]
+        },
+        "assetType": {
+            "properties": [
+                {
+                    "name": "Transaction Type",
+                    "type": "list",
+                    "values": "{}"
+                }
+            ]
+        },
+        "configurations": [
+            {
+                "name": "Transaction Configurations",
+                "properties": [
+                    {
+                        "name": "transaction type",
+                        "type": "string"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    },
+                    {
+                        "name": "tasks",
+                        "type": "array",
+                        "object": "Task"
+                    }
+                ]
+            },
+            {
+                "name": "Classification",
+                "properties": [
+                    {
+                        "name": "type",
+                        "type": "string"
+                    },
+                    {
+                        "name": "value",
+                        "type": "string"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    }
+                ]
+            }
+        ],
+        "domainServices": [],
+        "entities": [],
+        "apiSchemas": [
+            {
+                "name": "ControlRecord_Details",
+                "required": [
+                    "asset"
+                ],
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "usageContexts",
+                        "title": "Usage Contexts",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/UsageContext"
+                        }
+                    },
+                    {
+                        "name": "asset",
+                        "$ref": "#/components/schemas/Asset"
+                    },
+                    {
+                        "name": "controlRecordStatus",
+                        "title": "Status",
+                        "type": "string",
+                        "enum": [
+                            "NOT DEFINED1",
+                            "NOT DEFINED2"
+                        ]
+                    },
+                    {
+                        "name": "transaction",
+                        "title": "Transactions",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Transaction"
+                        }
+                    },
+                    {
+                        "name": "externalReference",
+                        "type": "string"
+                    },
+                    {
+                        "name": "timestampCreation",
+                        "title": "Timestamp of Creation",
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    {
+                        "name": "timestampUpdate",
+                        "title": "Timestamp of Update",
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                ]
+            }
+        ],
+        "apiResponses": [],
+        "apiPaths": []
+    },
+    {
+        "pattern": "AgreeTerms",
+        "controlRecord": {
+            "genericArtifact": "Agreement",
+            "properties": [
+                {
+                    "name": "Control Record Status",
+                    "type": "list",
+                    "values": "{PRE-REGISTERED, REGISTERED, EXPIRED, INVALID, CANCELLED}"
+                }
+            ],
+            "commands": [
+                {
+                    "name": "AddProperty",
+                    "label": "Add Property",
+                    "events": [],
+                    "input": "Property"
+                }
+            ]
+        },
+        "behaviorQualifierType": {
+            "name": "Term",
+            "acceptDependencies": false,
+            "properties": [
+                {
+                    "name": "Term Status",
+                    "type": "list",
+                    "values": "{PROVISIONAL, VALID, INVALID}"
+                },
+                {
+                    "name": "Legal Description",
+                    "type": "string"
+                }
+            ]
+        },
+        "assetType": {
+            "properties": [
+                {
+                    "name": "Agreement Type",
+                    "type": "list",
+                    "values": "{}"
+                }
+            ]
+        },
+        "configurations": [
+            {
+                "name": "Agreement Configurations",
+                "properties": [
+                    {
+                        "name": "agreement type",
+                        "type": "string"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    },
+                    {
+                        "name": "terms",
+                        "type": "array",
+                        "object": "Term"
+                    }
+                ]
+            },
+            {
+                "name": "Classification",
+                "properties": [
+                    {
+                        "name": "type",
+                        "type": "string"
+                    },
+                    {
+                        "name": "value",
+                        "type": "string"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    }
+                ]
+            }
+        ],
+        "domainServices": [],
+        "entities": [],
+        "apiSchemas": [
+            {
+                "name": "ControlRecord_Details",
+                "required": [
+                    "asset"
+                ],
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "usageContexts",
+                        "title": "Usage Contexts",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/UsageContext"
+                        }
+                    },
+                    {
+                        "name": "asset",
+                        "$ref": "#/components/schemas/Asset"
+                    },
+                    {
+                        "name": "controlRecordStatus",
+                        "title": "Status",
+                        "type": "string",
+                        "enum": [
+                            "NOT DEFINED1",
+                            "NOT DEFINED2"
+                        ]
+                    },
+                    {
+                        "name": "terms",
+                        "title": "Terms",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Term"
+                        }
+                    },
+                    {
+                        "name": "externalReference",
+                        "type": "string"
+                    },
+                    {
+                        "name": "timestampCreation",
+                        "title": "Timestamp of Creation",
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    {
+                        "name": "timestampUpdate",
+                        "title": "Timestamp of Update",
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                ]
+            }
+        ],
+        "apiResponses": [],
+        "apiPaths": []
+    },
+    {
+        "pattern": "Track",
+        "controlRecord": {
+            "genericArtifact": "Log",
+            "properties": [
+                {
+                    "name": "Control Record Status",
+                    "type": "list",
+                    "values": "{ACTIVE, INACTIVE, CLOSED}"
+                }
+            ],
+            "commands": []
+        },
+        "behaviorQualifierType": {
+            "name": "Event",
+            "acceptDependencies": false,
+            "properties": []
+        },
+        "assetType": {
+            "properties": [
+                {
+                    "name": "Log Type",
+                    "list": "{}"
+                }
+            ]
+        },
+        "configurations": [
+            {
+                "name": "Classification",
+                "properties": [
+                    {
+                        "name": "type",
+                        "type": "string"
+                    },
+                    {
+                        "name": "value",
+                        "object": "string"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    }
+                ]
+            }
+        ],
+        "domainServices": [],
+        "entities": [],
+        "apiSchemas": [
+            {
+                "name": "ControlRecord_Details",
+                "required": [
+                    "asset"
+                ],
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "usageContexts",
+                        "title": "Usage Contexts",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/UsageContext"
+                        }
+                    },
+                    {
+                        "name": "asset",
+                        "$ref": "#/components/schemas/Asset"
+                    },
+                    {
+                        "name": "controlRecordStatus",
+                        "title": "Status",
+                        "type": "string",
+                        "enum": [
+                            "NOT DEFINED1",
+                            "NOT DEFINED2"
+                        ]
+                    },
+                    {
+                        "name": "events",
+                        "title": "Log Events",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/logEvent"
+                        }
+                    },
+                    {
+                        "name": "externalReference",
+                        "type": "string"
+                    },
+                    {
+                        "name": "timestampCreation",
+                        "title": "Timestamp of Creation",
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    {
+                        "name": "timestampUpdate",
+                        "title": "Timestamp of Update",
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                ]
+            }
+        ],
+        "apiResponses": []
+    },
+    {
+        "pattern": "Operate",
+        "controlRecord": {
+            "genericArtifact": "Operating Session",
+            "properties": [
+                {
+                    "name": "Control Record Status",
+                    "type": "list",
+                    "values": " {ACTIVE, CLOSED}"
+                }
+            ],
+            "commands": []
+        },
+        "behaviorQualifierType": {
+            "name": "Function",
+            "acceptDependencies": true,
+            "properties": [
+                {
+                    "name": "Function Status",
+                    "type": "list",
+                    "values": " {ACTIVE, INACTIVE}"
+                }
+            ]
+        },
+        "assetType": {
+            "properties": []
+        },
+        "configurations": [
+            {
+                "name": "Classification",
+                "properties": [
+                    {
+                        "name": "type",
+                        "type": "string"
+                    },
+                    {
+                        "name": "value",
+                        "type": "string"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    }
+                ]
+            }
+        ],
+        "domainServices": [],
+        "entities": [],
+        "apiSchemas": [
+            {
+                "name": "ControlRecord_Details",
+                "required": [
+                    "asset"
+                ],
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "usageContexts",
+                        "title": "Usage Contexts",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/UsageContext"
+                        }
+                    },
+                    {
+                        "name": "asset",
+                        "$ref": "#/components/schemas/Asset"
+                    },
+                    {
+                        "name": "controlRecordStatus",
+                        "title": "Status",
+                        "type": "string",
+                        "enum": [
+                            "NOT DEFINED1",
+                            "NOT DEFINED2"
+                        ]
+                    },
+                    {
+                        "name": "functions",
+                        "title": "Function",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Function"
+                        }
+                    },
+                    {
+                        "name": "externalReference",
+                        "type": "string"
+                    },
+                    {
+                        "name": "timestampCreation",
+                        "title": "Timestamp of Creation",
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    {
+                        "name": "timestampUpdate",
+                        "title": "Timestamp of Update",
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                ]
+            }
+        ],
+        "apiResponses": [],
+        "apiPaths": []
+    },
+    {
+        "pattern": "Monitor",
+        "controlRecord": {
+            "genericArtifact": "State",
+            "properties": [
+                {
+                    "name": "Control Record Status",
+                    "type": "list",
+                    "values": " {ACTIVE, INACTIVE}"
+                }
+            ],
+            "commands": []
+        },
+        "behaviorQualifierType": {
+            "name": "Indicator",
+            "acceptDependencies": false,
+            "properties": [
+                {
+                    "name": "Indicator Status",
+                    "type": "list",
+                    "values": " {PROVISIONAL, VALID, INVALID}"
+                },
+                {
+                    "name": "Last updated on",
+                    "type": "Timestamp"
+                }
+            ]
+        },
+        "assetType": {
+            "properties": []
+        },
+        "configurations": [
+            {
+                "name": "Indicator Configurations",
+                "properties": [
+                    {
+                        "name": "Indicator Type",
+                        "type": "string"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    },
+                    {
+                        "name": "Indicator update mechanism",
+                        "type": "list",
+                        "values": "  {SUBSCRIPTION, BATCH, MANUAL}"
+                    },
+                    {
+                        "name": "Indicator update frequency",
+                        "type": "list",
+                        "values": "  {ALWAYS, DAILY, MONTHLY, AD_HOC"
+                    }
+                ]
+            },
+            {
+                "name": "Classification",
+                "properties": [
+                    {
+                        "name": "type",
+                        "type": "string"
+                    },
+                    {
+                        "name": "value",
+                        "type": "string"
+                    },
+                    {
+                        "name": "labels",
+                        "type": "array",
+                        "object": "Classification"
+                    }
+                ]
+            }
+        ],
+        "domainServices": [],
+        "entities": [],
+        "apiSchemas": [
+            {
+                "name": "ControlRecord_Details",
+                "required": [
+                    "asset"
+                ],
+                "type": "object",
+                "properties": [
+                    {
+                        "name": "usageContexts",
+                        "title": "Usage Contexts",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/UsageContext"
+                        }
+                    },
+                    {
+                        "name": "asset",
+                        "$ref": "#/components/schemas/Asset"
+                    },
+                    {
+                        "name": "controlRecordStatus",
+                        "title": "Status",
+                        "type": "string",
+                        "enum": [
+                            "NOT DEFINED1",
+                            "NOT DEFINED2"
+                        ]
+                    },
+                    {
+                        "name": "indicators",
+                        "title": "Indicator",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Indicator"
+                        }
+                    },
+                    {
+                        "name": "externalReference",
+                        "type": "string"
+                    },
+                    {
+                        "name": "timestampCreation",
+                        "title": "Timestamp of Creation",
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    {
+                        "name": "timestampUpdate",
+                        "title": "Timestamp of Update",
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                ]
+            }
+        ],
+        "apiResponses": [],
+        "apiPaths": []
+    }
+]

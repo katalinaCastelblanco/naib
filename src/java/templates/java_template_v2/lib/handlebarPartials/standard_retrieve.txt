@@ -1,0 +1,36 @@
+@Operation(
+    description = "{{documentation}}",
+    tags = { {{#each tags}}"{{name}}"{{#unless @last}}, {{/unless}}{{/each}} }
+)
+@GetMapping("/{{path.path}}")
+{{#if outSchema}}
+public ResponseEntity<{{javaName outSchema}}> {{camelCase operationId}}(
+    {{#if path.crPathParam}}
+    @PathVariable("{{path.crPathParam}}") @NotBlank(message = "{{path.crPathParam}} must not be blank") @NotNull(message = "{{path.crPathParam}} cannot be null") final String {{path.crPathParam}}{{#if path.bqPathParam}},{{/if}}
+    {{/if}}
+    {{#if path.bqPathParam}}
+    @PathVariable("{{path.bqPathParam}}") @NotBlank(message = "{{path.bqPathParam}} must not be blank") @NotNull(message = "{{path.bqPathParam}} cannot be null") final String {{path.bqPathParam}}{{#if filter}},{{/if}}
+    {{/if}}
+) {
+    logger.debug("{{javaName service.name}}Controller");
+    
+    return ResponseEntity.ok(this.{{service.name}}.execute({{#if path.crPathParam}}{{path.crPathParam}}{{/if}}{{#if path.bqPathParam}}, {{path.bqPathParam}}{{/if}}));
+}
+{{/if}}
+
+{{#if outSchemaList}}
+public ResponseEntity<List<{{javaName outSchemaList}}>> {{camelCase operationId}}(
+    {{#if path.crPathParam}}
+    @PathVariable("{{path.crPathParam}}") @NotBlank(message = "{{path.crPathParam}} must not be blank") @NotNull(message = "{{path.crPathParam}} cannot be null") final String {{path.crPathParam}}{{#if path.bqPathParam}},{{/if}}
+    {{/if}}
+    {{#if path.bqPathParam}}
+    @PathVariable("{{path.bqPathParam}}") @NotBlank(message = "{{path.bqPathParam}} must not be blank") @NotNull(message = "{{path.bqPathParam}} cannot be null") final String {{path.bqPathParam}}{{#if filter}},{{/if}}
+    {{/if}}
+) {
+    logger.debug("{{javaName service.name}}Controller");
+
+    {{javaName inSchema}} {{camelCase inSchema}} = new {{javaName inSchema}}({{#if path.crPathParam}}{{path.crPathParam}}{{else}}null{{/if}}, {{#if path.bqPathParam}}{{path.bqPathParam}}{{else}}null{{/if}});
+
+    return ResponseEntity.ok(this.{{service.name}}.execute({{#if path.crPathParam}}{{path.crPathParam}}{{/if}}{{#if path.bqPathParam}}, {{path.bqPathParam}}{{/if}}));
+}
+{{/if}}

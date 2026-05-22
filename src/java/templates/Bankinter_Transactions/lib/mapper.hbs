@@ -1,0 +1,18 @@
+package {{config.package}}.{{config.mapperPath}};
+
+import {{config.package}}.{{config.requestDtoPath}}.{{getRequestDTO model.name}};
+import {{config.package}}.{{config.responseDtoPath}}.{{getResponseDTO model.name}};
+
+
+import {{config.package}}.{{config.transactionPath}}.{{getTransaction model.name}};
+
+import org.mapstruct.Mapper;
+
+@Mapper(componentModel = "spring")
+public interface {{javaName model.name}} {
+
+	{{getTransaction model.name}} toDomain({{getRequestDTO model.name}} dto);
+
+	{{getResponseDTO model.name}} toDto({{getTransaction model.name}} domain);
+
+}

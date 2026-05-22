@@ -1,0 +1,1 @@
+{{#if (isObjectArray this.type)}}List<{{javaName this.object}}> {{camelCase this.name}} = new ArrayList<>(){{else}}{{translatePropertyTypeSh this}} {{camelCase this.name}}{{/if}}

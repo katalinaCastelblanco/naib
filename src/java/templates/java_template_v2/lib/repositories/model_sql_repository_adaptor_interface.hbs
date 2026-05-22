@@ -1,0 +1,9 @@
+package {{config.package}}.{{config.repositoryAdaptorInterface.path}};
+
+import {{config.package}}.{{config.entity.path}}.{{model.entity}};
+import {{config.package}}.{{config.queryEntity.path}}.{{model.queryEntity}};
+import {{config.base_package_path}}.jpa.service.SimpleJpaService;
+
+
+public interface {{model.interface}} extends SimpleJpaService<String, {{model.queryEntity}}> {
+}

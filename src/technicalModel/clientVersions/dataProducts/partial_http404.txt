@@ -1,0 +1,6 @@
+'404':
+  description: "Control Record Not Found"
+  content:
+    application/json:
+    schema:
+      $ref: "#/definitions/genericError"

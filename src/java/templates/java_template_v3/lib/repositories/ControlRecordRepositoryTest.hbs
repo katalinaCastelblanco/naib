@@ -1,0 +1,20 @@
+package {{config.package}}.{{config.repository.path}};
+
+import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.mongodb.repository.Query;
+import org.springframework.data.querydsl.QuerydslPredicateExecutor;
+import org.springframework.stereotype.Repository;
+
+import {{config.package}}.{{config.entity.path}}.ControlRecord;
+
+
+@Repository
+public interface ControlRecordRepository
+        extends MongoRepository<ControlRecord, String>, QuerydslPredicateExecutor<ControlRecord> {
+
+    /*        
+    @Query(value = "{ 'name' : ?0 }", count = true)
+    long findNumberOfDocumentsByName(String name);
+    */
+}
+

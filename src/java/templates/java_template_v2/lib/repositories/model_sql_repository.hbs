@@ -1,0 +1,10 @@
+package {{config.package}}.{{config.repository.path}};
+
+import com.bankinter.base.amc.amcor.api.jpa.repo.BaseRepository;
+import {{config.package}}.{{config.queryEntity.path}}.{{model.queryEntity}};
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface {{model.repository}} extends BaseRepository<{{model.queryEntity}}, String> {
+}

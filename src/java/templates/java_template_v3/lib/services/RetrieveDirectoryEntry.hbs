@@ -1,0 +1,65 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// entities
+import {{config.package}}.{{config.entity.path}}.{{entityName "ControlRecord"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+
+// services
+import {{config.package}}.{{config.service.path}}.RegisterDirectoryEntry;
+
+// repositories
+import {{config.package}}.{{config.repository.path}}.ControlRecordRepository;
+ 
+public class RetrieveDirectoryEntryImpl {
+
+	private static final Logger logger = LoggerFactory.getLogger(RetrieveDirectoryEntryImpl.class);
+
+	
+	private final ControlRecordRepository controlRecordRepository;
+	
+	private final RegisterDirectoryEntry registerDirectoryEntry;
+
+	// Constructor
+	public RetrieveDirectoryEntryImpl(ControlRecordRepository controlRecordRepository, RegisterDirectoryEntry registerDirectoryEntry) {
+		this.controlRecordRepository = controlRecordRepository;
+		this.registerDirectoryEntry = registerDirectoryEntry;
+	}
+
+	public {{entityName "ControlRecord"}} execute({{entityName "AssetType"}} assetType) {
+	
+		final boolean PROXY_MODE = false; 
+
+		// this services retrieves a directory entry instance from the control record repository
+		// if the record exists, it is returned
+		// if the record does not exists:
+		//    if the service is in proxy mode, this means it has to retrieve the data from the master systems
+		//         - call RegisterDirectoryEntry to retrieve the information from Masters and create the control record
+		//    if the service is not proxy mode, return null
+		//
+
+
+		// start update for this service query requirements
+		String controlRecordId = assetType.getCustomerNumber();
+		Optional<{{entityName "ControlRecord"}}> controlRecord = controlRecordRepository.findById(controlRecordId);
+
+
+		if (controlRecord.isEmpty()) {
+			if (!PROXY_MODE) {
+				return null;
+			}
+		} else {
+			return controlRecord.get();
+		};
+
+		// logic that will happen if the Service is in Proxy Model. We call 
+
+		//ControlRecord newControlRecord = this.registerDirectoryEntry.execute(createDirectoryEntryInput);
+		{{entityName "ControlRecord"}} newControlRecord = this.registerDirectoryEntry.execute(null);
+
+		return newControlRecord;
+
+	}
+
+}

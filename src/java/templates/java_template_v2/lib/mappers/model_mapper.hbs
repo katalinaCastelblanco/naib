@@ -1,0 +1,11 @@
+package {{config.package}}.{{config.mapper.path}};
+
+import {{config.package}}.{{config.schema.path}}.{{javaName model.map.schema}};
+import {{config.package}}.{{config.entity.path}}.{{javaName model.map.entity}};
+import {{config.base_package_path}}.common.mapper.DtoDomainMapper;
+import org.mapstruct.Mapper;
+
+@Mapper(componentModel = "spring")
+public interface {{javaName model.name}} extends DtoDomainMapper<{{javaName model.map.schema}}, {{javaName model.map.entity}}> {
+
+}

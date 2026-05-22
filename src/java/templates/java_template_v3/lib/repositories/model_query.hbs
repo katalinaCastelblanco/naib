@@ -1,0 +1,28 @@
+package {{config.package}}.{{config.entity.path}};
+
+import static com.querydsl.core.types.PathMetadataFactory.*;
+
+import com.querydsl.core.types.dsl.*;
+import com.querydsl.core.types.PathMetadata;
+import com.querydsl.core.types.Path;
+import {{config.package}}.{{config.entity.path}}.{{model.name}};
+
+public class Q{{model.name}} extends EntityPathBase<{{model.name}}> {
+    public static final Q{{model.name}} {{camelCase model.name}} = new Q{{model.name}}("{{camelCase model.name}}");
+
+    public final StringPath id = createString("id");
+    public final StringPath name = createString("name");
+    public final StringPath code = createString("code");
+
+    public Q{{model.name}}(String variable) {
+        super({{model.name}}.class, forVariable(variable));
+    }
+
+    public Q{{model.name}}(Path<? extends {{model.name}}> path) {
+        super(path.getType(), path.getMetadata());
+    }
+
+    public Q{{model.name}}(PathMetadata metadata) {
+        super({{model.name}}.class, metadata);
+    }
+}

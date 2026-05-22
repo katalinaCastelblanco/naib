@@ -1,0 +1,20 @@
+package {{config.package}}.{{config.repositoryAdaptor.path}};
+
+import {{config.base_package_path}}.jpa.filter.BaseSpecificationBuilder;
+import {{config.base_package_path}}.jpa.service.impl.SimpleJpaServiceImpl;
+import org.springframework.data.jpa.domain.Specification;
+import java.util.List;
+import {{config.package}}.{{config.entity.path}}.{{model.entity}};
+import {{config.package}}.{{config.queryEntity.path}}.{{model.queryEntity}};
+import {{config.package}}.{{config.repositoryMapper.path}}.{{model.mapper}};
+import {{config.package}}.{{config.repository.path}}.{{model.repository}};
+import {{config.package}}.{{config.repositoryAdaptorInterface.path}}.{{model.interface}};
+
+public class {{model.adaptor}}
+        extends SimpleJpaServiceImpl<String, {{model.queryEntity}}, {{model.repository}}> 
+            implements {{model.interface}} {
+
+    public {{model.adaptor}}(final {{model.repository}} repository) {
+        super(repository);
+    }
+}

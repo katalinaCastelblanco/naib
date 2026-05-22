@@ -1,0 +1,42 @@
+// this is class generated from a class specific template. Only this class is affected if the template is changed. the name of the template is the same of the name of the class
+
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// Entities
+import {{config.package}}.{{config.serviceExternalInterface.path}}.RetrieveProcedure;
+
+import {{config.package}}.{{config.entity.path}}.{{entityName "ControlRecord"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "RetrieveQuery"}};
+import {{config.package}}.{{config.schema.path}}.{{dtoName "ControlRecord"}};
+import {{config.package}}.{{config.schema.path}}.{{dtoName "RetrieveQuery"}};
+import {{config.package}}.{{config.serviceInterface.path}}.{{domainServiceInterfaceName model.name}};
+import {{config.package}}.{{config.mapper.path}}.{{mapperName "RetrieveQuery"}};
+import {{config.package}}.{{config.mapper.path}}.{{mapperName "ControlRecord"}};
+
+// Command
+import {{config.package}}.{{config.commandInterface.path}}.procedureCommand;
+ 
+public class {{domainServiceName model.name}} implements {{domainServiceInterfaceName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{domainServiceName model.name}}.class);
+
+	private final procedureCommand procedureCommand;
+
+	// Constructor
+	public {{domainServiceName model.name}}(procedureCommand procedureCommand) {
+		this.procedureCommand = procedureCommand;
+	}
+
+	public {{entityName "ControlRecord"}} execute({{entityName "retrieveQuery"}} {{camelCase (entityName "retrieveQuery")}}){
+		logger.debug("RetrieveProcedure.execute()");
+		Optional<{{entityName "ControlRecord"}}> controlRecord = this.procedureCommand.find{{entityName 'ControlRecord'}}ById({{camelCase (entityName "RetrieveQuery")}}.getControlRecordId());
+		if(controlRecord.isPresent()){
+			return controlRecord.get();
+		}else{
+			throw new BusinessException("404", "ControlRecord with ID " + {{camelCase (entityName "RetrieveQuery")}}.getControlRecordId() + " not found.");
+		}
+	}
+
+}

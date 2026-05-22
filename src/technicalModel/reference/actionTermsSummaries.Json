@@ -1,0 +1,77 @@
+{
+    "Activate": {
+        "verb": "POST",
+        "summary": "Activate the specified "
+    },
+    "Configure": {
+        "verb": "POST",
+        "summary": "Configure settings for the specified "
+    },
+    "Feedback": {
+        "verb": "POST",
+        "summary": "Submit feedback regarding the specified "
+    },
+    "Create": {
+        "summary": "Creates a new instace of "
+    },
+     "Cancel": {
+        "verb": "POST",
+        "summary": "Cancels a process"
+    },
+    "Delete": {
+        "verb": "DELETE",
+        "summary": "Delete the specified instace of "
+    },
+    "Initiate": {
+        "summary": "Initiates a new instance of "
+    },
+    "Register": {
+        "summary": "Registers a new instance of "
+    },
+    "Evaluate": {
+        "verb": "POST",
+        "summary": "Evaluate the specified "
+    },
+    "Provide": {
+        "verb": "POST",
+        "summary": "Provide information for the specified "
+    },
+    "Update": {
+        "verb": "POST",
+        "summary": "Update the details of the specified "
+    },
+    "Control": {
+        "verb": "POST",
+        "summary": "Control the lifecycle of the specified "
+    },
+    "Exchange": {
+        "verb": "POST",
+        "summary": "Exchange data related to the specified "
+    },
+    "Capture": {
+        "verb": "POST",
+        "summary": "Capture data or events for the specified "
+    },
+    "Execute": {
+        "verb": "POST",
+        "summary": "Start the execution for the specified "
+    },
+    "Request": {
+        "summary": "Requests a new "
+    },
+    "Grant": {
+        "verb": "POST",
+        "summary": "Grant or deny approval for the specified "
+    },
+    "Notify": {
+        "verb": "GET",
+        "summary": "Retrieve notifications related to the specified "
+    },
+    "Retrieve": {
+        "verb": "POST",
+        "summary": "Retrieve details of the specified "
+    },
+    "RetrieveAll": {
+        "summary": "Retrieves a filtered list of instances of "
+    }
+}

@@ -1,0 +1,77 @@
+package {{config.package}}.{{config.service.path}};
+
+{{> ImportsDomainServices}}
+
+// DTOs
+import {{config.package}}.{{config.schema.path}}.{{dtoName "ControlRecord"}};
+import {{config.package}}.{{config.schema.path}}.{{dtoName "AssetType"}};
+
+// entities
+import {{config.package}}.{{config.entity.path}}.{{entityName "ContextData"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "Procedure"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "ExecutionContext"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "ControlRecord"}};
+import {{config.package}}.{{config.entity.path}}.{{entityName "AssetType"}};
+
+// Mappers
+import {{config.package}}.{{config.mapper.path}}.{{mapperName "ControlRecord"}};
+import {{config.package}}.{{config.mapper.path}}.{{mapperName "AssetType"}};
+
+//commands
+import {{config.package}}.{{config.command.path}}.procedureCommand;
+
+// services
+import {{config.package}}.{{config.serviceInterface.path}}.GetContextDataProcess;
+import {{config.package}}.{{config.serviceInterface.path}}.CreateProcedureStructure;
+import {{config.package}}.{{config.serviceInterface.path}}.ExecuteWorkFlow;
+import {{config.package}}.{{config.serviceExternalInterface.path}}.InitiateProcedureService;
+ 
+public class InitiateProcedureServiceImpl implements InitiateProcedureService {
+
+	private static final Logger logger = LoggerFactory.getLogger(InitiateProcedureServiceImpl.class);
+	
+	private final CreateProcedureStructure createProcedureStructure;
+	private final procedureCommand procedureCommand;
+	private final GetContextDataProcess getContextDataProcess;
+	private final ExecuteWorkFlow executeWorkFlow;
+	private final {{mapperName "ControlRecord"}} controlRecordMapper;
+	private final {{mapperName "AssetType"}} assetTypeMapper;
+
+	// Constructor
+	public InitiateProcedureServiceImpl({{mapperName "AssetType"}} assetTypeMapper,
+										{{mapperName "ControlRecord"}} controlRecordMapper,
+										CreateProcedureStructure createProcedureStructure, 
+										procedureCommand procedureCommand, 
+										GetContextDataProcess getContextDataProcess, 
+										ExecuteWorkFlow executeWorkFlow									
+										) {
+											
+		this.controlRecordMapper = controlRecordMapper;
+		this.assetTypeMapper = assetTypeMapper;
+		this.procedureCommand =  procedureCommand;
+		this.createProcedureStructure = createProcedureStructure;
+		this.getContextDataProcess =  getContextDataProcess;
+		this.executeWorkFlow = executeWorkFlow;
+	}
+
+	public {{dtoName "AssetType"}} execute({{dtoName "AssetType"}} assetType) {		
+		logger.debug("InitiateProcedureService.execute()");
+	
+		// Call GetContextData to retrieve the configuration and the information from the master system
+		ContextData contextData = this.getContextDataProcess.execute(this.assetTypeMapper.toEntity(assetType));	
+
+		// Check the repository for existing procedure with same id (i.e idempotency check, recovery of processes, etc)
+		Optional<{{entityName "ControlRecord"}}> controlRecordDB = this.procedureCommand.findProcedureById(contextData.getExecutionContext().getUniqueTransactionId());
+		{{entityName "ControlRecord"}} controlRecord = controlRecordDB.orElseGet(() -> this.createProcedureStructure.execute(this.assetTypeMapper.toEntity(assetType)));
+
+		// We use the command to persist the control record
+		this.procedureCommand.createProcedure(controlRecord);
+
+		// We execute the workflow
+		this.executeWorkFlow.execute(controlRecord);
+
+		return this.controlRecordMapper.toDto(controlRecord);
+	}
+
+}
+

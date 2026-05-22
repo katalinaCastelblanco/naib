@@ -1,0 +1,85 @@
+package {{config.package}}.{{config.api_controllers_path}}.services;
+
+import java.math.BigDecimal;
+import java.util.*;
+import java.util.stream.Collectors;
+
+{{#each model.maps}}
+import {{../config.package}}.{{../config.schema.path}}.{{javaName schema}};
+import {{../config.package}}.{{../config.entity.path}}.{{javaName entity}};
+{{/each}}
+import org.mapstruct.Mapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+@Mapper(componentModel = "spring")
+public class {{javaName model.name}} {
+
+	private static final Logger logger = LoggerFactory.getLogger({{javaName model.name}}.class);
+
+    {{#each model.maps}}
+	{{#unless (isEqualToAny entity "genericArtifact" "procedure" "directoryEntry")}} 
+	{{!-- Mapping from entity to schema	 --}}
+	public {{ javaName schema}} map{{javaName entity}}2S({{javaName entity}} {{entity}}) {
+
+		{{#if subTypes}}
+		{{#each subTypes}}
+		if ({{../entity}} instanceof {{javaName this true}}){
+			return this.map{{javaName this true}}2S(({{javaName this true}}){{../entity}});
+		}
+		{{/each}}
+		return null;
+
+		{{else}}
+		{{javaName schema}} {{schema}} = {{javaName schema}}.builder().build();
+
+		{{!-- {{#each properties}}
+		{{#if (isObjectArray type)}}
+		{{../schema}}.set{{javaName name}}({{../entity}}.get{{javaName name}}().stream()
+		.map(this::map{{javaName object true}}2S)
+		.collect(Collectors.toList()));
+		{{else}}
+		{{#if object}} 
+		{{../schema}}.set{{javaName name}}(this.map{{javaName object true}}2S({{../entity}}.get{{javaName name}}()));
+		{{else}}
+		{{../schema}}.set{{javaName name}}({{../entity}}.get{{javaName name}}());
+		{{/if}}
+		{{/if}}
+		{{/each}} --}}
+		return {{schema}};
+		{{/if}}
+	}
+	{{!-- Mapping from schema to entity	 --}}
+	{{#unless (isEqualToAny entity 'workstep' 'controlRecord' 'property')}} 
+    public {{javaName entity}} map{{javaName entity}}2E({{javaName schema}} {{schema}}) {
+
+		{{javaName entity}} {{entity}} = {{javaName entity}}.builder().build();
+
+		{{#each properties}}
+		{{#if (isObjectArray type)}}
+		{{../entity}}.set{{javaName name}}({{../schema}}.get{{javaName name}}().stream()
+		.map(this::map{{javaName object true}}2E)
+		.collect(Collectors.toList()));
+		{{else}}
+		{{#if object}} 
+		{{../entity}}.set{{javaName name}}(this.map{{javaName object true}}2E({{../schema}}.get{{javaName name}}()));
+		{{else}}
+		{{../entity}}.set{{javaName name}}({{../schema}}.get{{javaName name}}());
+		{{/if}}
+		{{/if}}
+		{{/each}}
+
+		return {{entity}};
+	}
+	{{/unless}}
+	{{/unless}}
+    {{/each}}
+	
+	{{#if documentation}}
+    /* ------- Documentation Provided -------------
+	Documentation: 
+    {{documentation}}
+
+	*/
+    {{/if}}
+}
